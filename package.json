@@ -1,0 +1,22 @@
+{
+  "name": "asikurt-api-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "aSiKuRT API key manager with Google OAuth and Drive storage",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "googleapis": "^166.0.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2"
+  }
+}

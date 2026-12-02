@@ -128,6 +128,11 @@ nav a.on{font-weight:700}
 .search select{width:auto;flex:none;color:#cfe9ff;background:#112a46;padding:0 12px}
 .search input{width:auto}
 </style>
+<style>
+#nav-search{width:calc(100% - 16px);background:#111820;border:1px solid #2b3945;color:#e8eef3;border-radius:7px}
+.nav-group{margin:4px 0 6px}
+.nav-label{padding:4px 8px 3px;color:#6f7e89;font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+</style>
 <style id="dark-compact-theme">
 :root{--bg:#090d12;--panel:#111820;--panel2:#18222c;--line:#283541;--gold:#55b8d5;--gold2:#86d3e8;--txt:#e8eef3;--mut:#91a0ad}
 body{background:radial-gradient(ellipse at 50% -25%,rgba(45,99,125,.2),transparent 58%),#090d12}
@@ -480,6 +485,7 @@ body.nav-closed .foot::after{content:"©";font-size:11px}
 <aside>
   <div id="side-resizer" aria-hidden="true"></div>
   <div class="brand" id="brand"></div>
+    <input id="nav-search" type="search" placeholder="Araçlarda ara..." aria-label="Menüde araç ara" style="margin:4px 8px 8px;padding:7px 9px;font-size:11px">
   <nav id="nav"></nav>
   <div class="foot">© aSiKuRT</div>
 </aside>
@@ -559,6 +565,17 @@ const LOGO='';
 $('#brand').innerHTML=LOGO+'<svg class="brand-github" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span class="brand-name">aSiKuRT</span>';
 
 const ICONS={
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+folder:'<path d="M3 7h7l2 2h9v10H3V7Z"/><path d="M3 7V5h7l2 2"/>',
+pdf:'<path d="M6 2h8l4 4v16H6V2Z"/><path d="M14 2v5h5"/><path d="M8 16h8M8 19h5"/>',
+convert:'<path d="M4 7h16M15 3l4 4-4 4M20 17H4M9 21l-4-4 4-4"/>',
+shield:'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.4 8.9 4.5 4.5 0 0 0 7 18Z"/>',
+note:'<path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L14.5 3h-5l-.3 3.1a8 8 0 0 0-1.7 1l-2.4-1-2 3.4L5.1 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.3 3.1h5l.3-3.1a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-1 .5-1 1.2-1 2.2M12 17h.01"/>',
 home:'<path d="m3 10 9-7 9 7v10H5V10"/><path d="M9 20v-6h6v6"/>',
 console:'<path d="M7 8h10a4 4 0 0 1 3.8 5.2l-.8 2.7a2 2 0 0 1-3.3 1l-2.2-2H9.5l-2.2 2a2 2 0 0 1-3.3-1l-.8-2.7A4 4 0 0 1 7 8Z"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/>',
 tv:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="m8 21 4-3 4 3M8 9h8"/>',
@@ -576,32 +593,73 @@ speed:'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 14 4-5M7 19h10"/>'
 };
 const HOME={id:'ana',t:'Ana Sayfa',i:'home',d:''};
 const NAV=[
-{id:'api',t:'API Anahtarları',i:'key',d:'Güvenli rastgele anahtar ve UUID üretici.'},
-{id:'apk',t:'APK',i:'apk',d:'APK oluşturma sitesini aç.',url:'https://freewebtoapk.com/generator/website-url'},
-{id:'html',t:'HTML',i:'code',d:'HTML/CSS/JS yaz, canlı önizle, indir.'},
-{id:'lg',t:'LG',i:'tv',d:'LG TV destek, webOS ve uygulama bağlantıları.'},
-{id:'m3u',t:'M3U LİST',i:'list',d:'M3U listesi aç, filtrele, temizle, indir.'},
-{id:'mp3cover',t:'MP3 KAPAKLARINI SİL',i:'cover',d:'MP3 dosyalarındaki gömülü kapak görsellerini yerel olarak kaldır.'},
-{id:'pcrepair',t:'PC ONARIM',i:'pc',d:'Windows bakım ve onarım işlemlerini seç, onaylı toplu .bat dosyası indir.'},
-{id:'ps4',t:'PS4',i:'console',d:'Bağlantı, DNS, güvenli mod ve Remote Play ipuçları.'},
-{id:'python',t:'PYTHON',i:'terminal',d:'Tarayıcıda Python çalıştır, hazır kod parçaları.'},
-{id:'speed',t:'SPEED HIZ TESTİ',i:'speed',d:'İndirme, yükleme ve ping ölçümü.'},
-{id:'wallpaper',t:'WALLPAPER',i:'image',d:'Duvar kağıdı bul, arka plan yap.'},
-{id:'whatsapp',t:'WHATSAPP WEB',i:'chat',d:'',url:'https://web.whatsapp.com/'},
-{id:'ai',t:'YAPAY ZEKA ARAÇLARI',i:'spark',d:'Popüler yapay zeka araçları listesi.'}
+{id:'favorites',t:'Favorilerim',i:'star',d:'Favori araçlarınız.',category:'ANA MENÜ'},
+{id:'recent',t:'Son Kullanılanlar',i:'clock',d:'Son kullanılan araçlar.',category:'ANA MENÜ'},
+{id:'files',t:'Dosya Merkezi',i:'folder',d:'Dosya ve klasör işlemleri.',category:'YENİ ARAÇLAR'},
+{id:'pdf',t:'PDF Araçları',i:'pdf',d:'PDF birleştirme ve sayfa işlemleri.',category:'YENİ ARAÇLAR'},
+{id:'converters',t:'Dönüştürücüler',i:'convert',d:'Metin, veri ve renk dönüştürücüleri.',category:'YENİ ARAÇLAR'},
+{id:'security',t:'Güvenlik Merkezi',i:'shield',d:'Şifre, hash ve QR araçları.',category:'YENİ ARAÇLAR'},
+{id:'cloud',t:'Bulut Deposu',i:'cloud',d:'Google Drive dosya deposu.',category:'YENİ ARAÇLAR'},
+{id:'notes',t:'Notlarım',i:'note',d:'Kalıcı notlar.',category:'YENİ ARAÇLAR'},
+{id:'history',t:'İşlem Geçmişi',i:'history',d:'Başarı ve hata geçmişi.',category:'YENİ ARAÇLAR'},
+{id:'api',t:'API & CLOUD MERKEZİ',i:'key',d:'Google OAuth, API anahtarları ve Drive yedekleme.',category:'YENİ ARAÇLAR'},
+{id:'apk',t:'APK',i:'apk',d:'APK oluşturma sitesini aç.',url:'https://freewebtoapk.com/generator/website-url',category:'MEVCUT ARAÇLAR'},
+{id:'html',t:'HTML',i:'code',d:'HTML/CSS/JS yaz, canlı önizle, indir.',category:'MEVCUT ARAÇLAR'},
+{id:'lg',t:'LG',i:'tv',d:'LG TV destek, webOS ve uygulama bağlantıları.',category:'MEVCUT ARAÇLAR'},
+{id:'m3u',t:'M3U LİST',i:'list',d:'M3U listesi aç, filtrele, temizle, indir.',category:'MEVCUT ARAÇLAR'},
+{id:'mp3cover',t:'MP3 KAPAKLARINI SİL',i:'cover',d:'MP3 dosyalarındaki gömülü kapak görsellerini yerel olarak kaldır.',category:'MEVCUT ARAÇLAR'},
+{id:'pcrepair',t:'PC ONARIM',i:'pc',d:'Windows bakım ve onarım işlemlerini seç, onaylı toplu .bat dosyası indir.',category:'MEVCUT ARAÇLAR'},
+{id:'ps4',t:'PS4',i:'console',d:'Bağlantı, DNS, güvenli mod ve Remote Play ipuçları.',category:'MEVCUT ARAÇLAR'},
+{id:'python',t:'PYTHON',i:'terminal',d:'Tarayıcıda Python çalıştır, hazır kod parçaları.',category:'MEVCUT ARAÇLAR'},
+{id:'speed',t:'SPEED HIZ TESTİ',i:'speed',d:'İndirme, yükleme ve ping ölçümü.',category:'MEVCUT ARAÇLAR'},
+{id:'wallpaper',t:'WALLPAPER',i:'image',d:'Duvar kağıdı bul, arka plan yap.',category:'MEVCUT ARAÇLAR'},
+{id:'whatsapp',t:'WHATSAPP WEB',i:'chat',d:'',url:'https://web.whatsapp.com/',category:'MEVCUT ARAÇLAR'},
+{id:'ai',t:'YAPAY ZEKA ARAÇLARI',i:'spark',d:'Popüler yapay zeka araçları listesi.',category:'MEVCUT ARAÇLAR'},
+{id:'settings',t:'Sistem Ayarları',i:'settings',d:'Tema ve menü ayarları.',category:'SİSTEM'},
+{id:'help',t:'Yardım ve Destek',i:'help',d:'Kullanım ve kurulum yardımı.',category:'SİSTEM'}
 ];
 const ALL=[HOME,...NAV];
-$('#nav').innerHTML=ALL.map(n=>`<a href="${n.url||`#/${n.id}`}" data-id="${n.id}"><span aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[n.i]}</svg></span><span>${esc(n.t)}</span></a>`).join('');
+const renderNav=(query='')=>{
+  const q=query.trim().toLower();
+  const items=ALL.filter(n=>n.id==='ana'||!q||(`${n.t} ${n.d||''}`).toLower().includes(q));
+  const groups=[];
+  items.forEach(n=>{
+    const category=n.category||(n.id==='ana'?'ANA MENÜ':'');
+    if(!category)return;
+    if(!groups.includes(category))groups.push(category);
+  });
+  $('#nav').innerHTML=groups.map(category=>{
+    const rows=items.filter(n=>(n.category||(n.id==='ana'?'ANA MENÜ':''))===category);
+    return `<div class="nav-group"><div class="nav-label">${esc(category)}</div>`+rows.map(n=>`<a href="${n.url||`#/${n.id}`}" data-id="${n.id}"><span aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[n.i]||ICONS.home}</svg></span><span>${esc(n.t)}</span></a>`).join('')+'</div>';
+  }).join('');
+};
+renderNav();
+$('#nav-search').oninput=e=>renderNav(e.target.value);
 
 const view=$('#view'),P={};
 const hd=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
 const page=(h,fn)=>{view.innerHTML='<div class="pg">'+h+'</div>';fn&&fn()};
+const loadScript=(src,globalName)=>{
+  if(globalName&&window[globalName])return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const old=[...document.scripts].find(s=>s.src===src);
+    if(old){old.onload=resolve;old.onerror=()=>reject(new Error('Bağımlılık yüklenemedi: '+src));return}
+    const script=document.createElement('script');script.src=src;script.async=true;
+    script.onload=resolve;script.onerror=()=>reject(new Error('Bağımlılık yüklenemedi: '+src));document.head.appendChild(script);
+  });
+};
+const addHistory=(tool,result,success=true)=>{
+  const items=load('asi_operation_history',[]);
+  items.unshift({tool,result:String(result).slice(0,500),success,at:new Date().toISOString()});
+  save('asi_operation_history',items.slice(0,200));
+};
 
 /* ---------- ANA SAYFA ---------- */
 const ENG={Google:'https://www.google.com/search?q='};
 P.ana=()=>{
 page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKuRT</h1><p class="sub">Araçlar, kaynaklar ve hızlı erişim — hepsi tek sayfada.</p>
 <form id="sf" class="search" action="https://www.google.com/search" method="get" target="_self" autocomplete="off"><input id="q" name="q" placeholder="Google'da ara..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Google'da ara"><button type="submit" class="btn">ARA</button></form></section>
+<section id="home-favorites"></section>
 <section class="home-widgets cols" aria-label="Google trend aramaları ve en çok okunan haberler">
 <article class="card widget-card" aria-labelledby="trends-title">
 <div class="widget-heading"><h2 id="trends-title">Google'da öne çıkan aramalar</h2></div>
@@ -617,6 +675,11 @@ page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKu
 </article>
 </section>`,()=>{
   $('#view > .pg').classList.add('home-screen');
+  const favIds=load('asi_favorites',[]);
+  const favItems=ALL.filter(n=>favIds.includes(n.id)&&n.id!=='favorites');
+  if(favItems.length){
+    $('#home-favorites').innerHTML='<h2>Favorilerim</h2><div class="grid">'+favItems.slice(0,8).map(n=>`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(n.d||'')}</small></a>`).join('')+'</div>';
+  }
   const searchGoogle=()=> {
     const q=$('#q').value.trim();
     if(!q){return;}
@@ -678,194 +741,232 @@ page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKu
   loadTopNews();
 });};
 
-/* ---------- API ANAHTAR ---------- */
-const SETS={a:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',h:'0123456789abcdef',u:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'};
-const rnd=(n,ch)=>{const out=[],max=Math.floor(256/ch.length)*ch.length;while(out.length<n){for(const x of crypto.getRandomValues(new Uint8Array(n*2))){if(x<max&&out.length<n)out.push(ch[x%ch.length])}}return out.join('')};
-let googleIdentityServicePromise;
-const loadGoogleIdentityService=()=>{
-  if(window.google?.accounts?.oauth2)return Promise.resolve();
-  if(!googleIdentityServicePromise){
-    googleIdentityServicePromise=new Promise((resolve,reject)=>{
-      const script=document.createElement('script');
-      script.src='https://accounts.google.com/gsi/client';
-      script.async=true;
-      script.onload=resolve;
-      script.onerror=()=>reject(new Error('Google kimlik doğrulama servisi yüklenemedi.'));
-      document.head.appendChild(script);
-    });
-  }
-  return googleIdentityServicePromise;
+/* ---------- NAVIGASYON / DOSYA / PDF / DONUŞTURUCÜ / GÜVENLIK SAYFALARI ---------- */
+P.favorites=()=>{
+const favorites=load('asi_favorites',[]);
+const render=()=>{
+  const items=ALL.filter(n=>favorites.includes(n.id)&&n.id!=='favorites');
+  $('#favorite-grid').innerHTML=items.length?items.map(n=>`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(n.d||'')}</small></a>`).join(''):'<div class="card"><small>Henüz favori eklenmedi. Bir araç sayfasından yıldız butonuyla ekleyebilirsiniz.</small></div>';
 };
+page(hd('Favorilerim','Favori olarak işaretlenen araçlar.')+`<div class="grid" id="favorite-grid"></div><h2>Araçlara ekle</h2><div class="grid">${ALL.filter(n=>n.category&&n.id!=='favorites').map(n=>`<div class="card"><b>${esc(n.t)}</b><button class="btn ghost sm" data-fav="${esc(n.id)}" style="margin-top:10px">Favoriye ekle</button></div>`).join('')}</div>`,()=>{
+  render();
+  $('#view').onclick=e=>{const b=e.target.closest('[data-fav]');if(!b)return;const fav=load('asi_favorites',[]);if(!fav.includes(b.dataset.fav)){fav.push(b.dataset.fav);save('asi_favorites',fav);render();addHistory('Favori','Araç favorilere ekledi',true);toast('Favorilere eklendi')}};
+});
+};
+
+P.recent=()=>{
+const items=load('asi_recent_tools',[]);
+page(hd('Son Kullanılanlar','En son açılan araçlar.')+(items.length?`<div class="grid">${items.map(x=>{const n=ALL.find(a=>a.id===x.id);return n?`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x.at)))}</small></a>`:''}).join('')}</div>`:'<div class="card"><small>Henüz araç kullanılmadı.</small></div>'));
+};
+
+P.files=()=>{
+const dbName='asikurt-files',storeName='files';
+const openDb=()=>new Promise((resolve,reject)=>{const r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>r.result.createObjectStore(storeName,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+const idb=(method,args)=>openDb().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(storeName,method==='getAll'?'readonly':'readwrite');const store=tx.objectStore(storeName);const req=method==='getAll'?store.getAll():store[method](...args);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}));
+const format=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(1)+' GB';
+page(hd('Dosya Merkezi','Dosyalar bu tarayıcının IndexedDB alanında kalıcı olarak saklanır.')+`
+<section class="card"><div class="row"><label>Dosya seç<input id="file-input" type="file" multiple></label><label>Klasör adı<input id="file-folder" placeholder="Örn: Belgeler"></label><label>ZIP aç<input id="file-zip-input" type="file" accept=".zip,application/zip"></label></div><div class="row"><button class="btn" id="file-upload">Dosyaları kaydet</button><button class="btn ghost" id="file-zip">ZIP oluştur</button><button class="btn ghost" id="file-zip-open">ZIP aç</button></div></section>
+<section class="cols" style="margin-top:12px"><article class="card"><b id="file-count">0 dosya</b><small id="file-size">0 B</small></article><article class="card"><b id="file-types">Uzantılar</b><small id="file-type-summary">—</small></article></section>
+<h2>Kayıtlı Dosyalar</h2><div class="list" id="file-list"></div><pre id="file-output">Hazır.</pre>`,async()=>{
+let records=[];
+const render=async()=>{records=await idb('getAll',[]).catch(()=>[]);records.sort((a,b)=>b.updated-a.updated);$('#file-list').innerHTML=records.length?records.map(f=>`<div class="item"><span style="min-width:0"><b>${esc(f.name)}</b><br><small>${esc(f.folder||'Genel')} · ${format(f.size)} · ${esc(f.type||'Bilinmeyen tür')}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-file-preview="${esc(f.id)}">Önizle</button><button class="btn ghost sm" data-file-download="${esc(f.id)}">İndir</button><button class="btn ghost sm" data-file-rename="${esc(f.id)}">Adlandır</button></span></div>`).join(''):'<div class="card"><small>Dosya yok.</small></div>';$('#file-count').textContent=records.length+' dosya';const total=records.reduce((n,f)=>n+f.size,0);$('#file-size').textContent=format(total);const types={};records.forEach(f=>{const ext=f.name.includes('.')?f.name.split('.').pop().toLowerCase():'uzantısız';types[ext]=(types[ext]||0)+1});$('#file-type-summary').textContent=Object.entries(types).map(([k,v])=>k+' '+v).join(' · ')||'—';
+  if(records.length){const seen=new Map(),dupes=[];for(const f of records){const buf=await f.blob.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).map(b=>b.toString(16).padStart(2,'0')).join('');if(seen.has(hash))dupes.push([seen.get(hash).name,f.name]);else seen.set(hash,f)}if(dupes.length)$('#file-output').textContent='Yinelenen dosyalar:\n'+dupes.map(p=>p.join(' = ')).join('\n')}};
+await render();
+$('#file-upload').onclick=async()=>{const selected=[...$('#file-input').files];if(!selected.length)return toast('Dosya seçin');for(const file of selected){await idb('put',[{id:crypto.randomUUID(),name:file.name,size:file.size,type:file.type,folder:$('#file-folder').value.trim()||'Genel',blob:file,updated:Date.now()}])}addHistory('Dosya Merkezi',selected.length+' dosya kaydedildi',true);await render();toast('Dosyalar kaydedildi');$('#file-input').value=''};
+$('#file-list').onclick=async e=>{
+ const p=e.target.closest('[data-file-preview]'),d=e.target.closest('[data-file-download]'),r=e.target.closest('[data-file-rename]');
+ const b=(p||d||r)?.dataset;const f=b?records.find(x=>x.id==(p?.dataset.filePreview||d?.dataset.fileDownload||r?.dataset.fileRename)):null;if(!f)return;
+ if(p){if(f.blob.type.startsWith('image/')||f.blob.type==='application/pdf'||f.blob.type.startsWith('text/')){const u=URL.createObjectURL(f.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)}else toast('Bu dosya türü tarayıcıda önizlenemez')}
+ if(d){const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);addHistory('Dosya Merkezi',f.name+' indirildi',true)}
+ if(r){const name=prompt('Yeni dosya adı',f.name);if(name?.trim()){f.name=name.trim();f.updated=Date.now();await idb('put',[f]);await render();addHistory('Dosya Merkezi','Dosya yeniden adlandırıldı',true)}}
+};
+$('#file-zip').onclick=async()=>{if(!records.length)return toast('Dosya yok');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');const zip=new JSZip();for(const f of records)zip.file((f.folder==='Genel'?'':f.folder+'/')+f.name,await f.blob.arrayBuffer());const blob=await zip.generateAsync({type:'blob'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='asikurt-dosyalar.zip';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);addHistory('Dosya Merkezi','ZIP oluşturuldu',true)};
+$('#file-zip-open').onclick=async()=>{const file=$('#file-zip-input').files[0];if(!file)return toast('ZIP dosyası seçin');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');try{const zip=await JSZip.loadAsync(await file.arrayBuffer());let count=0;for(const [name,entry] of Object.entries(zip.files)){if(entry.dir)continue;const blob=await entry.async('blob');await idb('put',[{id:crypto.randomUUID(),name:name.split('/').pop(),size:blob.size,type:blob.type||'application/octet-stream',folder:name.includes('/')?name.split('/').slice(0,-1).join('/'):'Arşiv',blob:new File([blob],name.split('/').pop()),updated:Date.now()}]);count++}await render();addHistory('Dosya Merkezi',count+' ZIP içeriği açıldı',true);$('#file-output').textContent=count+' dosya ZIP arşivinden açıldı.'}catch(error){$('#file-output').textContent='ZIP açılamadı: '+error.message;addHistory('Dosya Merkezi','ZIP açma başarısız',false)}};
+});
+};
+
+P.pdf=()=>{
+page(hd('PDF Araçları','Gerçek PDF işlemleri PDF-Lib kullanır. İmajlı dosyalar sayfa dönüşümünden etkilenir.')+`
+<section class="card"><div class="row"><label>PDF veya resim dosyaları<input id="pdf-files" type="file" multiple accept=".pdf,image/*"></label><label>Sayfalar veya çıktı adı<input id="pdf-pages" placeholder="Örn: 1,3-5"></label></div>
+<div class="row"><button class="btn" data-pdf="merge">PDF birleştir</button><button class="btn ghost" data-pdf="split">Sayfa çıkar</button><button class="btn ghost" data-pdf="images">PDF'den resim</button><button class="btn" data-pdf="imagepdf">Resimleri PDF yap</button><button class="btn ghost" data-pdf="rotate">Sayfa döndür</button><button class="btn ghost" data-pdf="compress">Optimize et</button></div></section><pre id="pdf-output">Bir işlem seçin.</pre>`,()=>{
+ const run=async action=>{
+  const files=[...$('#pdf-files').files];if(!files.length)return toast('Dosya seçin');
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib');
+  const {PDFDocument,degrees}=PDFLib;
+  if(action==='merge'){const out=await PDFDocument.create();for(const file of files){const src=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}download(await out.save({useObjectStreams:true}),'birlesik.pdf','application/pdf','PDF Araçları','Birleştirme tamamlandı')}
+  if(action==='split'||action==='rotate'||action==='compress'){if(files[0].type!=='application/pdf')throw new Error('Bu işlem için PDF dosyası seçin');const src=await PDFDocument.load(await files[0].arrayBuffer(),{ignoreEncryption:true});
+   if(action==='split'){const out=await PDFDocument.create();const spec=$('#pdf-pages').value.trim()||'1';const indexes=[];spec.split(',').forEach(part=>{const p=part.trim();if(p.includes('-')){const[a,b]=p.split('-').map(Number);for(let i=a;i<=b;i++)if(i>=1&&i<=src.getPageCount())indexes.push(i-1)}else{const i=Number(p);if(i>=1&&i<=src.getPageCount())indexes.push(i-1)}});if(!indexes.length)throw new Error('Geçerli sayfa aralığı yok');const pages=await out.copyPages(src,[...new Set(indexes)]);pages.forEach(p=>out.addPage(p));download(await out.save({useObjectStreams:true}),'sayfalar.pdf','application/pdf','PDF Araçları','Sayfa çıkarma tamamlandı')}
+   if(action==='rotate'){src.getPages().forEach(p=>p.setRotation(degrees((p.getRotation().angle+90)%360)));download(await src.save({useObjectStreams:true}),'dondurulmus.pdf','application/pdf','PDF Araçları','Sayfa döndürme tamamlandı')}
+   if(action==='compress'){download(await src.save({useObjectStreams:true,addDefaultPage:false,objectsPerTick:50}),'optimize.pdf','application/pdf','PDF Araçları','PDF nesne yapısı optimize edildi')}
+  }
+  if(action==='imagepdf'){const out=await PDFDocument.create();for(const file of files){if(!file.type.startsWith('image/'))continue;const bytes=await file.arrayBuffer();const image=file.type==='image/png'?await out.embedPng(bytes):await out.embedJpg(bytes);const page=out.addPage([image.width,image.height]);page.drawImage(image,{x:0,y:0,width:image.width,height:image.height})}if(!out.getPageCount())throw new Error('PNG veya JPG dosyası seçin');download(await out.save({useObjectStreams:true}),'goruntuler.pdf','application/pdf','PDF Araçları','Resimler PDF yapıldı')}
+  if(action==='images'){
+   await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');
+   const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
+   pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+   const zip=new JSZip();
+   let pageCount=0;
+   for(const file of files){
+    if(file.type!=='application/pdf')continue;
+    const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+    for(let i=1;i<=doc.numPages;i++){
+     const page=await doc.getPage(i),viewport=page.getViewport({scale:1.5});
+     const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;
+     await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+     zip.file(`${file.name.replace(/\.pdf$/i,'')}-sayfa-${i}.png`,await blob.arrayBuffer());
+     pageCount++;
+    }
+   }
+   if(!pageCount)throw new Error('PDF dosyası seçin.');
+   const blob=await zip.generateAsync({type:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=u;a.download='pdf-sayfa-goruntuleri.zip';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+   $('#pdf-output').textContent=pageCount+' sayfa PNG olarak çıkarıldı.';addHistory('PDF Araçları',pageCount+' sayfa PNG olarak çıkarıldı',true);
+  }
+  }catch(error){$('#pdf-output').textContent='Hata: '+error.message;addHistory('PDF Araçları',error.message,false)}
+ };
+ const download=(bytes,name,type,tool,result)=>{const u=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);$('#pdf-output').textContent=result;addHistory(tool,result,true)};
+ $('#view').onclick=e=>{const b=e.target.closest('[data-pdf]');if(b)run(b.dataset.pdf)};
+});
+};
+P.converters=()=>{
+page(hd('Dönüştürücüler','JSON, XML, Base64, URL, metin, tarih, birim, renk ve QR araçları.')+`
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))">
+<section class="card"><b>JSON Formatter / Validator</b><textarea id="conv-json" spellcheck="false" placeholder='{"ad":"aSiKuRT"}'></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-json-format">Formatla</button><button class="btn ghost" id="conv-json-valid">Doğrula</button></div></section>
+<section class="card"><b>XML Formatter</b><textarea id="conv-xml" spellcheck="false" placeholder="<root><item>x</item></root>"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-xml-format">Formatla</button></div></section>
+<section class="card"><b>Base64</b><textarea id="conv-base" placeholder="Metin veya Base64"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-base-en">Encode</button><button class="btn ghost" id="conv-base-de">Decode</button></div></section>
+<section class="card"><b>URL Encode / Decode</b><textarea id="conv-url" placeholder="https://example.com/a b"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-url-en">Encode</button><button class="btn ghost" id="conv-url-de">Decode</button></div></section>
+<section class="card"><b>Metin Karşılaştırma</b><div class="row"><textarea id="conv-a"></textarea><textarea id="conv-b"></textarea></div><button class="btn" id="conv-compare">Karşılaştır</button><pre id="conv-compare-out"></pre></section>
+<section class="card"><b>Kelime / Karakter Sayacı</b><textarea id="conv-text"></textarea><pre id="conv-count">0 kelime · 0 karakter</pre></section>
+<section class="card"><b>Tarih Dönüştürücü</b><input id="conv-date" type="datetime-local"><div class="row" style="margin-top:8px"><button class="btn" id="conv-date-run">ISO / Unix dönüştür</button></div><pre id="conv-date-out"></pre></section>
+<section class="card"><b>Birim Dönüştürücü</b><div class="row"><input id="conv-unit-value" type="number" value="1"><select id="conv-unit"><option value="km-mile">Kilometre → Mil</option><option value="mile-km">Mil → Kilometre</option><option value="kg-lb">Kilogram → Pound</option><option value="lb-kg">Pound → Kilogram</option><option value="c-f">Celsius → Fahrenheit</option><option value="f-c">Fahrenheit → Celsius</option></select></div><pre id="conv-unit-out"></pre></section>
+<section class="card"><b>Renk Kodu</b><input id="conv-color" type="color" value="#55b8d5"><pre id="conv-color-out">#55B8D5</pre></section>
+<section class="card"><b>QR Kod</b><input id="conv-qr-text" placeholder="Metin veya URL"><div class="row" style="margin-top:8px"><button class="btn" id="conv-qr">QR oluştur</button></div><canvas id="conv-qr-canvas"></canvas></section>
+</div><pre id="conv-output">Sonuç burada görünür.</pre>`,()=>{
+ $('#conv-json-format').onclick=()=>{try{$('#conv-output').textContent=JSON.stringify(JSON.parse($('#conv-json').value),null,2);addHistory('JSON Formatter','Formatlama başarılı',true)}catch(e){$('#conv-output').textContent='Geçersiz JSON: '+e.message;addHistory('JSON Formatter','Geçersiz JSON',false)}};
+ $('#conv-json-valid').onclick=()=>{try{JSON.parse($('#conv-json').value);$('#conv-output').textContent='Geçerli JSON.';addHistory('JSON Validator','JSON geçerli',true)}catch(e){$('#conv-output').textContent='Geçersiz JSON: '+e.message;addHistory('JSON Validator','JSON geçersiz',false)}};
+ $('#conv-base-en').onclick=()=>{$('#conv-output').textContent=btoa(unescape(encodeURIComponent($('#conv-base').value)))};
+ $('#conv-base-de').onclick=()=>{try{$('#conv-output').textContent=decodeURIComponent(escape(atob($('#conv-base').value.trim())))}catch(e){$('#conv-output').textContent='Geçersiz Base64'}};
+ $('#conv-url-en').onclick=()=>{$('#conv-output').textContent=encodeURIComponent($('#conv-url').value)};
+ $('#conv-url-de').onclick=()=>{try{$('#conv-output').textContent=decodeURIComponent($('#conv-url').value)}catch(e){$('#conv-output').textContent='Geçersiz URL kodu'}};
+ $('#conv-xml-format').onclick=()=>{try{const x=new DOMParser().parseFromString($('#conv-xml').value,'application/xml');if(x.querySelector('parsererror'))throw new Error('Geçersiz XML');$('#conv-output').textContent=x.documentElement.outerHTML;addHistory('XML Formatter','Formatlama başarılı',true)}catch(e){$('#conv-output').textContent='Geçersiz XML: '+e.message;addHistory('XML Formatter','Formatlama başarısız',false)}};
+ $('#conv-compare').onclick=()=>{const a=$('#conv-a').value.split('\n'),b=$('#conv-b').value.split('\n'),lines=[];for(let i=0;i<Math.max(a.length,b.length);i++)if(a[i]!==b[i])lines.push(`${i+1}: ${a[i]||'(boş)'} != ${b[i]||'(boş)'}`);$('#conv-compare-out').textContent=lines.length?lines.join('\n'):'Metinler aynı.';addHistory('Metin karşılaştırma','Karşılaştırma tamamlandı',true)};
+ $('#conv-text').oninput=e=>{const s=e.target.value;$('#conv-count').textContent=(s.trim()?s.trim().split(/\s+/).length:0)+' kelime · '+s.length+' karakter'};
+ $('#conv-date-run').onclick=()=>{const d=new Date($('#conv-date').value);if(!$('#conv-date').value||isNaN(d)){$('#conv-date-out').textContent='Geçerli tarih seçin.';return}$('#conv-date-out').textContent='ISO: '+d.toISOString()+'\nUnix (ms): '+d.getTime()+'\nUnix (s): '+Math.floor(d.getTime()/1000);addHistory('Tarih dönüştürücü','Dönüşüm tamamlandı',true)};
+ const convUnit=()=>{const v=Number($('#conv-unit-value').value),type=$('#conv-unit').value,f={'km-mile':v=>v*.621371,'mile-km':v=>v*1.60934,'kg-lb':v=>v*2.20462,'lb-kg':v=>v*.453592,'c-f':v=>v*9/5+32,'f-c':v=>(v-32)*5/9};$('#conv-unit-out').textContent=Number.isFinite(v)?String(f[type](v)):'Geçerli sayı girin'};$('#conv-unit-value').oninput=convUnit;$('#conv-unit').onchange=convUnit;convUnit();
+ $('#conv-color').oninput=e=>{const h=e.target.value.slice(1),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);$('#conv-color-out').textContent=e.target.value.toUpperCase()+'\nRGB('+r+', '+g+', '+b+')'};
+ $('#conv-qr').onclick=async()=>{const text=$('#conv-qr-text').value.trim();if(!text)return toast('Metin girin');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode');const temp=document.createElement('div');new QRCode(temp,{text,width:256,height:256,colorDark:'#e8eef3',colorLight:'#111820'});setTimeout(()=>{const source=temp.querySelector('canvas')||temp.querySelector('img'),canvas=$('#conv-qr-canvas');canvas.width=256;canvas.height=256;if(source)canvas.getContext('2d').drawImage(source,0,0,256,256);addHistory('QR oluşturucu','QR oluşturuldu',true)},100)};
+});
+};
+
+P.security=()=>{
+const hashText=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+page(hd('Güvenlik Merkezi','Şifre, hash, anahtar ve QR güvenlik araçları.')+`
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr)">
+<section class="card"><b>Güçlü Şifre Üretici</b><label>Uzunluk<input id="sec-length" type="number" min="8" max="128" value="24"></label><label><input id="sec-symbol" type="checkbox" checked style="width:auto"> Semboller</label><div class="row" style="margin-top:8px"><button class="btn" id="sec-password">Üret</button></div><pre id="sec-password-out"></pre></section>
+<section class="card"><b>Şifre Gücü Kontrolü</b><input id="sec-check" type="password"><pre id="sec-check-out">Güç: —</pre></section>
+<section class="card"><b>SHA-256 Hash</b><textarea id="sec-hash-text"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="sec-hash-run">Hash hesapla</button></div><pre id="sec-hash-out"></pre></section>
+<section class="card"><b>Dosya Hash Kontrolü</b><input id="sec-file" type="file"><pre id="sec-file-out"></pre></section>
+<section class="card"><b>QR Kod Oluştur / Oku</b><input id="sec-qr-text" placeholder="Metin veya URL"><div class="row" style="margin-top:8px"><button class="btn" id="sec-qr-run">Oluştur</button><label style="max-width:220px">QR resim oku<input id="sec-qr-file" type="file" accept="image/*"></label></div><canvas id="sec-qr-canvas"></canvas><pre id="sec-qr-out"></pre></section>
+</div>`,()=>{
+ $('#sec-password').onclick=()=>{const n=Math.max(8,Math.min(128,+$('#sec-length').value||24));const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+($('#sec-symbol').checked?'!@#$%^&*_-+=':'');const data=crypto.getRandomValues(new Uint8Array(n));$('#sec-password-out').textContent=[...data].map(x=>chars[x%chars.length]).join('');addHistory('Şifre üretici','Güçlü parola üretildi',true)};
+ $('#sec-check').oninput=e=>{const s=e.target.value;let score=0;if(s.length>=8)score++;if(s.length>=12)score++;if(/[a-z]/.test(s)&&/[A-Z]/.test(s))score++;if(/\d/.test(s))score++;if(/[^A-Za-z0-9]/.test(s))score++;$('#sec-check-out').textContent='Güç: '+['Çok zayıf','Zayıf','Orta','İyi','Güçlü','Çok güçlü'][score]+' ('+s.length+' karakter)'};
+ $('#sec-hash-run').onclick=async()=>{$('#sec-hash-out').textContent=await hashText($('#sec-hash-text').value);addHistory('SHA-256','Metin hash hesaplandı',true)};
+ $('#sec-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))).map(b=>b.toString(16).padStart(2,'0')).join('');$('#sec-file-out').textContent=h;addHistory('Dosya hash','Dosya hash hesaplandı',true)};
+ $('#sec-qr-run').onclick=async()=>{const text=$('#sec-qr-text').value.trim();if(!text)return toast('QR içeriği girin');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode');const temp=document.createElement('div');new QRCode(temp,{text,width:256,height:256,colorDark:'#e8eef3',colorLight:'#111820'});setTimeout(()=>{const source=temp.querySelector('canvas')||temp.querySelector('img'),canvas=$('#sec-qr-canvas');canvas.width=256;canvas.height=256;canvas.getContext('2d').drawImage(source,0,0,256,256)},100)};
+ $('#sec-qr-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!('BarcodeDetector'in window)){ $('#sec-qr-out').textContent='Güncel Chrome veya Edge QR okuma API lazım.';return}try{const detector=new BarcodeDetector({formats:['qr_code']}),bitmap=await createImageBitmap(f),codes=await detector.detect(bitmap);$('#sec-qr-out').textContent=codes.length?codes.map(c=>c.rawValue).join('\\n'):'QR kod bulunamadı.'}catch(error){$('#sec-qr-out').textContent='QR okunamadı: '+error.message}};
+});
+};
+
+P.cloud=()=>{
+page(hd('Bulut Deposu','Google OAuth ile kişisel Google Drive dosyalarını listele, yükle ve indir.')+`
+<section class="card"><div class="row"><button class="btn" id="cloud-login">Google ile bağlan</button><button class="btn ghost" id="cloud-refresh" disabled>Listeyi yenile</button><button class="btn ghost" id="cloud-parent" disabled>Üst klasöre dön</button></div><p id="cloud-status" class="sub" style="margin:8px 0 0">Oturum durumu kontrol ediliyor...</p></section>
+<section class="card" style="margin-top:12px"><div class="row"><label>Dosya yükle<input id="cloud-files" type="file" multiple></label><label>Klasör adı<input id="cloud-folder-name" placeholder="Yeni klasör"></label></div><div class="row"><button class="btn" id="cloud-upload" disabled>Yükle</button><button class="btn ghost" id="cloud-folder" disabled>Klasör oluştur</button></div></section>
+<h2>Drive Dosyaları</h2><div class="list" id="cloud-list"></div>`,()=>{
+ let csrf='',folderId='root',parents=[];
+ const api=async(url,opt={})=>{const h={'Content-Type':'application/json',...(opt.headers||{})};if(csrf&&opt.method&&opt.method!=='GET')h['X-CSRF-Token']=csrf;const r=await fetch(url,{...opt,headers:h,credentials:'same-origin'});let d=null;try{d=await r.json()}catch{}if(!r.ok)throw new Error(d?.error||`HTTP ${r.status}`);return d};
+ const load=async()=>{try{const c=await api('/api/config');if(!c.csrfToken){const s=await api('/api/session',{method:'POST'});csrf=s.csrfToken}else csrf=c.csrfToken;if(!c.authenticated){$('#cloud-status').textContent='Google hesabıyla giriş yapmalısınız.';$('#cloud-login').disabled=false;return}$('#cloud-login').style.display='none';['cloud-refresh','cloud-upload','cloud-folder'].forEach(id=>$('#'+id).disabled=false);list()}catch(e){$('#cloud-status').textContent=e.message}};
+ const list=async()=>{try{$('#cloud-status').textContent='Dosyalar okunuyor...';const d=await api('/api/drive/files?folderId='+encodeURIComponent(folderId));$('#cloud-list').innerHTML=d.files.length?d.files.map(f=>`<div class="item"><span><b>${esc(f.name)}</b><small>${esc(f.mimeType)} · ${esc(f.size||'')}</small></span><span style="display:flex;gap:6px">${f.mimeType==='application/vnd.google-apps.folder'?`<button class="btn sm" data-cloud-open="${esc(f.id)}">Aç</button>`:`<button class="btn ghost sm" data-cloud-download="${esc(f.id)}" data-cloud-name="${esc(f.name)}">İndir</button>`}</span></div>`).join(''):'<div class="card"><small>Bu klasörde dosya yok.</small></div>';$('#cloud-status').textContent='Senkronizasyon aktif.';$('#cloud-parent').disabled=!parents.length}catch(e){$('#cloud-status').textContent=e.message}};
+ $('#cloud-login').onclick=()=>location.assign('/auth/google');$('#cloud-refresh').onclick=list;
+ $('#cloud-parent').onclick=()=>{folderId=parents.pop()||'root';list()};
+ $('#cloud-list').onclick=e=>{const open=e.target.closest('[data-cloud-open]'),down=e.target.closest('[data-cloud-download]');if(open){parents.push(folderId);folderId=open.dataset.cloudOpen;list()}if(down){const a=document.createElement('a');a.href='/api/drive/files/'+encodeURIComponent(down.dataset.cloudDownload)+'/download';a.download=down.dataset.cloudName||'dosya';a.click();addHistory('Bulut Deposu','Dosya indirme istendi',true)}};
+ $('#cloud-folder').onclick=async()=>{const name=$('#cloud-folder-name').value.trim();if(!name)return toast('Klasör adı girin');try{await api('/api/drive/folders',{method:'POST',body:JSON.stringify({name,parentId:folderId})});$('#cloud-folder-name').value='';toast('Klasör oluşturuldu');addHistory('Bulut Deposu','Klasör oluşturuldu',true);list()}catch(e){$('#cloud-status').textContent=e.message}};
+ $('#cloud-upload').onclick=async()=>{const files=[...$('#cloud-files').files];if(!files.length)return toast('Dosya seçin');const fd=new FormData();fd.append('folderId',folderId);files.forEach(f=>fd.append('files',f));try{const r=await fetch('/api/drive/files',{method:'POST',headers:{'X-CSRF-Token':csrf},body:fd,credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);$('#cloud-files').value='';toast(files.length+' dosya yüklendi');addHistory('Bulut Deposu',files.length+' dosya yüklendi',true);list()}catch(e){$('#cloud-status').textContent=e.message}};
+ load();
+});
+};
+
+P.notes=()=>{
+let editing=null;
+const getNotes=()=>load('asi_notes',[]);
+const render=()=>{const notes=getNotes().sort((a,b)=>b.updated-a.updated);$('#notes-list').innerHTML=notes.length?notes.map(n=>`<div class=\"item\"><span style=\"min-width:0\"><b>${esc(n.title)}</b><br><small>${esc(n.body.slice(0,100))}</small></span><span style=\"display:flex;gap:6px\"><button class=\"btn ghost sm\" data-note-edit=\"${esc(n.id)}\">Düzenle</button><button class=\"btn ghost sm\" data-note-delete=\"${esc(n.id)}\">Sil</button></span></div>`).join(''):'<div class=\"card\"><small>Not yok.</small></div>'};
+page(hd('Notlarım','Notlar bu tarayıcıda otomatik olarak saklanır.')+`<section class="card"><label>Başlık<input id="note-title"></label><label>Not<textarea id="note-body" style="min-height:180px"></textarea></label><div class="row" style="margin-top:12px"><button class="btn" id="note-save">Kaydet</button><button class="btn ghost" id="note-new">Yeni</button></div></section><h2>Notlar</h2><div class="list" id="notes-list"></div>`,()=>{
+ render();
+ $('#note-save').onclick=()=>{const title=$('#note-title').value.trim(),body=$('#note-body').value;if(!title&&!body)return toast('Başlık veya içerik girin');const notes=getNotes(),now=Date.now();if(editing){const n=notes.find(x=>x.id===editing);if(n){n.title=title||'Adsız not';n.body=body;n.updated=now}}else notes.unshift({id:crypto.randomUUID(),title:title||'Adsız not',body,updated:now});save('asi_notes',notes);editing=null;$('#note-title').value='';$('#note-body').value='';render();addHistory('Notlarım','Not kaydedildi',true);toast('Not kaydedildi')};
+ $('#note-new').onclick=()=>{editing=null;$('#note-title').value='';$('#note-body').value='';$('#note-title').focus()};
+ $('#note-body').oninput=()=>{if(editing){clearTimeout(window.__noteTimer);window.__noteTimer=setTimeout(()=>$('#note-save').click(),700)}};
+ $('#notes-list').onclick=e=>{const ed=e.target.closest('[data-note-edit]'),del=e.target.closest('[data-note-delete]');if(ed){const n=getNotes().find(x=>x.id===ed.dataset.noteEdit);if(n){editing=n.id;$('#note-title').value=n.title;$('#note-body').value=n.body;window.scrollTo({top:0,behavior:'smooth'})}}if(del&&confirm('Not silinsin mi?')){save('asi_notes',getNotes().filter(x=>x.id!==del.dataset.noteDelete));render();addHistory('Notlarım','Not silindi',true)}};
+});
+};
+
+P.history=()=>{
+const render=()=>{const items=load('asi_operation_history',[]);$('#history-list').innerHTML=items.length?items.map(x=>`<div class="item"><span><b>${esc(x.tool)}</b><br><small>${esc(x.result)}</small></span><span><span class="tag">${x.success?'Başarılı':'Başarısız'}</span><br><small>${esc(new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x.at)))}</small></span></div>`).join(''):'<div class="card"><small>İşlem geçmişi boş.</small></div>'};
+page(hd('İşlem Geçmişi','Son işlemler. Gizli anahtarlar veya parolalar kaydedilmez.')+`<div class="row"><button class="btn ghost" id="history-clear">Geçmişi temizle</button></div><div class="list" id="history-list"></div>`,()=>{render();$('#history-clear').onclick=()=>{if(confirm('İşlem geçmişi temizlensin mi?')){save('asi_operation_history',[]);render();toast('Geçmiş temizlendi')}}});
+};
+
+P.settings=()=>{
+page(hd('Sistem Ayarları','Menü ve oturum tercihleri.')+`<section class="card"><div class="row"><button class="btn" id="settings-nav-open">Menüyü aç</button><button class="btn ghost" id="settings-nav-close">Menüyü kapat</button><button class="btn ghost" id="settings-clear-local">Sadece bu sitenin yerel araç tercihini temizle</button></div><pre id="settings-output">Tercihler tarayıcıda saklanır.</pre></section>`,()=>{
+ $('#settings-nav-open').onclick=()=>{document.body.classList.remove('nav-closed');save('asi_nav_open',true);$('#settings-output').textContent='Menü açıldı.'};
+ $('#settings-nav-close').onclick=()=>{document.body.classList.add('nav-closed');save('asi_nav_open',false);$('#settings-output').textContent='Menü kapatıldı.'};
+ $('#settings-clear-local').onclick=()=>{['asi_recent_tools','asi_operation_history','asi_favorites','asi_notes'].forEach(k=>localStorage.removeItem(k));$('#settings-output').textContent='Favoriler, son kullanılanlar, notlar ve işlem geçmişi temizlendi.';toast('Yerel tercihler temizlendi')};
+});
+};
+
+P.help=()=>{
+page(hd('Yardım ve Destek','Google Cloud, Drive ve yerel araçlar hakkında kullanım bilgisi.')+`
+<section class="card"><h2>Google OAuth</h2><ul class="tips"><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Credentials</a> ekranında Web OAuth istemcisi oluşturun.</li><li>İzinli redirect URI olarak sunucu adresini + <code>/auth/google/callback</code> ekleyin.</li><li>Google Drive API ve OAuth consent screen yapılandırmalarını tamamlayın.</li><li>API anahtarı verilerini yalnızca sunucu ortamındaki <code>.env</code> dosyasına ekleyin.</li></ul></section>
+<section class="card" style="margin-top:12px"><h2>Desteklenen İşlemler</h2><ul class="tips"><li>Dosya Merkezi tarayıcıya IndexedDB ile kalıcı olarak kaydeder.</li><li>PDF işlemleri pdf-lib ve PDF.js kütüphaneleriyle tarayıcıda çalışır.</li><li>Bulut Deposu gerçek Google Drive API ile yükleme ve indirme yapar.</li><li>QR okuma özelliği tarayıcı destekliyorsa BarcodeDetector API'sini kullanır.</li></ul></section>`);
+};
+
 P.api=()=>{
-page(hd('API ANAHTAR','Rastgele test tokenı ve UUID üret. Bunlar Google veya başka bir sağlayıcının gerçek API anahtarları değildir.')+`
-<div class="card"><div class="row"><label>Ön ek<input id="ap" value="ask_"></label><label>Uzunluk<input id="al" type="number" min="8" max="128" value="40"></label><label>Karakter seti<select id="ac"><option value="a">Harf + Rakam</option><option value="h">Hex</option><option value="u">URL-güvenli</option></select></label><label>Adet<input id="an" type="number" min="1" max="20" value="3"></label></div>
-<div class="row"><button class="btn" id="ag">Anahtar üret</button><button class="btn ghost" id="au">UUID üret</button></div><div class="list" id="ao"></div></div>
-<h2>Kayıtlı Anahtarlarım</h2><div class="card"><small style="color:var(--mut)">Anahtarlar varsayılan olarak bu tarayıcıda kalır. İstersen Google hesabınla izin verip Drive'daki özel bir JSON dosyasına eşitleyebilirsin. OAuth erişim tokenı saklanmaz.</small>
-<div class="row" style="margin-top:12px"><label>Google OAuth Client ID<input id="drive-client-id" placeholder="...apps.googleusercontent.com" autocomplete="off"></label><button class="btn" id="drive-sync" type="button" disabled>Drive ile eşitle</button></div>
-<details style="margin:8px 0 12px;color:var(--mut);font-size:12px"><summary>İlk bağlantı kurulumu</summary><ol class="tips"><li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>'da Google Drive API'yi etkinleştir.</li><li>OAuth istemci kimliği oluştur: türü Web uygulaması, yetkili JavaScript kaynağı <code>https://asikurt23.github.io</code>.</li><li>İstemci kimliğini yukarıya yapıştırıp Drive ile eşitle'ye bas ve Google izin penceresini onayla.</li></ol><small>Uygulama yalnızca kendisinin oluşturduğu dosyaya erişim ister (drive.file). Test modundaki OAuth uygulamasında hesabını test kullanıcısı olarak eklemen gerekebilir.</small></details>
-<p id="drive-status" class="widget-note" role="status" aria-live="polite">Google Drive bağlantısı hazırlanıyor...</p>
-<div class="row" style="margin-top:12px"><label>Ad<input id="kn" placeholder="Örn: Test API"></label><label>Anahtar<input id="kv"></label><button class="btn" id="ks">Kaydet</button></div><div class="list" id="kl"></div></div>`,()=>{
-  const out=a=>$('#ao').innerHTML=a.map(k=>`<div class="item"><code>${esc(k)}</code><span><button class="btn sm" data-copy="${esc(k)}">Kopyala</button> <button class="btn ghost sm" data-use="${esc(k)}">Kullan</button></span></div>`).join('');
-  $('#ag').onclick=()=>{const n=Math.min(20,Math.max(1,+$('#an').value||1)),l=Math.min(128,Math.max(8,+$('#al').value||32));out(Array.from({length:n},()=>$('#ap').value+rnd(l,SETS[$('#ac').value])))};
-  $('#au').onclick=()=>out(Array.from({length:+$('#an').value||1},()=>crypto.randomUUID()));
-  $('#ao').onclick=e=>{const b=e.target.closest('[data-use]');if(b){$('#kv').value=b.dataset.use;$('#kn').focus()}};
-  const draw=()=>{const k=load('asi_keys',[]);$('#kl').innerHTML=k.map((x,i)=>`<div class="item"><span><b>${esc(x.n)}</b><br><code>${esc(x.v)}</code></span><span><button class="btn sm" data-copy="${esc(x.v)}">Kopyala</button> <button class="btn ghost sm" data-d="${i}">Sil</button></span></div>`).join('');
-    $('#kl').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=load('asi_keys',[]);k.splice(+b.dataset.d,1);save('asi_keys',k);draw()})};
-  const driveStatus=$('#drive-status');
-  const driveButton=$('#drive-sync');
-  const driveClientId=$('#drive-client-id');
-  const driveFileName='aSiKuRT API Keys.json';
-  driveClientId.value=load('asi_drive_client_id','');
-  driveClientId.addEventListener('change',()=>{
-    try{
-      const clientId=driveClientId.value.trim();
-      if(clientId)localStorage.setItem('asi_drive_client_id',JSON.stringify(clientId));
-      else localStorage.removeItem('asi_drive_client_id');
-    }catch(error){
-      driveStatus.textContent='OAuth istemci kimliği tarayıcıya kaydedilemedi: '+error.message;
-    }
-  });
-  const checkResponse=async(response,label)=>{
-    if(response.ok)return;
-    const detail=(await response.text()).slice(0,300);
-    throw new Error(`${label}: HTTP ${response.status}${detail?` — ${detail}`:''}`);
-  };
-  const parseKeyList=(value,label)=>{
-    if(!Array.isArray(value))throw new Error(`${label} anahtar listesi geçersiz.`);
-    return value.map((item,index)=>{
-      if(!item||typeof item.n!=='string'||typeof item.v!=='string'||!item.v.trim()){
-        throw new Error(`${label} anahtar listesinde ${index+1}. kayıt geçersiz.`);
-      }
-      return {n:item.n,v:item.v};
-    });
-  };
-  const getLocalKeys=()=>{
-    let raw;
-    try{raw=localStorage.getItem('asi_keys')}catch(error){throw new Error('Tarayıcıdaki anahtarlar okunamadı: '+error.message)}
-    if(!raw)return [];
-    try{return parseKeyList(JSON.parse(raw),'Tarayıcıdaki')}catch(error){
-      if(error instanceof SyntaxError)throw new Error('Tarayıcıdaki anahtar listesi JSON biçiminde geçersiz.');
-      throw error;
-    }
-  };
-  const findDriveFile=async(token)=>{
-    const params=new URLSearchParams({
-      q:`name = '${driveFileName}' and mimeType = 'application/json' and trashed = false`,
-      spaces:'drive',
-      fields:'files(id,name)',
-      pageSize:'10'
-    });
-    const response=await fetch(`https://www.googleapis.com/drive/v3/files?${params}`,{
-      headers:{Authorization:'Bearer '+token}
-    });
-    await checkResponse(response,'Drive dosyası aranamadı');
-    const data=await response.json();
-    return data.files?.[0]||null;
-  };
-  const readDriveKeys=async(token,file)=>{
-    const response=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?alt=media`,{
-      headers:{Authorization:'Bearer '+token}
-    });
-    await checkResponse(response,'Drive anahtarları okunamadı');
-    let data;
-    try{data=await response.json()}catch{throw new Error('Drive dosyasındaki JSON okunamadı.')}
-    return parseKeyList(data,'Drive dosyasındaki');
-  };
-  const writeDriveKeys=async(token,file,keys)=>{
-    const content=JSON.stringify(keys,null,2);
-    let response;
-    if(file){
-      response=await fetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(file.id)}?uploadType=media`,{
-        method:'PATCH',
-        headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-        body:content
-      });
-    }else{
-      const boundary='asikurt_'+crypto.randomUUID().replaceAll('-','');
-      const body=[
-        `--${boundary}`,
-        'Content-Type: application/json; charset=UTF-8',
-        '',
-        JSON.stringify({name:driveFileName,mimeType:'application/json'}),
-        `--${boundary}`,
-        'Content-Type: application/json; charset=UTF-8',
-        '',
-        content,
-        `--${boundary}--`,
-        ''
-      ].join('\r\n');
-      response=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name',{
-        method:'POST',
-        headers:{Authorization:'Bearer '+token,'Content-Type':`multipart/related; boundary="${boundary}"`},
-        body
-      });
-    }
-    await checkResponse(response,'Drive dosyası kaydedilemedi');
-  };
-  const syncToDrive=async(token)=>{
-    const localKeys=getLocalKeys();
-    const file=await findDriveFile(token);
-    const driveKeys=file?await readDriveKeys(token,file):[];
-    const merged=new Map();
-    [...driveKeys,...localKeys].forEach(item=>merged.set(item.v,item));
-    const keys=[...merged.values()];
-    await writeDriveKeys(token,file,keys);
-    try{localStorage.setItem('asi_keys',JSON.stringify(keys))}catch(error){
-      draw();
-      driveStatus.textContent=`${keys.length} anahtar Drive'a kaydedildi; tarayıcı listesi güncellenemedi: ${error.message}`;
-      return;
-    }
-    draw();
-    driveStatus.textContent=`${keys.length} anahtar Drive'daki "${driveFileName}" dosyasıyla eşitlendi.`;
-  };
-  driveButton.addEventListener('click',()=>{
-    const clientId=driveClientId.value.trim();
-    if(!clientId){
-      driveStatus.textContent='Önce Google OAuth Client ID girin.';
-      driveClientId.focus();
-      return;
-    }
-    if(!window.google?.accounts?.oauth2){
-      driveStatus.textContent='Google bağlantısı henüz hazır değil; biraz bekleyip tekrar deneyin.';
-      return;
-    }
-    driveButton.disabled=true;
-    driveStatus.textContent='Google izin penceresi açılıyor...';
-    try{
-      const tokenClient=window.google.accounts.oauth2.initTokenClient({
-        client_id:clientId,
-        scope:'https://www.googleapis.com/auth/drive.file',
-        callback:async response=>{
-          try{
-            if(response.error)throw new Error(response.error_description||response.error);
-            if(!response.access_token)throw new Error('Google erişim tokenı alınamadı.');
-            await syncToDrive(response.access_token);
-          }catch(error){
-            driveStatus.textContent='Drive eşitleme hatası: '+error.message;
-          }finally{
-            driveButton.disabled=false;
-          }
-        },
-        error_callback:error=>{
-          driveStatus.textContent='Google izin penceresi açılamadı: '+(error.message||error.type||'Bilinmeyen hata');
-          driveButton.disabled=false;
-        }
-      });
-      tokenClient.requestAccessToken({prompt:'consent'});
-    }catch(error){
-      driveStatus.textContent='Google bağlantısı başlatılamadı: '+error.message;
-      driveButton.disabled=false;
-    }
-  });
-  loadGoogleIdentityService().then(()=>{
-    driveButton.disabled=false;
-    driveStatus.textContent='Drive eşitlemesi hazır. OAuth Client ID girip bağlanın.';
-  }).catch(error=>{
-    driveStatus.textContent=error.message;
-  });
-  $('#ks').onclick=()=>{if(!$('#kv').value.trim())return toast('Anahtar boş');const k=load('asi_keys',[]);k.push({n:$('#kn').value.trim()||'Adsız',v:$('#kv').value.trim()});save('asi_keys',k);$('#kn').value=$('#kv').value='';draw()};
-  $('#ag').click();draw();
-});};
+page(hd('API & CLOUD STORAGE MERKEZİ','Google OAuth, gerçek API testleri ve kişisel Google Drive yedekleme.')+`
+<section class="cols" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:12px">
+ <article class="card"><b>Bağlantı Durumu</b><p id="api-connection-status" class="sub" style="margin:8px 0 0">Oturum hazırlanıyor...</p></article>
+ <article class="card"><b>Son Senkronizasyon</b><p id="api-last-sync" class="sub" style="margin:8px 0 0">—</p></article>
+ <article class="card"><b>Güvenlik</b><p class="sub" style="margin:8px 0 0">AES-256-GCM sunucu şifrelemesi · CSRF · HttpOnly oturum</p></article>
+</section>
+<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><b id="api-auth-title">Google hesabı bağlı değil</b><small id="api-auth-sub" style="display:block;margin-top:4px">Bağlantı için sunucu tarafında OAuth yapılandırılması gerekir.</small></div><div class="row" style="margin:0"><button class="btn" id="api-google-login">Google ile bağlan</button><button class="btn ghost" id="api-disconnect" style="display:none">Bağlantıyı kes</button></div></div></section>
+<h2>API Anahtarlarım</h2>
+<section class="card">
+ <div class="row"><label>Servis adı<input id="api-service-name" placeholder="Örn: OpenAI API"></label><label>API sağlayıcısı<input id="api-provider" placeholder="Örn: OpenAI / GitHub / Google"></label><label>Durum<select id="api-active"><option value="true">Aktif</option><option value="false">Pasif</option></select></label></div>
+ <div class="row"><label>API Key<input id="api-key" type="password" autocomplete="off"></label><label>API Secret<input id="api-secret" type="password" autocomplete="off"></label></div><div class="row"><button class="btn ghost sm" id="api-key-toggle" type="button">Anahtarı göster/gizle</button></div>
+ <div class="row"><label>API Endpoint<input id="api-endpoint" type="url" placeholder="https://api.example.com/v1/resource"></label></div>
+ <label>Açıklama<textarea id="api-description" style="min-height:70px" placeholder="Abonelik, izin veya kullanım notları"></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" id="api-save">Kaydı ekle</button><button class="btn ghost" id="api-cancel-edit" style="display:none">İptal</button></div>
+</section>
+<div class="row" style="margin-top:12px"><label>Arama<input id="api-search" placeholder="Servis veya sağlayıcı ara"></label><label>Filtre<select id="api-filter"><option value="all">Tümü</option><option value="active">Aktif</option><option value="inactive">Pasif</option></select></label></div>
+<div class="list" id="api-record-list"></div>
+<h2>Google Drive Bağlantısı &amp; Yedekleme</h2>
+<section class="card"><div class="row"><button class="btn" id="api-drive-sync">Şimdi senkronize et</button><button class="btn ghost" id="api-backups-load">Yedekleri listele</button></div><p id="api-drive-status" class="sub" style="margin:8px 0 0">Google Drive senkronizasyonu için giriş yapın.</p><div class="list" id="api-backup-list"></div></section>
+<h2>Son API Testi</h2><pre id="api-test-output" aria-live="polite">Henüz API isteği gönderilmedi.</pre>`,()=>{
+ let csrf='',editingId=null,records=[];
+ const apiFetch=async(url,options={})=>{const headers={'Content-Type':'application/json',...(options.headers||{})};if(csrf&&options.method&&options.method!=='GET')headers['X-CSRF-Token']=csrf;const response=await fetch(url,{...options,headers,credentials:'same-origin'});let data=null;try{data=await response.json()}catch{}if(!response.ok)throw new Error(data?.error||`HTTP ${response.status}`);return data};
+ const setStatus=text=>{$('#api-connection-status').textContent=text};
+ const clearForm=()=>{editingId=null;['api-service-name','api-provider','api-key','api-secret','api-endpoint','api-description'].forEach(id=>$('#'+id).value='');$('#api-active').value='true';$('#api-save').textContent='Kaydı ekle';$('#api-cancel-edit').style.display='none'};
+ const render=()=>{const q=$('#api-search').value.trim().toLowerCase(),filter=$('#api-filter').value;const visible=records.filter(r=>{const matches=!q||(r.serviceName+' '+r.provider).toLowerCase().includes(q);return matches&&(filter==='all'||(filter==='active'?r.active:!r.active))});$('#api-record-list').innerHTML=visible.length?visible.map(r=>`<div class="item"><span style="min-width:0"><b>${esc(r.serviceName)}</b><br><small>${esc(r.provider)} · ${r.active?'Aktif':'Pasif'} · ${esc(r.endpoint||'Endpoint yok')}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-api-test="${esc(r.id)}">Test et</button><button class="btn ghost sm" data-api-edit="${esc(r.id)}">Düzenle</button><button class="btn ghost sm" data-api-copy="${esc(r.id)}">Kopyala</button><button class="btn ghost sm" data-api-delete="${esc(r.id)}">Sil</button></span></div>`).join(''):'<div class="card"><small>Henüz kayıtlı API bulunmuyor.</small></div>'};
+ const loadRecords=async()=>{const data=await apiFetch('/api/records');records=data.records||[];render()};
+ const refresh=async()=>{try{let config=await apiFetch('/api/config');if(!config.csrfToken){const session=await apiFetch('/api/session',{method:'POST'});csrf=session.csrfToken}else csrf=config.csrfToken;if(config.authenticated){const me=await apiFetch('/api/me');$('#api-auth-title').textContent=me.name||me.email||'Google hesabı bağlı';$('#api-auth-sub').textContent=me.email||'Google hesabınız doğrulandı';$('#api-google-login').style.display='none';$('#api-disconnect').style.display='';$('#api-last-sync').textContent=me.lastSync?new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'medium'}).format(new Date(me.lastSync)):'Henüz senkronize edilmedi';setStatus(me.driveConnected?'Google Drive bağlı':'Google hesabı bağlı; Drive izni bekleniyor');if(me.driveConnected)$('#api-drive-status').textContent='Bağlantı aktif. Ana klasör: API_YONETIM_MERKEZI';await loadRecords()}else{$('#api-auth-title').textContent=config.oauthConfigured?'Google hesabı bağlı değil':'Google OAuth yapılandırması eksik';$('#api-auth-sub').textContent=config.oauthConfigured?'API kayıtlarını kişisel Drive hesabınıza bağlayın.':'Sunucu ortamında Client ID, Client Secret ve şifreleme anahtarı tanımlanmalıdır.';$('#api-google-login').disabled=!config.oauthConfigured;setStatus(config.oauthConfigured?'Bağlantı bekliyor':'OAuth kurulumu gerekli')}}catch(error){setStatus('Oturum hatası: '+error.message)}};
+ $('#api-save').onclick=async()=>{const payload={serviceName:$('#api-service-name').value.trim(),provider:$('#api-provider').value.trim(),apiKey:$('#api-key').value,apiSecret:$('#api-secret').value,endpoint:$('#api-endpoint').value.trim(),description:$('#api-description').value.trim(),active:$('#api-active').value==='true'};if(!payload.serviceName||!payload.provider)return toast('Servis adı ve sağlayıcı zorunlu');try{if(editingId)await apiFetch('/api/records/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(payload)});else await apiFetch('/api/records',{method:'POST',body:JSON.stringify(payload)});toast(editingId?'API kaydı güncellendi':'API kaydı oluşturuldu');clearForm();await loadRecords()}catch(error){toast(error.message)}};
+ $('#api-cancel-edit').onclick=clearForm;$('#api-key-toggle').onclick=()=>{$('#api-key').type=$('#api-key').type==='password'?'text':'password';$('#api-secret').type=$('#api-secret').type==='password'?'text':'password'};$('#api-search').oninput=render;$('#api-filter').onchange=render;
+ $('#api-record-list').onclick=async e=>{const test=e.target.closest('[data-api-test]'),edit=e.target.closest('[data-api-edit]'),copy=e.target.closest('[data-api-copy]'),del=e.target.closest('[data-api-delete]');if(test){const id=test.dataset.apiTest;$('#api-test-output').textContent='Gerçek API isteği gönderiliyor...';try{const data=await apiFetch('/api/records/'+encodeURIComponent(id)+'/test',{method:'POST',body:JSON.stringify({method:'GET'})});$('#api-test-output').textContent='HTTP '+data.status+' '+(data.statusText||'')+'\n\n'+JSON.stringify(data.data,null,2)}catch(error){$('#api-test-output').textContent='Hata: '+error.message}}if(edit){const r=records.find(x=>x.id===edit.dataset.apiEdit);if(!r)return;editingId=r.id;$('#api-service-name').value=r.serviceName;$('#api-provider').value=r.provider;$('#api-key').value=r.apiKey||'';$('#api-secret').value='';$('#api-endpoint').value=r.endpoint||'';$('#api-description').value=r.description||'';$('#api-active').value=r.active?'true':'false';$('#api-save').textContent='Değişiklikleri kaydet';$('#api-cancel-edit').style.display='';window.scrollTo({top:document.querySelector('#api-service-name').getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}if(copy){const r=records.find(x=>x.id===copy.dataset.apiCopy);if(r?.apiKey){navigator.clipboard.writeText(r.apiKey).then(()=>toast('API Key kopyalandı')).catch(()=>toast('Panoya kopyalama izni yok'))}else toast('API Key bulunamadı')}if(del){const r=records.find(x=>x.id===del.dataset.apiDelete);if(r&&confirm(`"${r.serviceName}" kaydı silinsin mi?`)){try{await apiFetch('/api/records/'+encodeURIComponent(r.id),{method:'DELETE'});toast('Kayıt silindi');await loadRecords()}catch(error){toast(error.message)}}}};
+ $('#api-google-login').onclick=()=>location.assign('/auth/google');
+ $('#api-disconnect').onclick=async()=>{if(!confirm('Google Drive bağlantısını kesmek istiyor musunuz?'))return;try{await apiFetch('/api/auth/disconnect',{method:'POST'});toast('Google Drive bağlantısı kesildi');refresh()}catch(error){toast(error.message)}};
+ $('#api-drive-sync').onclick=async()=>{const b=$('#api-drive-sync');b.disabled=true;$('#api-drive-status').textContent='Drive klasörleri ve kayıtlar senkronize ediliyor...';try{const data=await apiFetch('/api/drive/sync',{method:'POST'});$('#api-drive-status').textContent=`${data.count} kayıt Drive'a senkronize edildi.`;$('#api-last-sync').textContent=new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'medium'}).format(new Date(data.lastSync))}catch(error){$('#api-drive-status').textContent=error.message}finally{b.disabled=false}};
+ $('#api-backups-load').onclick=async()=>{try{const data=await apiFetch('/api/drive/backups');$('#api-backup-list').innerHTML=(data.backups||[]).map(b=>`<div class="item"><span><b>${esc(b.name)}</b><small>${esc(b.createdTime||'')}</small></span><button class="btn sm" data-api-restore="${esc(b.id)}">Geri yükle</button></div>`).join('')||'<div class="card"><small>Yedek bulunamadı.</small></div>'}catch(error){$('#api-drive-status').textContent=error.message}};
+ $('#api-backup-list').onclick=async e=>{const b=e.target.closest('[data-api-restore]');if(!b||!confirm('Seçili yedekten geri yükleme yapılsın mı? Mevcut kayıtlar değiştirilecektir.'))return;try{const data=await apiFetch('/api/drive/backups/'+encodeURIComponent(b.dataset.apiRestore)+'/restore',{method:'POST'});toast(data.restored+' kayıt geri yüklendi');await loadRecords()}catch(error){$('#api-drive-status').textContent=error.message}};
+ refresh();
+});
+};
 
 /* ---------- APK OLUŞTURUCU ---------- */
 P.apk=()=>{
@@ -1429,6 +1530,11 @@ page(hd('YAPAY ZEKA ARAÇLARI','Sık kullanılan yapay zeka araçları.')+`<div 
 function route(closeMobileMenu=false){
   const id=location.hash.replace(/^#\/?/,'')||'ana';
   const n=ALL.find(x=>x.id===id)||HOME;
+  if(n.id!=='ana'){
+    const recent=load('asi_recent_tools',[]).filter(x=>x.id!==n.id);
+    recent.unshift({id:n.id,title:n.t,at:new Date().toISOString()});
+    save('asi_recent_tools',recent.slice(0,20));
+  }
   document.title=(n.id==='ana'?'':n.t+' • ')+'aSiKuRT';
   $('#top-title').textContent=n.id==='ana'?'Ana Sayfa':n.t;
   document.querySelectorAll('#nav a').forEach(a=>{
@@ -1505,7 +1611,7 @@ route();
       if(!q('#q')){location.hash='#/ana';setTimeout(()=>q('#q')&&q('#q').focus(),200)}else q('#q').focus()}});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=14',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=35',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
   }
 })();
 </script>
