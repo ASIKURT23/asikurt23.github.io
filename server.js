@@ -572,6 +572,64 @@ app.post("/api/records/:id/test", async (req, res) => {
   }
 });
 
+app.get("/api/transport/status", async (req, res) => {
+  const sources = [
+    { id: "iett", name: "İETT", url: "https://iett.istanbul/" },
+    { id: "metro", name: "Metro İstanbul", url: "https://www.metro.istanbul/" },
+    { id: "marmaray", name: "Marmaray", url: "https://marmaray.gov.tr/" },
+    { id: "ibb", name: "İBB Açık Veri", url: "https://data.ibb.gov.tr/" }
+  ];
+  const results = await Promise.all(sources.map(async source => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(source.url, { method: "HEAD", signal: controller.signal });
+      return { ...source, reachable: response.ok, httpStatus: response.status, checkedAt: new Date().toISOString() };
+    } catch (error) {
+      return {
+        ...source,
+        reachable: false,
+        error: error.name === "AbortError" ? "Zaman aşımı" : "Bağlantı kurulamadı",
+        checkedAt: new Date().toISOString()
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }));
+  res.json({
+    sources: results,
+    liveApiConfigured: Boolean(process.env.IBB_IETT_API_URL || process.env.METRO_ISTANBUL_API_URL),
+    checkedAt: new Date().toISOString()
+  });
+});
+
+app.get("/api/transport/live/:provider", async (req, res) => {
+  const provider = req.params.provider;
+  const baseUrl = provider === "iett"
+    ? process.env.IBB_IETT_API_URL
+    : provider === "metro"
+      ? process.env.METRO_ISTANBUL_API_URL
+      : null;
+  if (!baseUrl) return res.status(503).json({ error: "Bu sağlayıcı için gerçek API URL'i sunucu ortamında tanımlı değil." });
+  const key = provider === "iett" ? process.env.IBB_IETT_API_KEY : process.env.METRO_ISTANBUL_API_KEY;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(baseUrl, {
+      headers: key ? { Authorization: `Bearer ${key}`, Accept: "application/json" } : { Accept: "application/json" },
+      signal: controller.signal
+    });
+    const text = await response.text();
+    let data;
+    try { data = JSON.parse(text); } catch { data = text.slice(0, 4000); }
+    res.status(response.ok ? 200 : 502).json({ httpStatus: response.status, data });
+  } catch (error) {
+    res.status(502).json({ error: error.name === "AbortError" ? "API isteği zaman aşımına uğradı." : `API bağlantı hatası: ${error.message}` });
+  } finally {
+    clearTimeout(timer);
+  }
+});
+
 app.use(express.static(ROOT, {
   extensions: ["html"],
   index: "index.html",

@@ -68,3 +68,17 @@ tarayıcı yerel depolamada kalıcı tutulur.
 - Dönüştürücüler: JSON/XML/Base64/URL, metin farkı, sayaç, tarih, birim, renk ve QR
 - Güvenlik: parola üretimi/gücü, SHA-256, dosya hash ve tarayıcı destekliyorsa QR okuma
 - Bulut Deposu: gerçek Drive listeleme, yükleme, indirme, klasör oluşturma ve OAuth senkronizasyonu
+## Ulaşım Merkezi
+
+Hat ve durak verileri, sağlanan otobüs/raylı sistem dosyalarından referans modülüne alınmıştır.
+Bu veriler canlı resmi tarife değildir; resmî saatler için IETT, Metro İstanbul, Marmaray ve
+İBB Açık Veri bağlantıları gösterilir.
+
+Gerçek canlı API bağlantısı için `.env` dosyasında:
+
+```env
+IBB_IETT_API_URL=
+IBB_IETT_API_KEY=
+METRO_ISTANBUL_API_URL=
+METRO_ISTANBUL_API_KEY=
+```

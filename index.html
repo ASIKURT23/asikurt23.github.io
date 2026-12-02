@@ -525,6 +525,7 @@ body.nav-closed .foot::after{content:"©";font-size:11px}
   <div id="view"></div>
 </main>
 <div id="toast"></div>
+<script src="/transport-data.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -570,6 +571,7 @@ const LOGO='';
 $('#brand').innerHTML=LOGO+'<svg class="brand-github" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span class="brand-name">aSiKuRT</span>';
 
 const ICONS={
+transport:'<path d="M7 17h10l2 3H5l2-3Z"/><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M8 7h8M8 11h8M8 14h.01M16 14h.01"/>',
 star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 folder:'<path d="M3 7h7l2 2h9v10H3V7Z"/><path d="M3 7V5h7l2 2"/>',
@@ -598,6 +600,7 @@ speed:'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 14 4-5M7 19h10"/>'
 };
 const HOME={id:'ana',t:'Ana Sayfa',i:'home',d:''};
 const NAV=[
+{id:'transport',t:'ULAŞIM MERKEZİ',i:'transport',d:'İstanbul toplu taşıma hat, durak ve hareket bilgileri.',category:'ULAŞIM MERKEZİ'},
 {id:'favorites',t:'Favorilerim',i:'star',d:'Favori araçlarınız.',category:'ANA MENÜ'},
 {id:'recent',t:'Son Kullanılanlar',i:'clock',d:'Son kullanılan araçlar.',category:'ANA MENÜ'},
 {id:'files',t:'Dosya Merkezi',i:'folder',d:'Dosya ve klasör işlemleri.',category:'YENİ ARAÇLAR'},
@@ -625,8 +628,8 @@ const NAV=[
 ];
 const ALL=[HOME,...NAV];
 const renderNav=(query='')=>{
-  const q=query.trim().toLower();
-  const items=ALL.filter(n=>n.id==='ana'||!q||(`${n.t} ${n.d||''}`).toLower().includes(q));
+  const q=query.trim().toLowerCase();
+  const items=ALL.filter(n=>n.id==='ana'||!q||(`${n.t} ${n.d||''}`).toLowerCase().includes(q));
   const groups=[];
   items.forEach(n=>{
     const category=n.category||(n.id==='ana'?'ANA MENÜ':'');
@@ -696,7 +699,7 @@ page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKu
   if(favItems.length){
     $('#home-favorites').innerHTML='<h2>Favorilerim</h2><div class="grid">'+favItems.slice(0,8).map(n=>`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(n.d||'')}</small></a>`).join('')+'</div>';
   }
-  const quickTools=['files','pdf','converters','security','cloud','notes','api','history'];
+  const quickTools=['transport','files','pdf','converters','security','cloud','notes','api','history'];
   $('#home-tools-grid').innerHTML=quickTools.map(id=>{
     const item=ALL.find(n=>n.id===id);
     return item?`<a class="card" href="#/${item.id}"><b>${esc(item.t)}</b><small>${esc(item.d||'')}</small></a>`:'';
@@ -947,6 +950,82 @@ P.help=()=>{
 page(hd('Yardım ve Destek','Google Cloud, Drive ve yerel araçlar hakkında kullanım bilgisi.')+`
 <section class="card"><h2>Google OAuth</h2><ul class="tips"><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Credentials</a> ekranında Web OAuth istemcisi oluşturun.</li><li>İzinli redirect URI olarak sunucu adresini + <code>/auth/google/callback</code> ekleyin.</li><li>Google Drive API ve OAuth consent screen yapılandırmalarını tamamlayın.</li><li>API anahtarı verilerini yalnızca sunucu ortamındaki <code>.env</code> dosyasına ekleyin.</li></ul></section>
 <section class="card" style="margin-top:12px"><h2>Desteklenen İşlemler</h2><ul class="tips"><li>Dosya Merkezi tarayıcıya IndexedDB ile kalıcı olarak kaydeder.</li><li>PDF işlemleri pdf-lib ve PDF.js kütüphaneleriyle tarayıcıda çalışır.</li><li>Bulut Deposu gerçek Google Drive API ile yükleme ve indirme yapar.</li><li>QR okuma özelliği tarayıcı destekliyorsa BarcodeDetector API'sini kullanır.</li></ul></section>`);
+};
+
+P.transport=()=>{
+const ref=window.ASIKURT_TRANSPORT_REFERENCE||{bus:{},rail:[]};
+const busCodes=Object.keys(ref.bus||{});
+const railLines=(ref.rail||[]);
+page(hd('ULAŞIM MERKEZİ','İstanbul toplu taşıma hatları, durakları ve resmî kaynak bağlantıları.')+`
+<section class="cols" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px">
+ <article class="card"><b>İETT</b><p id="transport-iett-status" class="sub" style="margin:8px 0 0">Kaynak durumu kontrol ediliyor...</p></article>
+ <article class="card"><b>Metro İstanbul</b><p id="transport-metro-status" class="sub" style="margin:8px 0 0">Kaynak durumu kontrol ediliyor...</p></article>
+ <article class="card"><b>Marmaray</b><p class="sub" style="margin:8px 0 0"><a href="https://marmaray.gov.tr/" target="_blank" rel="noopener noreferrer">Resmî Marmaray saatleri ↗</a></p></article>
+</section>
+<section class="card">
+ <div class="row"><label>Hat / istasyon ara<input id="transport-search" placeholder="Örn: 79G, M4, Kadıköy"></label><label>Tür<select id="transport-type"><option value="all">Tümü</option><option value="bus">Otobüs</option><option value="rail">Raylı sistem</option></select></label></div>
+ <div class="row"><button class="btn" id="transport-search-run">Ara</button><button class="btn ghost" id="transport-official-refresh">Kaynakları kontrol et</button></div>
+</section>
+<h2>Hatlar</h2><div class="grid" id="transport-lines"></div>
+<h2>Hat Detayı</h2><section class="card" id="transport-detail"><small>Bir hat seçin.</small></section>
+<h2>Güzergâh Arama</h2>
+<section class="card"><div class="row"><label>Başlangıç<input id="transport-origin" placeholder="Durak veya istasyon"></label><label>Varış<input id="transport-destination" placeholder="Durak veya istasyon"></label></div><button class="btn" id="transport-route-run">Alternatifleri göster</button><pre id="transport-route-output">Başlangıç ve varış girin.</pre></section>
+<h2>İstanbul Haritası</h2>
+<iframe title="İstanbul haritası" style="width:100%;height:380px;border:1px solid var(--line);border-radius:10px" src="https://www.openstreetmap.org/export/embed.html?bbox=28.7%2C40.85%2C29.35%2C41.25&amp;layer=mapnik" loading="lazy"></iframe>
+<p class="sub" style="margin-top:10px">Not: Ek dosyalardaki veriler referans/özellikle tahmini tarifedir. Canlı sefer veya araç konumu onaylanmadıysa gösterilmez. Resmî saatler için bağlantılar esas alınmalıdır.</p>
+<h2>Resmî Kaynaklar</h2><div class="row"><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://iett.istanbul/">İETT</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.metro.istanbul/SeferDurumlari/SeferDetaylari">Metro İstanbul Sefer Detayları</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://marmaray.gov.tr/">Marmaray</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://data.ibb.gov.tr/">İBB Açık Veri</a></div>`,()=>{
+ const favoriteKey='asi_transport_favorites';
+ const favorites=load(favoriteKey,[]);
+ const renderLines=()=>{
+  const q=$('#transport-search').value.trim().toLowerCase();
+  const type=$('#transport-type').value;
+  const items=[];
+  if(type==='all'||type==='bus')busCodes.forEach(code=>{
+   const b=ref.bus[code];const text=(code+' '+(b.hat_adi||'')).toLowerCase();
+   if(!q||text.includes(q)||Object.values(b.yonler||{}).some(y=>y.duraklar?.join(' ').toLowerCase().includes(q)))items.push({kind:'Otobüs',code,name:b.hat_adi||code,ref:b});
+  });
+  if(type==='all'||type==='rail')railLines.forEach(line=>{
+   const text=(line.kod+' '+line.guzergah+' '+line.istasyonlar.join(' ')).toLowerCase();
+   if(!q||text.includes(q))items.push({kind:line.kategori==='metro'?'Metro':line.kategori==='tramvay'?'Tramvay':line.kategori==='funikuler'?'Füniküler':'Teleferik',code:line.kod,name:line.guzergah,ref:line});
+  });
+  $('#transport-lines').innerHTML=items.length?items.map(x=>`<button class="card" data-transport-line="${esc(x.code)}" data-transport-kind="${esc(x.kind)}" style="text-align:left;width:100%;cursor:pointer"><b>${esc(x.code)}</b><div class="tag" style="display:inline-block;margin-left:6px">${esc(x.kind)}</div><small style="margin-top:8px">${esc(x.name)}</small></button>`).join(''):`<div class="card"><small>Arama eşleşmesi bulunamadı. Resmî kaynaklarda doğrulayın.</small></div>`;
+ };
+ const showBus=(code,b)=>{
+  const directions=Object.entries(b.yonler||{});
+  $('#transport-detail').innerHTML=`<b>${esc(code)} · ${esc(b.hat_adi||'')}</b><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-transport-favorite="${esc(code)}">${favorites.includes(code)?'Favoriden çıkar':'Favoriye ekle'}</button></div>`+directions.map(([name,dir])=>{
+   const times=[];
+   ['İş Günleri','Cumartesi','Pazar'].forEach(day=>{if(Array.from(dir[day]||[]).length)times.push({day,list:dir[day]})});
+   const firstLast=times.map(t=>`${esc(t.day)}: ${esc(t.list[0]||'—')} – ${esc(t.list[t.list.length-1]||'—')}`);
+   return `<h2>${esc(name)}</h2><small>${esc(dir.duraklar?.length||0)} durak · ${esc(firstLast.join(' | '))}</small><div class="list" style="max-height:260px;overflow:auto;margin-top:8px">${(dir.duraklar||[]).map((stop,i)=>`<div class="item"><span>${i+1}. ${esc(stop)}</span></div>`).join('')}</div><h2>Sefer Saatleri</h2>${times.map(t=>`<p><b>${esc(t.day)}</b><br><small>${t.list.map(x=>esc(x)).join(', ')}</small></p>`).join('')}`;
+  }).join('')+`<p class="sub" style="margin-top:12px">Veri ek dosya referansından alınmıştır ve canlı resmi tarife değildir.</p>`;
+ };
+ const showRail=(line)=>{
+  const period=Object.entries(line.saatler||{})[0];
+  const first=period?.[1]?.[0]||'—',last=period?.[1]?.[1]||'—';
+  $('#transport-detail').innerHTML=`<b>${esc(line.kod)} · ${esc(line.guzergah)}</b><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-transport-favorite="${esc(line.kod)}">${favorites.includes(line.kod)?'Favoriden çıkar':'Favoriye ekle'}</button></div><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:10px"><div class="card"><small>İlk hareket</small><b>${esc(first)}</b></div><div class="card"><small>Son hareket</small><b>${esc(last)}</b></div><div class="card"><small>Toplam süre</small><b>${line.sureSn?Math.round(line.sureSn/60)+' dk':'—'}</b></div><div class="card"><small>Sefer sıklığı</small><b>${line.siklikSn?Math.round(line.siklikSn/60)+' dk':'Kaynakta yok'}</b></div></div><h2>İstasyonlar</h2><div class="list">${line.istasyonlar.map((stop,i)=>`<div class="item"><span>${i+1}. ${esc(stop)}</span></div>`).join('')}</div>${line.uyari?`<p class="sub" style="margin-top:10px"><b>Geçici durum:</b> ${esc(line.uyari)}</p>`:''}${line.notlar?`<p class="sub">${line.notlar.map(esc).join('<br>')}</p>`:''}<p class="sub" style="margin-top:12px">Saat ve sıklık ek dosyadan referans/tahmini olarak alınmıştır; resmî tarife için Metro İstanbul bağlantısını kullanın.</p>`;
+ };
+ $('#transport-search-run').onclick=renderLines;$('#transport-search').oninput=renderLines;$('#transport-type').onchange=renderLines;
+ $('#transport-lines').onclick=e=>{
+  const b=e.target.closest('[data-transport-line]');if(!b)return;
+  const code=b.dataset.transportLine,recent=load('asi_transport_recent',[]).filter(x=>x!==code);recent.unshift(code);save('asi_transport_recent',recent.slice(0,20));
+  addHistory('Ulaşım Merkezi',code+' hat bilgisi açıldı',true);
+  const bus=ref.bus[code];if(bus)showBus(code,bus);else{const line=railLines.find(x=>x.kod===code);if(line)showRail(line)}
+ };
+ $('#transport-detail').onclick=e=>{const b=e.target.closest('[data-transport-favorite]');if(!b)return;const code=b.dataset.transportFavorite,idx=favorites.indexOf(code);if(idx>=0)favorites.splice(idx,1);else favorites.push(code);save(favoriteKey,favorites);toast(idx>=0?'Favoriden çıkarıldı':'Favoriye eklendi');renderLines();const bus=ref.bus[code];if(bus)showBus(code,bus);else{const line=railLines.find(x=>x.kod===code);if(line)showRail(line)}};
+ const loadStatus=async()=>{
+  try{const r=await fetch('/api/transport/status');if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();const get=id=>d.sources.find(x=>x.id===id);
+   const i=get('iett'),m=get('metro');$('#transport-iett-status').textContent=i.reachable?`İETT erişilebilir · HTTP ${i.httpStatus}`:'İETT şu anda doğrulanamadı · '+(i.error||'');$('#transport-metro-status').textContent=m.reachable?`Metro İstanbul erişilebilir · HTTP ${m.httpStatus}`:'Metro İstanbul doğrulanamadı · '+(m.error||'');
+  }catch(e){$('#transport-iett-status').textContent='Kaynak durumu alınamadı';$('#transport-metro-status').textContent='Kaynak durumu alınamadı'}
+ };
+ $('#transport-official-refresh').onclick=loadStatus;
+ $('#transport-route-run').onclick=()=>{const origin=$('#transport-origin').value.trim().toLowerCase(),dest=$('#transport-destination').value.trim().toLowerCase();if(!origin||!dest){$('#transport-route-output').textContent='Başlangıç ve varış gerekli.';return}const results=[];
+  railLines.forEach(line=>{const stations=line.istasyonlar.map(x=>x.toLowerCase());const oi=stations.findIndex(x=>x.includes(origin)),di=stations.findIndex(x=>x.includes(dest));if(oi>=0&&di>=0&&oi!==di){const count=Math.abs(di-oi);results.push(`${line.kod} · ${oi<di?'Gidiş':'Dönüş'}: ${line.istasyonlar[Math.min(oi,di)]} → ${line.istasyonlar[Math.max(oi,di)]} · yaklaşık ${Math.round(line.sureSn/Math.max(1,line.istasyonlar.length-1)*count/60)} dk`)}})
+  busCodes.forEach(code=>{const bus=ref.bus[code];Object.values(bus.yonler||{}).forEach(dir=>{const stops=(dir.duraklar||[]).map(x=>x.toLowerCase());if(stops.some(x=>x.includes(origin))&&stops.some(x=>x.includes(dest))&&stops.findIndex(x=>x.includes(origin))!==stops.findIndex(x=>x.includes(dest)))results.push(`${code} · Otobüs güzergahında ${origin} ve ${dest} eşleşmesi bulundu`)})});
+  $('#transport-route-output').textContent=results.length?'Açık metin eşleşmeleri:\n'+[...new Set(results)].slice(0,30).join('\n'):'Bu ek metin eşleşmesinde doğrudan güzergâh bulunamadı. İETT/Metro resmî güzergâh araçlarını veya tam durak adını kullanın.';
+  addHistory('Ulaşım Merkezi','Güzergâh araması yapıldı',results.length>0);
+ };
+ renderLines();loadStatus();
+});
 };
 
 P.api=()=>{
@@ -1632,7 +1711,7 @@ route();
       if(!q('#q')){location.hash='#/ana';setTimeout(()=>q('#q')&&q('#q').focus(),200)}else q('#q').focus()}});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=37',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=39',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
   }
 })();
 </script>
