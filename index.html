@@ -640,6 +640,13 @@ const renderNav=(query='')=>{
 };
 renderNav();
 $('#nav-search').oninput=e=>renderNav(e.target.value);
+$('#nav').addEventListener('click',e=>{
+  const link=e.target.closest('a[data-id]');
+  if(!link)return;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.remove('on'));
+  link.classList.add('on');
+  link.setAttribute('aria-current','page');
+});
 
 const view=$('#view'),P={};
 const hd=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
@@ -1542,7 +1549,7 @@ page(hd('YAPAY ZEKA ARAÇLARI','Sık kullanılan yapay zeka araçları.')+`<div 
 
 /* ---------- ROUTER ---------- */
 function route(closeMobileMenu=false){
-  const id=location.hash.replace(/^#\/?/,'')||'ana';
+  const id=(location.hash.replace(/^#\/?/,'').split(/[?&]/)[0]||'ana');
   const n=ALL.find(x=>x.id===id)||HOME;
   if(n.id!=='ana'){
     const recent=load('asi_recent_tools',[]).filter(x=>x.id!==n.id);
@@ -1625,7 +1632,7 @@ route();
       if(!q('#q')){location.hash='#/ana';setTimeout(()=>q('#q')&&q('#q').focus(),200)}else q('#q').focus()}});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=36',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=37',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
   }
 })();
 </script>
