@@ -331,9 +331,14 @@ body.nav-closed .foot::after{content:"©";font-size:11px}
 .trend-item a:hover{border-color:var(--line);background:var(--panel2)}
 .trend-rank{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid var(--line);border-radius:7px;color:var(--gold2);font-size:11px}
 .trend-query{font-size:13px;font-weight:600}
+#home-tools{margin-top:18px}
+#home-tools h2{margin-bottom:10px}
+#home-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#home-tools-grid a.card{min-height:92px}
 @media(max-width:860px){
   .home-screen{min-height:calc(100vh - 60px);padding:22px 16px 32px}
   .home-screen .home-widgets{grid-template-columns:minmax(0,1fr)}
+  #home-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   aside{width:270px;padding:16px 12px 12px 46px;transform:translateX(0)}
   body.nav-closed aside{width:270px;margin-left:0;padding:16px 12px 12px 46px;transform:translateX(-100%)}
   body.nav-closed .brand{min-height:44px;margin-bottom:12px;padding:4px 8px;justify-content:flex-start}
@@ -673,6 +678,10 @@ page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKu
 <ol class="news-list" id="news-list" aria-live="polite"><li class="widget-status">En çok okunan haberler yükleniyor…</li></ol>
 <a class="widget-source" href="https://news.google.com/?hl=tr&amp;gl=TR&amp;ceid=TR:tr" target="_blank" rel="noopener noreferrer">Google Haberler'de tümünü gör ↗</a>
 </article>
+</section>
+<section id="home-tools" aria-label="Hızlı araçlar">
+<h2>Araç Kutusu</h2>
+<div class="grid" id="home-tools-grid"></div>
 </section>`,()=>{
   $('#view > .pg').classList.add('home-screen');
   const favIds=load('asi_favorites',[]);
@@ -680,6 +689,11 @@ page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKu
   if(favItems.length){
     $('#home-favorites').innerHTML='<h2>Favorilerim</h2><div class="grid">'+favItems.slice(0,8).map(n=>`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(n.d||'')}</small></a>`).join('')+'</div>';
   }
+  const quickTools=['files','pdf','converters','security','cloud','notes','api','history'];
+  $('#home-tools-grid').innerHTML=quickTools.map(id=>{
+    const item=ALL.find(n=>n.id===id);
+    return item?`<a class="card" href="#/${item.id}"><b>${esc(item.t)}</b><small>${esc(item.d||'')}</small></a>`:'';
+  }).join('');
   const searchGoogle=()=> {
     const q=$('#q').value.trim();
     if(!q){return;}
@@ -1611,7 +1625,7 @@ route();
       if(!q('#q')){location.hash='#/ana';setTimeout(()=>q('#q')&&q('#q').focus(),200)}else q('#q').focus()}});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=35',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=36',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
   }
 })();
 </script>
