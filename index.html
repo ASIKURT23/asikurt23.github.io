@@ -72,6 +72,22 @@ iframe#pv{width:100%;height:340px;border:1px solid var(--line);border-radius:12p
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--gold);color:#111;font-weight:700;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 ul.tips{padding-left:20px;line-height:1.8;color:#d0d3d6}
+.webos-release{display:grid;gap:14px}
+.release-banner{padding:22px;border:1px solid #2b4654;border-radius:12px;background:radial-gradient(ellipse at 100% 0,rgba(85,184,213,.12),transparent 55%),#111820}
+.release-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.release-banner h2{margin:0 0 8px;color:#edf3f7;font-size:21px}
+.release-banner p,.release-copy{color:#aebbc5;font-size:13px;line-height:1.7}
+.release-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.release-card{height:100%}
+.release-card p{margin:8px 0;color:#aebbc5;font-size:13px;line-height:1.65}
+.release-card p code{word-break:break-all}
+.release-card ul,.release-steps{padding-left:20px;color:#b5c1ca;font-size:13px;line-height:1.75}
+.release-file{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #26333e}
+.release-file code{color:#a6d9e8;font-size:11px;word-break:break-all}
+.release-note{padding:14px 16px;border:1px solid #2b3a46;border-radius:10px;background:#141d26;color:#b5c1ca;font-size:12px;line-height:1.7}
+.release-note b{color:#dce7ee}
+.release-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:520px){.release-banner{padding:17px}.release-banner h2{font-size:18px}.release-file{align-items:flex-start;flex-direction:column}}
 @media(max-width:860px){
 aside{position:fixed;left:0;top:0;bottom:0;margin-left:0!important}
 body.nav-closed aside{transform:translateX(-100%)}
@@ -1126,7 +1142,7 @@ P.lg=()=>{
 page(hd('LG','LG TV için resmi destek ve geliştirici bağlantıları.')+links([
 ['LG Destek (TR)','https://www.lg.com/tr/destek/','Kılavuz, yazılım güncelleme, servis'],
 ['webOS TV Developer','https://webostv.developer.lge.com/','webOS uygulama geliştirme ve dokümanlar'],
-['webOS Dev Manager Desktop v1.99.5','https://github.com/webosbrew/dev-manager-desktop/releases/tag/v1.99.5','Windows, macOS ve Linux için masaüstü sürümü'],
+['webOS Dev Manager Desktop v1.99.21','https://github.com/webosbrew/dev-manager-desktop/releases/tag/v1.99.21','Windows, macOS ve Linux için masaüstü sürümü'],
 ['Dev Manager Desktop Sürümleri','https://github.com/webosbrew/dev-manager-desktop/releases','Tüm Dev Manager Desktop sürümleri'],
 ['webOS IPTV Player v1.15.0','https://github.com/lennylxx/webos-iptv-player/releases/tag/v1.15.0','webOS IPTV Player sürüm paketi'],
 ['webOS Homebrew Uygulamaları','https://repo.webosbrew.org/apps/','Homebrew uygulama deposu'],
@@ -1134,7 +1150,64 @@ page(hd('LG','LG TV için resmi destek ve geliştirici bağlantıları.')+links(
 ['LG ThinQ','https://www.lg.com/tr/thinq','Telefonla TV ve cihaz kontrolü'],
 ['Plex','https://www.plex.tv/','Kendi medya sunucun'],
 ['Kodi','https://kodi.tv/','Açık kaynak medya oynatıcı']
-])+`<h2>Pratik İpuçları</h2><div class="card"><ul class="tips"><li>Yazılım güncelleme: Ayarlar → Tüm Ayarlar → Genel → Bu TV Hakkında → Güncellemeleri Kontrol Et.</li><li>Yavaş internet: Wi-Fi yerine kablo dene veya DNS'i 1.1.1.1 / 8.8.8.8 yap (Ağ → Gelişmiş Wi-Fi Ayarları).</li><li>Uygulama donuyorsa: TV'yi kapat, fişten çek, 30 sn bekle, tekrar aç.</li></ul><small style="color:var(--mut)">Menü adları model ve webOS sürümüne göre değişebilir.</small></div>`);};
+])+`
+<h2>aSiKuRT webOS Uygulamaları</h2>
+<section class="webos-release" aria-label="aSiKuRT webOS uygulamaları sürüm notları">
+  <header class="release-banner">
+    <div class="release-meta"><span class="tag">SÜRÜM 1.1.0</span><span class="tag">LG webOS TV</span><span class="tag">IPK kurulum paketi</span></div>
+    <h2>Hava Durumu ve Namaz Vakitleri</h2>
+    <p>LG webOS televizyonları için hazırlanan iki aSiKuRT uygulaması; günlük hava durumunu ve namaz vakitlerini TV ekranında kolayca takip etmenizi sağlar. Bu sayfada sürüm özeti, kurulum paketleri ve katkı bilgileri bir arada sunulmuştur.</p>
+    <div class="release-actions">
+      <a class="btn" href="downloads/webos/com.asikurt.webos.hava_1.1.0_all.ipk" download>Hava Durumu IPK indir</a>
+      <a class="btn ghost" href="downloads/webos/com.asikurt.webos.namaz_1.1.0_all.ipk" download>Namaz Vakitleri IPK indir</a>
+    </div>
+  </header>
+
+  <div class="release-grid">
+    <article class="card release-card">
+      <span class="tag">com.asikurt.webos.hava • 1.1.0</span>
+      <h3 style="margin-top:12px">Hava Durumu</h3>
+      <p>Konuma göre güncel hava koşullarını ve tahminleri, TV ekranına uygun bir görünümde takip edin.</p>
+      <ul><li>Anlık sıcaklık, hissedilen sıcaklık ve hava durumu açıklaması</li><li>Nem, rüzgâr, yağış olasılığı ve basınç bilgileri</li><li>Gün doğumu ve gün batımı saatleri</li><li>Saatlik ve 5 günlük tahmin görünümü</li><li>Uygulama içinden yenileme</li></ul>
+      <div class="release-file"><code>com.asikurt.webos.hava_1.1.0_all.ipk</code><a class="btn sm" href="downloads/webos/com.asikurt.webos.hava_1.1.0_all.ipk" download>İndir</a></div>
+      <p><small>SHA-256: <code>66afcceb27e47468c72258f53eaf4d01780b3de4a292404b2b5ce52871d33f62</code></small></p>
+    </article>
+    <article class="card release-card">
+      <span class="tag">com.asikurt.webos.namaz • 1.1.0</span>
+      <h3 style="margin-top:12px">Namaz Vakitleri</h3>
+      <p>Günlük vakitleri ve sıradaki vakte kalan süreyi salon ekranından kolayca görün.</p>
+      <ul><li>Konum ve tarihe göre günlük vakit görünümü</li><li>Sıradaki vakit için saat, dakika ve saniye cinsinden geri sayım</li><li>Mevcut vakit aralığı ve gün içindeki ilerleme bilgisi</li><li>Hicrî tarih dahil tarih gösterimi</li><li>Ek olarak anlık hava durumu özeti ve yenileme</li></ul>
+      <div class="release-file"><code>com.asikurt.webos.namaz_1.1.0_all.ipk</code><a class="btn sm" href="downloads/webos/com.asikurt.webos.namaz_1.1.0_all.ipk" download>İndir</a></div>
+      <p><small>SHA-256: <code>e8763a043bb379cac08790dcab71f05806a6156211284e3d76eec64877fdf3d1</code></small></p>
+    </article>
+  </div>
+
+  <div class="release-grid">
+    <article class="card release-card">
+      <h3>Kurulum</h3>
+      <ol class="release-steps">
+        <li>TV modelinizin webOS sürümünün ve kurulum yönteminin uygulamayla uyumlu olduğunu kontrol edin.</li>
+        <li>LG'nin geliştirici belgelerini izleyerek TV'de gerekli geliştirici ayarlarını etkinleştirin.</li>
+        <li>Bilgisayarınızda webOS Dev Manager Desktop'ı açıp TV'nize bağlanın.</li>
+        <li>İndirdiğiniz IPK dosyasını kurulum aracında seçin; kurulum tamamlandıktan sonra uygulamayı TV'den başlatın.</li>
+      </ol>
+      <div class="release-actions">
+        <a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://webostv.developer.lge.com/">Resmî webOS geliştirici belgeleri</a>
+        <a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="https://github.com/webosbrew/dev-manager-desktop/releases/tag/v1.99.21">Dev Manager Desktop v1.99.21</a>
+      </div>
+    </article>
+    <article class="card release-card">
+      <h3>Geliştirici ve topluluk katkıları</h3>
+      <p>Uygulamaların farklı LG TV modellerinde sınanması, hata bildirimleri ve yeni özellik önerileri geliştirme sürecine değerli katkı sağlar.</p>
+      <ul><li>Yeni fikirler: görünüm, erişilebilirlik ve kullanımı kolaylaştıran geliştirmeler</li><li>Test: TV modeli, webOS sürümü ve gözlenen sonucu paylaşın</li><li>Hata bildirimi: tekrar üretme adımlarını ve beklenen davranışı ekleyin</li><li>Dokümantasyon ve Türkçe metinler için iyileştirme önerileri</li></ul>
+      <p>Katkı veya öneri iletirken uygulamanın adını ve sürümünü (1.1.0), TV modelini, webOS sürümünü ve mümkünse ekran görüntüsünü belirtin.</p>
+      <div class="release-actions"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://github.com/ASIKURT23/asikurt23.github.io/issues/new?title=webOS%20uygulama%20geri%20bildirimi">GitHub'da öneri veya hata bildir</a></div>
+    </article>
+  </div>
+
+  <div class="release-note" role="note"><b>Uyumluluk notu:</b> Yükleme adımları, Developer Mode gereksinimleri ve kullanılabilir özellikler TV modeli ile webOS sürümüne göre değişebilir. Konuma bağlı bilgiler ve güncel hava durumu için TV'nin konum erişimi ve internet bağlantısı gerekebilir. Paketler, bu sayfada belirtilen sürüm 1.1.0 dosyalarıdır.</div>
+</section>
+<h2>Pratik İpuçları</h2><div class="card"><ul class="tips"><li>Yazılım güncelleme: Ayarlar → Tüm Ayarlar → Genel → Bu TV Hakkında → Güncellemeleri Kontrol Et.</li><li>Yavaş internet: Wi-Fi yerine kablo dene veya DNS'i 1.1.1.1 / 8.8.8.8 yap (Ağ → Gelişmiş Wi-Fi Ayarları).</li><li>Uygulama donuyorsa: TV'yi kapat, fişten çek, 30 sn bekle, tekrar aç.</li></ul><small style="color:var(--mut)">Menü adları model ve webOS sürümüne göre değişebilir.</small></div>`);};
 
 /* ---------- M3U LİST ---------- */
 const nameOf=l=>{
