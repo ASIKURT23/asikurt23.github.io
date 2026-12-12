@@ -13,7 +13,7 @@ $apps = @(
         Title = "Hava Durumu"
         Description = "LG webOS televizyonlar için konuma bağlı anlık hava durumu ve tahminler."
         IconUri = "https://asikurt23.github.io/downloads/webos/com.asikurt.webos.hava.png"
-        IpkUrl = "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-apps-v1.1.0/com.asikurt.webos.hava_1.1.0_all.ipk"
+        IpkUrl = "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-hava-v1.1.0/com.asikurt.webos.hava_1.1.0_all.ipk"
         ManifestName = "com.asikurt.webos.hava.manifest.json"
         Sha256 = "66afcceb27e47468c72258f53eaf4d01780b3de4a292404b2b5ce52871d33f62"
     }
@@ -23,7 +23,7 @@ $apps = @(
         Title = "Namaz Vakitleri"
         Description = "LG webOS TV için günlük namaz vakitleri, Hicrî tarih ve sıradaki vakte geri sayım."
         IconUri = "https://asikurt23.github.io/downloads/webos/com.asikurt.webos.namaz.png"
-        IpkUrl = "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-apps-v1.1.0/com.asikurt.webos.namaz_1.1.0_all.ipk"
+        IpkUrl = "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-namaz-v1.1.0/com.asikurt.webos.namaz_1.1.0_all.ipk"
         ManifestName = "com.asikurt.webos.namaz.manifest.json"
         Sha256 = "e8763a043bb379cac08790dcab71f05806a6156211284e3d76eec64877fdf3d1"
     }

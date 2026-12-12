@@ -7,7 +7,7 @@
   "appDescription": "Konuma göre güncel hava durumu ve tahminler.",
   "iconUri": "https://asikurt23.github.io/downloads/webos/com.asikurt.webos.hava.png",
   "rootRequired": false,
-  "ipkUrl": "https://asikurt23.github.io/downloads/webos/com.asikurt.webos.hava_1.1.0_all.ipk",
+  "ipkUrl": "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-hava-v1.1.0/com.asikurt.webos.hava_1.1.0_all.ipk",
   "ipkHash": {
     "sha256": "66afcceb27e47468c72258f53eaf4d01780b3de4a292404b2b5ce52871d33f62"
   }
