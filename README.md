@@ -88,6 +88,8 @@ METRO_ISTANBUL_API_KEY=
 Hava Durumu ve Namaz Vakitleri uygulamalarının özellikleri, kurulum bilgileri ve indirilebilir IPK paketleri:
 
 - [Tanıtım ve indirme sayfası](https://asikurt23.github.io/webos/)
+- [Namaz Vakitleri uygulama sayfası](https://asikurt23.github.io/webos/namaz-vakitleri-ipk/)
+- [Hava Durumu uygulama sayfası](https://asikurt23.github.io/webos/hava-durumu-ipk/)
 - [GitHub Release — v1.1.0](https://github.com/ASIKURT23/asikurt23.github.io/releases/tag/webos-apps-v1.1.0)
 - [Hava Durumu manifesti](https://asikurt23.github.io/downloads/webos/com.asikurt.webos.hava.manifest.json) — `com.asikurt.webos.hava`
 - [Namaz Vakitleri manifesti](https://asikurt23.github.io/downloads/webos/com.asikurt.webos.namaz.manifest.json) — `com.asikurt.webos.namaz`
