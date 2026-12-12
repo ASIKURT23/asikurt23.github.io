@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">aSiKuRT Hava Durumu tanıtım görseli</title>
+  <desc id="desc">LG webOS için Hava Durumu uygulamasını tanıtan görsel. Gerçek uygulama ekran görüntüsü değildir.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1320"/>
+      <stop offset="1" stop-color="#123f64"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132238"/>
+      <stop offset="1" stop-color="#0d1b2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#bg)"/>
+  <circle cx="810" cy="96" r="110" fill="#7dd3fc" opacity=".09"/>
+  <circle cx="810" cy="95" r="42" fill="#fde68a"/>
+  <rect x="54" y="46" width="852" height="448" rx="24" fill="url(#panel)" stroke="#31516a" stroke-width="2"/>
+  <text x="92" y="105" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">aSiKuRT · LG webOS · 1.1.0</text>
+  <text x="92" y="177" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="48" font-weight="750">Hava Durumu</text>
+  <text x="94" y="215" fill="#b7c5d4" font-family="system-ui, sans-serif" font-size="22">Güncel koşullar ve tahminler TV ekranında</text>
+  <rect x="92" y="254" width="776" height="136" rx="18" fill="#0b1320" stroke="#29415e"/>
+  <path d="M140 336c0-20 16-36 37-36 8-24 31-39 58-34 25 4 41 22 44 45 18 2 31 16 31 33 0 20-16 35-37 35h-94c-22 0-39-18-39-43Z" fill="#7dd3fc"/>
+  <text x="370" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="2">TAHMİN GÖRÜNÜMLERİ</text>
+  <text x="370" y="350" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="24" font-weight="700">com.asikurt.webos.hava</text>
+  <text x="370" y="377" fill="#b7c5d4" font-family="system-ui, sans-serif" font-size="17">Sıcaklık · Nem · Rüzgâr · Yağış olasılığı</text>
+  <rect x="92" y="419" width="226" height="38" rx="19" fill="#0369a1"/>
+  <text x="205" y="444" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">IPK · SÜRÜM 1.1.0</text>
+  <rect x="660" y="419" width="208" height="38" rx="19" fill="#1e293b" stroke="#475569"/>
+  <text x="764" y="444" text-anchor="middle" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="15" font-weight="700">TANITIM GÖRSELİ</text>
+  <text x="92" y="477" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Bu görsel gerçek uygulama ekran görüntüsü değildir.</text>
+</svg>
