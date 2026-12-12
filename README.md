@@ -82,3 +82,14 @@ IBB_IETT_API_KEY=
 METRO_ISTANBUL_API_URL=
 METRO_ISTANBUL_API_KEY=
 ```
+
+## LG webOS uygulamaları
+
+Hava Durumu ve Namaz Vakitleri uygulamalarının özellikleri, kurulum bilgileri ve indirilebilir IPK paketleri:
+
+- [Tanıtım ve indirme sayfası](https://asikurt23.github.io/webos/)
+- [GitHub Release — v1.1.0](https://github.com/ASIKURT23/asikurt23.github.io/releases/tag/webos-apps-v1.1.0)
+- [Hava Durumu manifesti](https://asikurt23.github.io/downloads/webos/com.asikurt.webos.hava.manifest.json) — `com.asikurt.webos.hava`
+- [Namaz Vakitleri manifesti](https://asikurt23.github.io/downloads/webos/com.asikurt.webos.namaz.manifest.json) — `com.asikurt.webos.namaz`
+
+Uygulamaların yaklaşık konum bilgisi ve hava/vakit verileri için çevrim içi servislere erişmesi gerekir. Uyumluluk TV modeline ve webOS sürümüne göre değişebilir.
