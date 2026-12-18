@@ -3,121 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="HTML, JSON, ZIP ve logodan GitHub Actions ile Android APK üret.">
-  <title>APK Oluşturucu · aSiKuRT</title>
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="aSiKuRT APK Studio - kişisel Android APK oluşturma paneli">
+  <title>aSiKuRT APK Studio</title>
   <link rel="icon" href="/icon-192.png">
   <link rel="stylesheet" href="/apk-maker/style.css">
 </head>
 <body>
   <main class="shell">
-    <header class="header">
-      <a class="brand" href="/" aria-label="aSiKuRT ana sayfa">aSiKuRT</a>
-      <span class="secure-badge">GitHub Actions · Gradle</span>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="aSiKuRT ana sayfa">aSiKuRT <b>APK Studio</b></a>
+      <button id="github-login" class="login-button" type="button">GitHub ile Giriş</button>
+      <div id="account" class="account" hidden></div>
     </header>
 
-    <section class="intro">
-      <p class="eyebrow">ANDROID APP BUILDER</p>
-      <h1>APK Oluşturucu</h1>
-      <p>HTML, JSON, proje ZIP’i ve uygulama logosunu yükle. GitHub Actions gerçek Android APK dosyasını derleyip indirmeye hazırlar.</p>
-    </section>
-
-    <section class="settings panel" aria-labelledby="settings-title">
-      <details>
-        <summary id="settings-title">Bağlantı ayarları</summary>
-        <div class="settings-grid">
-          <label>Vercel API adresi
-            <input id="api-url" type="url" autocomplete="url" placeholder="https://proje-adin.vercel.app">
-          </label>
-          <label>Özel erişim anahtarı
-            <input id="access-key" type="password" autocomplete="off" placeholder="Vercel APK_ACCESS_KEY">
-          </label>
-        </div>
-        <p class="hint">GitHub token’ı bu sayfaya girilmez. Erişim anahtarı yalnızca bellekte tutulur; token Vercel ortam sırrında saklanır.</p>
-      </details>
-    </section>
-    <aside class="notice" role="note">
-      APK derleme backend’i ayrı bir <strong>private GitHub deposu</strong> kullanmalıdır. Yüklemeler
-      geçici bir dala yazılır; herkese açık depolar API tarafından reddedilir. HTML, JSON ve ZIP
-      içeriğini yalnızca bu özel depoda işlemeyi kabul ediyorsan devam et.
-    </aside>
-
-    <section class="panel app-settings" aria-label="Uygulama bilgileri">
-      <label>Uygulama adı
-        <input id="app-name" maxlength="40" value="Yeni Uygulamam" autocomplete="off">
-      </label>
-      <label>Android paket kimliği
-        <input id="package-name" maxlength="150" value="com.asikurt23.webapp" spellcheck="false" autocomplete="off">
-      </label>
-    </section>
-
-    <section class="upload-grid" aria-label="APK kaynak dosyaları">
-      <article class="upload-card" data-kind="html">
-        <label class="dropzone" for="file-html">
-          <input id="file-html" type="file" accept=".html,text/html" hidden>
-          <span class="file-icon" aria-hidden="true">&lt;/&gt;</span>
-          <strong>HTML Dosyası</strong>
-          <span class="hint">.html · sürükle veya seç</span>
-        </label>
-        <div class="file-info" hidden></div>
-      </article>
-
-      <article class="upload-card" data-kind="json">
-        <label class="dropzone" for="file-json">
-          <input id="file-json" type="file" accept=".json,application/json" hidden>
-          <span class="file-icon" aria-hidden="true">{ }</span>
-          <strong>JSON Dosyası</strong>
-          <span class="hint">.json · sürükle veya seç</span>
-        </label>
-        <div class="file-info" hidden></div>
-      </article>
-
-      <article class="upload-card" data-kind="project">
-        <label class="dropzone" for="file-project">
-          <input id="file-project" type="file" accept=".zip,application/zip" hidden>
-          <span class="file-icon" aria-hidden="true">ZIP</span>
-          <strong>Proje ZIP’i</strong>
-          <span class="hint">.zip · statik varlıklar</span>
-        </label>
-        <div class="file-info" hidden></div>
-      </article>
-
-      <article class="upload-card" data-kind="logo">
-        <label class="dropzone" for="file-logo">
-          <input id="file-logo" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp" hidden>
-          <span class="file-icon" aria-hidden="true">LOGO</span>
-          <strong>Uygulama Logosu</strong>
-          <span class="hint">PNG, JPG, SVG veya WebP · en fazla 5 MB</span>
-          <img class="logo-preview" alt="Logo önizlemesi" hidden>
-        </label>
-        <div class="file-info" hidden></div>
-      </article>
-    </section>
-
-    <section class="panel build-panel" aria-label="APK oluşturma">
-      <button id="build-button" class="build-button" type="button">APK Oluştur</button>
-      <div id="progress-area" class="progress-area" aria-live="polite">
-        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
-        <ol class="steps">
-          <li data-stage="prepare">Dosyalar hazırlanıyor</li>
-          <li data-stage="upload">GitHub’a yükleniyor</li>
-          <li data-stage="build">APK Gradle ile derleniyor</li>
-          <li data-stage="ready">APK hazır</li>
-        </ol>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">KİŞİSEL DERLEME PANELİ</p>
+        <h1>Android uygulamanı<br><span>tek tuşla oluştur.</span></h1>
       </div>
-      <div id="error-box" class="message error" role="alert" hidden></div>
-      <div id="success-box" class="message success" role="status" hidden></div>
-      <a id="download-button" class="download-button" hidden>APK’yı İndir</a>
-      <a id="run-link" class="run-link" target="_blank" rel="noopener noreferrer" hidden>GitHub Actions çalıştırma günlüğünü aç</a>
+      <div id="system-badge" class="system-badge">Sistem kontrolü bekliyor</div>
     </section>
 
-    <footer>
-      <a href="/">← aSiKuRT ana sayfa</a>
-      <span>GitHub token’ı bu sayfaya asla eklenmez.</span>
-    </footer>
+    <section class="notice" id="auth-notice" hidden>
+      Bu panel yalnızca yapılandırılan GitHub hesabına açıktır.
+    </section>
+
+    <section class="workspace" aria-label="APK oluşturma">
+      <aside class="sidebar">
+        <nav aria-label="Bölümler">
+          <a class="active" href="#yeni"><span>01</span> Yeni APK Oluştur</a>
+          <a href="#dosyalar"><span>02</span> Proje Dosyaları</a>
+          <a href="#ayarlar"><span>03</span> Uygulama Ayarları</a>
+          <a href="#logo"><span>04</span> Logo ve Simge</a>
+          <a href="#ses"><span>05</span> Açılış Bildirimi</a>
+          <a href="#durum"><span>06</span> Derleme Durumu</a>
+          <a href="#gecmis"><span>07</span> Derleme Geçmişi</a>
+        </nav>
+        <button id="quick-build" class="quick-build" type="button">APK Oluştur</button>
+      </aside>
+
+      <div class="content">
+        <section id="yeni" class="panel summary-panel">
+          <div>
+            <p class="section-kicker">YENİ DERLEME</p>
+            <h2>Uygulama özetini hazırla</h2>
+            <p id="summary-text" class="muted">Dosyaları yükleyip uygulama ayarlarını belirle.</p>
+          </div>
+          <div class="summary-logo"><img id="summary-logo" alt="Uygulama logosu" hidden><span id="summary-placeholder">A</span></div>
+        </section>
+
+        <section id="dosyalar" class="panel section-panel">
+          <div class="section-heading">
+            <div><p class="section-kicker">PROJE DOSYALARI</p><h2>Kaynağını yükle</h2></div>
+            <span class="limit">En fazla 12 MB</span>
+          </div>
+          <div class="drop-grid">
+            <article class="upload-card" data-kind="html">
+              <label class="dropzone" for="file-html">
+                <input id="file-html" type="file" accept=".html,.htm,text/html" hidden>
+                <span class="file-icon">&lt;/&gt;</span><strong>HTML</strong><span>.html veya .htm</span>
+              </label>
+              <div class="file-info" hidden></div>
+            </article>
+            <article class="upload-card" data-kind="project">
+              <label class="dropzone" for="file-project">
+                <input id="file-project" type="file" accept=".zip,application/zip" hidden>
+                <span class="file-icon">ZIP</span><strong>Ek dosyalar ZIP (isteğe bağlı)</strong><span>HTML dışındaki JS, CSS ve görseller</span>
+              </label>
+              <div class="file-info" hidden></div>
+            </article>
+            <article class="upload-card" data-kind="json">
+              <label class="dropzone" for="file-json">
+                <input id="file-json" type="file" accept=".json,application/json" hidden>
+                <span class="file-icon">{ }</span><strong>JSON</strong><span>Uygulama yapılandırması</span>
+              </label>
+              <div class="file-info" hidden></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="ayarlar" class="panel section-panel">
+          <div class="section-heading"><div><p class="section-kicker">UYGULAMA AYARLARI</p><h2>Kimlik ve davranış</h2></div></div>
+          <div class="form-grid">
+            <label>Uygulama adı<input id="app-name" value="Yeni Uygulamam" maxlength="40"></label>
+            <label>Paket adı<input id="package-name" value="com.asikurt23.webapp" spellcheck="false"></label>
+            <label>Sürüm numarası<input id="version-name" value="1.0" maxlength="20"></label>
+            <label>Sürüm kodu<input id="version-code" type="number" value="1" min="1" max="2100000000"></label>
+            <label>Minimum Android sürümü<select id="min-sdk"><option value="24">Android 7 — API 24</option><option value="23">Android 6 — API 23</option><option value="26">Android 8 — API 26</option></select></label>
+            <label>Ekran yönü<select id="orientation"><option value="portrait">Dikey</option><option value="landscape">Yatay</option><option value="unspecified">Otomatik</option></select></label>
+            <label>İnternet erişimi<select id="internet"><option value="true">Açık</option><option value="false">Kapalı</option></select></label>
+            <label>Durum çubuğu<select id="statusbar"><option value="true">Göster</option><option value="false">Gizle</option></select></label>
+            <label>Tam ekran<select id="fullscreen"><option value="true">Açık</option><option value="false">Kapalı</option></select></label>
+            <label>Açılış ekranı<select id="splash"><option value="true">Göster</option><option value="false">Gösterme</option></select></label>
+            <label class="wide">Uygulama açıklaması<textarea id="description" rows="3" maxlength="500" placeholder="Kısa uygulama açıklaması"></textarea></label>
+          </div>
+        </section>
+
+        <section id="logo" class="panel section-panel">
+          <div class="section-heading"><div><p class="section-kicker">LOGO VE UYGULAMA SİMGESİ</p><h2>Adaptive Icon hazırla</h2></div></div>
+          <article class="upload-card logo-card" data-kind="logo">
+            <label class="dropzone" for="file-logo">
+              <input id="file-logo" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+              <img id="logo-preview" alt="Logo önizlemesi" hidden>
+              <span id="logo-placeholder" class="file-icon">LOGO</span>
+              <strong>Logo yükle</strong><span>PNG, JPG veya WebP · 5 MB</span>
+            </label>
+            <div class="file-info" hidden></div>
+          </article>
+        </section>
+
+        <section id="ses" class="panel section-panel">
+          <div class="section-heading"><div><p class="section-kicker">AÇILIŞ BİLDİRİMİ</p><h2>İsteğe bağlı açılış sesi</h2></div>
+            <label class="toggle-label"><input id="sound-enabled" type="checkbox"> Sesi kullan</label>
+          </div>
+          <article class="upload-card audio-card" data-kind="sound">
+            <label class="dropzone" for="file-sound">
+              <input id="file-sound" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" hidden>
+              <span class="file-icon">SES</span><strong>Ses dosyası</strong><span>MP3, WAV veya OGG · 5 MB</span>
+            </label>
+            <div class="file-info" hidden></div>
+          </article>
+          <audio id="sound-preview" controls hidden></audio>
+        </section>
+
+        <section id="durum" class="panel build-panel">
+          <div class="build-head">
+            <div><p class="section-kicker">DERLEME DURUMU</p><h2>APK hazırla</h2></div>
+            <span id="build-state">Hazır</span>
+          </div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+          <ol class="steps">
+            <li data-stage="prepare">Dosyalar hazırlanıyor</li>
+            <li data-stage="check">Proje kontrol ediliyor</li>
+            <li data-stage="build">APK derleniyor</li>
+            <li data-stage="verify">APK doğrulanıyor</li>
+            <li data-stage="ready">Tamamlandı</li>
+          </ol>
+          <div id="error-box" class="message error" hidden></div>
+          <div id="success-box" class="message success" hidden></div>
+          <button id="build-button" class="build-button" type="button">Büyük bir APK Oluştur</button>
+          <a id="download-button" class="download-button" hidden>APK’yı İndir</a>
+          <a id="run-link" class="run-link" target="_blank" rel="noopener noreferrer" hidden>GitHub Actions günlüğünü aç</a>
+        </section>
+
+        <section id="gecmis" class="panel section-panel">
+          <div class="section-heading"><div><p class="section-kicker">DERLEME GEÇMİŞİ</p><h2>Son işlemler</h2></div></div>
+          <div id="history-list" class="history-list"><p class="muted">Henüz derleme yok.</p></div>
+        </section>
+      </div>
+    </section>
   </main>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script defer src="/apk-maker/config.js"></script>
   <script defer src="/apk-maker/app.js"></script>
 </body>
 </html>

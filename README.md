@@ -76,10 +76,12 @@ Bu veriler canlı resmi tarife değildir; resmî saatler için IETT, Metro İsta
 
 ## APK Oluşturucu
 
-[APK Oluşturucu](https://asikurt23.github.io/apk-maker/) HTML, JSON, statik varlık ZIP'i ve logoyu
-alır; GitHub Actions ile gerçek debug APK derler, sonucu Vercel API üzerinden tarayıcıya indirir.
-Frontend GitHub Pages'te, API Vercel Functions'ta çalışır. `api/` altındaki Node.js fonksiyonları
-GitHub token'ını yalnızca Vercel ortamında kullanır; `apk-maker/config.js` içine token konmaz.
+[aSiKuRT APK Studio](https://asikurt23.github.io/apk-maker/) ayrı HTML ve logo dosyalarını, isteğe
+bağlı ek varlıklar için ZIP'i, uygulama ayarlarını ve isteğe bağlı açılış sesini alır; yalnızca
+yapılandırılan GitHub OAuth hesabı için aynı-origin Node API üzerinden GitHub Actions'da gerçek
+debug APK derler.
+GitHub Pages yalnızca statik ön yüzdür. Üretim oturumu GitHub OAuth korumalı bir Node sunucusunda
+veya Vercel'de çalıştırılmalıdır.
 
 ### Güvenli kurulum
 
@@ -90,11 +92,10 @@ GitHub token'ını yalnızca Vercel ortamında kullanır; `apk-maker/config.js` 
    - `scripts/build-apk.py`
    - `apk-template/manifest.json`
    - `apk-template/files/` içindeki tüm dosyalar
-3. Vercel'de bu site deposundan bir proje oluştur. Root dizini değiştirme; `api/` fonksiyonları
-   otomatik yayımlanır. Node.js 22 kullanılır.
-4. Vercel → **Settings → Environment Variables** altında aşağıdaki değerleri Production (ve
-   istersen Preview) için ekle. `GITHUB_OWNER` ve `GITHUB_REPO`, site reposunu değil **private
-   backend reposunu** göstermelidir.
+3. GitHub Developer Settings → OAuth Apps bölümünde bir OAuth uygulaması oluştur. Callback URL
+   `https://alan-adin.example/auth/github/callback` biçiminde olmalıdır.
+4. Node barındırma ortamında aşağıdaki değerleri tanımla. `GITHUB_OWNER` ve `GITHUB_REPO`,
+   site reposunu değil **private backend reposunu** göstermelidir.
 
    | Değişken | Değer |
    | --- | --- |
@@ -103,15 +104,17 @@ GitHub token'ını yalnızca Vercel ortamında kullanır; `apk-maker/config.js` 
    | `GITHUB_BRANCH` | `main` |
    | `GITHUB_WORKFLOW_FILE` | `build-apk.yml` |
    | `GITHUB_TOKEN` | Sadece private backend deposuna erişebilen fine-grained token |
-   | `APK_ACCESS_KEY` | En az 32 rastgele byte; ör. `openssl rand -hex 32` |
-   | `APP_ALLOWED_ORIGIN` | `https://asikurt23.github.io` |
+   | `GITHUB_OAUTH_CLIENT_ID` | GitHub OAuth client ID |
+   | `GITHUB_OAUTH_CLIENT_SECRET` | GitHub OAuth client secret |
+   | `GITHUB_OAUTH_REDIRECT_URI` | OAuth callback HTTPS adresi |
+   | `ALLOWED_GITHUB_USER` | İzin verilen tek GitHub login adı |
 
 5. Fine-grained GitHub token'ını yalnızca private backend deposuna sınırla; **Contents: Read and
    write** ile **Actions: Read and write** izinlerini ver. Vercel değişkenlerini kaydettikten
    sonra projeyi yeniden deploy et.
-6. APK Oluşturucu sayfasında **Bağlantı ayarları** bölümüne Vercel proje URL'sini ve Vercel'de
-   tanımladığın aynı `APK_ACCESS_KEY` değerini gir. API adresi bu tarayıcıda saklanır; erişim
-   anahtarı sayfa belleğinden başka yere kaydedilmez. GitHub token'ı sayfaya hiçbir zaman girilmez.
+6. APK Studio sayfasında **GitHub ile Giriş** seçeneğini kullan. Sunucu oturumdaki GitHub login
+   değerini `ALLOWED_GITHUB_USER` ile karşılaştırır. API, derleme ve artifact uçları bu kontrol
+   olmadan çalışmaz. GitHub secretleri ön yüzde yer almaz.
 
 Backend, yükleme öncesi GitHub deposunun private olduğunu doğrular ve public depoyu reddeder.
 Payload, build için private depoda geçici bir `apk-build-<id>` dalına eklenir; workflow tamamlanınca
@@ -120,13 +123,16 @@ bu özel backend'de işlemeyi kabul ediyorsan yükle.
 
 ### Test
 
-1. UTF-8 kodlu `index.html` oluştur (ör. `<h1>Merhaba APK</h1>`), geçerli bir `data.json`
-   oluştur (ör. `{"mesaj":"Merhaba"}`) ve PNG/JPG/WebP/SVG logo hazırla.
+1. UTF-8 kodlu bir HTML dosyası oluştur (ör. `<h1>Merhaba APK</h1>`) ve PNG/JPG/WebP logo hazırla.
+   İsteğe bağlı olarak geçerli bir `data.json` oluştur (ör. `{"mesaj":"Merhaba"}`).
 2. `project.zip` içine uygulamanın ek statik dosyalarını koy; ör. `images/kapak.png` veya
    `css/style.css`. ZIP içindeki içerikler uygulama varlığı olarak kopyalanır; build script,
    JavaScript, Gradle veya başka ZIP içeriğini komut olarak çalıştırmaz.
-3. Dört dosyayı yükle, uygulama adı ve `com.ornek.uygulama` biçiminde Android paket kimliği gir,
-   **APK Oluştur** seç. Sayfa işlemi izler; başarılı olunca `.apk` indirme bağlantısı gösterir.
+3. HTML dosyasını ve logoyu ayrı ayrı yükle; varsa ek statik dosyaların ZIP'ini de yükle.
+   ZIP'teki `index.html` kullanılmaz; açılış sayfası ayrı yüklenen HTML'dir.
+   İsteğe bağlı JSON ve açılış sesi de ekleyebilirsin. Uygulama adı ve `com.ornek.uygulama`
+   biçiminde Android paket kimliği gir, **APK Oluştur** seç.
+   Sayfa işlemi izler; başarılı olunca `.apk` indirme bağlantısı gösterir.
    Başarısız derlemede GitHub Actions günlüğü bağlantısı verilir.
 
 Her yükleme boyut sınırına tabidir; ZIP içindeki en fazla 200 dosya ve 10 MB açılmış içerik kabul

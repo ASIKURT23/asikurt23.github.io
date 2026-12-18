@@ -8,10 +8,10 @@ android {
 
     defaultConfig {
         applicationId "__PACKAGE_NAME__"
-        minSdk 24
+        minSdk __MIN_SDK__
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode __VERSION_CODE__
+        versionName "__VERSION_NAME__"
     }
 
     compileOptions {

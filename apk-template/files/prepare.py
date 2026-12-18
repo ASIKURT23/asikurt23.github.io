@@ -29,6 +29,14 @@ name = str(config.get("app_name", "")).strip()
 package = str(config.get("package_name", "")).strip()
 background = str(config.get("icon_background", "")).strip()
 start_url = str(config.get("start_url", "")).strip()
+version_name = str(config.get("version_name", "1.0")).strip().replace('"', "")
+version_code = int(config.get("version_code", 1))
+min_sdk = int(config.get("min_sdk", 24))
+orientation = str(config.get("orientation", "portrait"))
+internet = bool(config.get("internet", True))
+fullscreen = bool(config.get("fullscreen", True))
+statusbar = bool(config.get("statusbar", True))
+opening_sound = bool(config.get("opening_sound", False))
 
 if not name or len(name) > 40:
     fail("app_name must contain 1 to 40 characters")
@@ -46,14 +54,26 @@ if start_url:
         parsed_url.port
     except ValueError:
         fail("start_url is not a valid HTTPS URL")
+if not re.fullmatch(r"[0-9A-Za-z.()+_-]{1,20}", version_name):
+    fail("version_name is invalid")
+if version_code < 1 or version_code > 2100000000:
+    fail("version_code is invalid")
+if min_sdk not in (23, 24, 26):
+    fail("min_sdk must be API 23, 24 or 26")
+if orientation not in ("portrait", "landscape", "unspecified"):
+    fail("orientation is invalid")
 
 gradle_path = os.path.join(ROOT, "app/build.gradle")
 with open(gradle_path, encoding="utf-8") as file:
     gradle = file.read()
 if "__PACKAGE_NAME__" not in gradle:
     fail("Package placeholder is missing from app/build.gradle")
+gradle = gradle.replace("__PACKAGE_NAME__", package)
+gradle = gradle.replace("__MIN_SDK__", str(min_sdk))
+gradle = gradle.replace("__VERSION_CODE__", str(version_code))
+gradle = gradle.replace("__VERSION_NAME__", version_name)
 with open(gradle_path, "w", encoding="utf-8") as file:
-    file.write(gradle.replace("__PACKAGE_NAME__", package))
+    file.write(gradle)
 
 java_template = os.path.join(ROOT, "scripts/templates/MainActivity.java")
 with open(java_template, encoding="utf-8") as file:
@@ -61,10 +81,21 @@ with open(java_template, encoding="utf-8") as file:
 if "__PACKAGE_NAME__" not in java:
     fail("Package placeholder is missing from MainActivity.java")
 java = java.replace("__PACKAGE_NAME__", package)
+java = java.replace("__FULLSCREEN__", "true" if fullscreen else "false")
+java = java.replace("__STATUSBAR__", "true" if statusbar else "false")
+java = java.replace("__OPENING_SOUND__", "true" if opening_sound else "false")
 java_path = os.path.join(ROOT, "app/src/main/java", package.replace(".", "/"), "MainActivity.java")
 os.makedirs(os.path.dirname(java_path), exist_ok=True)
 with open(java_path, "w", encoding="utf-8") as file:
     file.write(java)
+
+manifest_path = os.path.join(ROOT, "app/src/main/AndroidManifest.xml")
+with open(manifest_path, encoding="utf-8") as file:
+    manifest = file.read()
+manifest = manifest.replace("__INTERNET_PERMISSION__", '<uses-permission android:name="android.permission.INTERNET" />' if internet else "")
+manifest = manifest.replace("__SCREEN_ORIENTATION__", orientation)
+with open(manifest_path, "w", encoding="utf-8") as file:
+    file.write(manifest)
 
 index_path = os.path.join(ROOT, "index.html")
 if not os.path.isfile(index_path):

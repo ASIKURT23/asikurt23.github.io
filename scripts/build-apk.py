@@ -16,18 +16,11 @@ from PIL import Image, UnidentifiedImageError
 ROOT = Path(__file__).resolve().parents[1]
 MAX_HTML = 1024 * 1024
 MAX_JSON = 512 * 1024
-MAX_PROJECT_ZIP = 1024 * 1024
+MAX_PROJECT_ZIP = 2 * 1024 * 1024
 MAX_PROJECT_FILES = 200
 MAX_PROJECT_UNPACKED = 10 * 1024 * 1024
 PACKAGE_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+")
-PAYLOAD_FILES = {
-    "payload/index.html",
-    "payload/data.json",
-    "payload/project.zip",
-    "payload/icon.png",
-    "payload/logo.png",
-    "payload/metadata.json",
-}
+PAYLOAD_FILES = {"payload/index.html", "payload/icon.png", "payload/metadata.json"}
 PAYLOAD_LIMITS = {
     "payload/index.html": MAX_HTML,
     "payload/data.json": MAX_JSON,
@@ -36,6 +29,7 @@ PAYLOAD_LIMITS = {
     "payload/logo.png": 5 * 1024 * 1024,
     "payload/metadata.json": 4096,
 }
+ALLOWED_PAYLOAD_ENTRIES = set(PAYLOAD_LIMITS)
 
 
 def fail(message):
@@ -53,11 +47,12 @@ def read_payload(archive_path):
                     if name != "payload/":
                         fail(f"Unexpected directory in payload: {name}")
                     continue
-                if name not in PAYLOAD_FILES or name in files:
+                if not (name in ALLOWED_PAYLOAD_ENTRIES or name.startswith("payload/opening.")) or name in files:
                     fail(f"Unexpected or duplicate payload file: {name}")
                 if info.flag_bits & 0x1:
                     fail(f"Encrypted payload entries are not supported: {name}")
-                if info.file_size > PAYLOAD_LIMITS[name]:
+                limit = PAYLOAD_LIMITS.get(name, 5 * 1024 * 1024)
+                if info.file_size > limit:
                     fail(f"Payload entry exceeds its size limit: {name}")
                 files[name] = archive.read(info)
     except (OSError, zipfile.BadZipFile, RuntimeError) as error:
@@ -79,7 +74,7 @@ def decode_text(value, label, maximum):
 
 def validate_project_zip(data, assets):
     if len(data) > MAX_PROJECT_ZIP:
-        fail("project.zip exceeds the 1 MB upload limit")
+        fail(f"project.zip exceeds the {MAX_PROJECT_ZIP // (1024 * 1024)} MB upload limit")
     total = 0
     count = 0
     root = assets.resolve()
@@ -112,6 +107,10 @@ def validate_project_zip(data, assets):
                     fail(f"Unsafe destination inside project.zip: {info.filename}")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with archive.open(info) as source, target.open("wb") as destination:
+                    shutil.copyfileobj(source, destination, length=64 * 1024)
+                root_target = assets / Path(*path.parts)
+                root_target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(info) as source, root_target.open("wb") as destination:
                     shutil.copyfileobj(source, destination, length=64 * 1024)
     except (OSError, zipfile.BadZipFile, RuntimeError) as error:
         fail(f"Cannot read project.zip: {error}")
@@ -189,41 +188,58 @@ def main():
         fail("Payload ZIP was not found on the build branch")
     files = read_payload(payload_path)
     html = decode_text(files["payload/index.html"], "HTML", MAX_HTML)
-    data_json = decode_text(files["payload/data.json"], "JSON", MAX_JSON)
-    try:
-        json.loads(data_json)
-    except json.JSONDecodeError as error:
-        fail(f"Uploaded JSON is invalid: {error}")
+    data_json = decode_text(files["payload/data.json"], "JSON", MAX_JSON) if "payload/data.json" in files else "{}"
+    if "payload/data.json" in files:
+        try:
+            json.loads(data_json)
+        except json.JSONDecodeError as error:
+            fail(f"Uploaded JSON is invalid at line {error.lineno}, column {error.colno}: {error.msg}")
     try:
         metadata = json.loads(files["payload/metadata.json"].decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
         fail(f"Payload metadata is invalid: {error}")
     app_name, package_name = load_config(args, metadata)
 
-    project_zip = files["payload/project.zip"]
+    project_zip = files.get("payload/project.zip")
     icon_data = files["payload/icon.png"]
-    if files["payload/logo.png"] != icon_data:
-        fail("Normalized logo payload does not match icon.png")
     if len(icon_data) > 5 * 1024 * 1024:
         fail("Normalized logo exceeds the 5 MB limit")
 
     install_template()
+    assets = ROOT / "app" / "src" / "main" / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    (assets / "data.json").write_text(data_json, encoding="utf-8")
+    (assets / "logo.png").write_bytes(icon_data)
+    if project_zip:
+        (assets / "project.zip").write_bytes(project_zip)
+        validate_project_zip(project_zip, assets)
     (ROOT / "index.html").write_text(html, encoding="utf-8")
+    opening_entries = [name for name in files if name.startswith("payload/opening.")]
+    opening_name = None
+    if opening_entries:
+        opening_name = opening_entries[0]
+        extension = Path(opening_name).suffix.lower()
+        if extension not in {".mp3", ".wav", ".ogg"}:
+            fail("Açılış sesi yalnızca MP3, WAV veya OGG olabilir.")
+        (assets / "opening.mp3").write_bytes(files[opening_name])
     (ROOT / "icon.png").write_bytes(icon_data)
     (ROOT / "apk-config.json").write_text(json.dumps({
         "app_name": app_name,
         "package_name": package_name,
         "icon_background": "#0B1220",
-        "start_url": ""
+        "start_url": "",
+        "version_name": metadata.get("version_name", "1.0"),
+        "version_code": metadata.get("version_code", 1),
+        "min_sdk": metadata.get("min_sdk", 24),
+        "orientation": metadata.get("orientation", "portrait"),
+        "internet": metadata.get("internet", True),
+        "fullscreen": metadata.get("fullscreen", True),
+        "statusbar": metadata.get("statusbar", True),
+        "splash": metadata.get("splash", True),
+        "description": metadata.get("description", ""),
+        "opening_sound": bool(opening_name)
     }, ensure_ascii=False), encoding="utf-8")
-
-    assets = ROOT / "app" / "src" / "main" / "assets"
-    assets.mkdir(parents=True, exist_ok=True)
-    (assets / "data.json").write_text(data_json, encoding="utf-8")
-    (assets / "project.zip").write_bytes(project_zip)
-    (assets / "logo.png").write_bytes(icon_data)
     normalized_icon(icon_data, ROOT / "icon.png")
-    validate_project_zip(project_zip, assets)
 
     result = subprocess.run(
         [sys.executable, "scripts/prepare.py"],

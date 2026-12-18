@@ -26,7 +26,7 @@ db.exec(`
     created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
   );
   CREATE TABLE IF NOT EXISTS sessions (
-    id TEXT PRIMARY KEY, user_id TEXT, csrf_token TEXT NOT NULL, oauth_state TEXT,
+    id TEXT PRIMARY KEY, user_id TEXT, github_login TEXT, github_state TEXT, csrf_token TEXT NOT NULL, oauth_state TEXT,
     expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL,
     FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
   );
@@ -37,6 +37,16 @@ db.exec(`
     FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
   );
 `);
+for (const [column, definition] of [
+  ["github_login", "TEXT"],
+  ["github_state", "TEXT"]
+]) {
+  try {
+    db.prepare(`ALTER TABLE sessions ADD COLUMN ${column} ${definition}`).run();
+  } catch (error) {
+    if (!/duplicate column name/i.test(error.message)) throw error;
+  }
+}
 
 const app = express();
 app.disable("x-powered-by");
@@ -210,6 +220,82 @@ app.post("/api/auth/logout", (req, res) => {
   if (session) db.prepare("DELETE FROM sessions WHERE id=?").run(session.id);
   res.setHeader("Set-Cookie", "asikurt_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
   res.json({ ok: true });
+});
+
+function githubOAuthConfigured() {
+  return Boolean(
+    process.env.GITHUB_OAUTH_CLIENT_ID &&
+    process.env.GITHUB_OAUTH_CLIENT_SECRET &&
+    process.env.ALLOWED_GITHUB_USER
+  );
+}
+
+function requireGitHubAuth(req, res) {
+  const session = getSession(req);
+  if (!session?.github_login) {
+    res.status(401).json({ error: "GitHub ile oturum açmanız gerekiyor." });
+    return null;
+  }
+  if (session.github_login.toLowerCase() !== String(process.env.ALLOWED_GITHUB_USER || "").toLowerCase()) {
+    res.status(403).json({ error: "Bu hesabın APK Studio erişimi yok." });
+    return null;
+  }
+  return session;
+}
+
+app.get("/auth/github", (req, res) => {
+  if (!githubOAuthConfigured()) return res.status(503).send("GitHub OAuth ortam değişkenleri eksik.");
+  const session = getSession(req) || createSession(res);
+  const state = crypto.randomBytes(32).toString("base64url");
+  db.prepare("UPDATE sessions SET github_state=? WHERE id=?").run(state, session.id);
+  const params = new URLSearchParams({
+    client_id: process.env.GITHUB_OAUTH_CLIENT_ID,
+    redirect_uri: process.env.GITHUB_OAUTH_REDIRECT_URI || `${ORIGIN}/auth/github/callback`,
+    scope: "repo read:user",
+    state
+  });
+  res.redirect(`https://github.com/login/oauth/authorize?${params}`);
+});
+
+app.get("/auth/github/callback", async (req, res) => {
+  const session = getSession(req);
+  if (!session) return res.redirect("/apk-maker/?oauth_error=session");
+  if (!req.query.state || req.query.state !== session.github_state) {
+    return res.redirect("/apk-maker/?oauth_error=state");
+  }
+  if (!githubOAuthConfigured()) return res.redirect("/apk-maker/?oauth_error=config");
+  try {
+    const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        client_id: process.env.GITHUB_OAUTH_CLIENT_ID,
+        client_secret: process.env.GITHUB_OAUTH_CLIENT_SECRET,
+        code: String(req.query.code || ""),
+        redirect_uri: process.env.GITHUB_OAUTH_REDIRECT_URI || `${ORIGIN}/auth/github/callback`
+      })
+    });
+    const tokenData = await tokenResponse.json();
+    if (!tokenResponse.ok || !tokenData.access_token) throw new Error("GitHub OAuth tokenı alınamadı.");
+
+    const profileResponse = await fetch("https://api.github.com/user", {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${tokenData.access_token}`,
+        "X-GitHub-Api-Version": "2022-11-28"
+      }
+    });
+    const profile = await profileResponse.json();
+    if (!profileResponse.ok || typeof profile.login !== "string") throw new Error("GitHub kullanıcı bilgisi alınamadı.");
+    if (profile.login.toLowerCase() !== String(process.env.ALLOWED_GITHUB_USER).toLowerCase()) {
+      db.prepare("DELETE FROM sessions WHERE id=?").run(session.id);
+      return res.redirect("/apk-maker/?oauth_error=forbidden");
+    }
+    db.prepare("UPDATE sessions SET github_login=?,github_state=NULL WHERE id=?").run(profile.login, session.id);
+    res.redirect("/apk-maker/?oauth=success");
+  } catch (error) {
+    res.redirect(`/apk-maker/?oauth_error=${encodeURIComponent(error.message)}`);
+  }
 });
 
 app.post("/api/auth/disconnect", async (req, res) => {
@@ -628,6 +714,48 @@ app.get("/api/transport/live/:provider", async (req, res) => {
   } finally {
     clearTimeout(timer);
   }
+});
+
+const startApkBuild = require("./api/build/start");
+const getApkBuildStatus = require("./api/build/status");
+const downloadApkArtifact = require("./api/build/artifact");
+
+app.get("/api/apk/config", (req, res) => {
+  const session = getSession(req);
+  res.json({
+    oauthConfigured: githubOAuthConfigured(),
+    allowedUser: process.env.ALLOWED_GITHUB_USER || "",
+    authenticated: Boolean(session?.github_login),
+    csrfToken: session?.csrf_token || null
+  });
+});
+
+app.get("/api/apk/me", (req, res) => {
+  const session = requireGitHubAuth(req, res);
+  if (!session) return;
+  res.json({ login: session.github_login, allowed: true });
+});
+
+app.post("/api/build/start", express.raw({
+  type: "application/zip",
+  limit: "12mb"
+}), (req, res) => {
+  if (!requireGitHubAuth(req, res)) return;
+  req.githubAuthorized = true;
+  req.method = "POST";
+  startApkBuild(req, res);
+});
+
+app.get("/api/build/status", (req, res) => {
+  if (!requireGitHubAuth(req, res)) return;
+  req.githubAuthorized = true;
+  getApkBuildStatus(req, res);
+});
+
+app.get("/api/build/artifact", (req, res) => {
+  if (!requireGitHubAuth(req, res)) return;
+  req.githubAuthorized = true;
+  downloadApkArtifact(req, res);
 });
 
 app.use(express.static(ROOT, {

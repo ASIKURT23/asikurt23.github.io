@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>aSiKuRT</title>
 <meta name="description" content="aSiKuRT - araçlar, kaynaklar ve hızlı erişim başlangıç sayfası">
-<meta name="theme-color" content="#0e0f11">
+<meta name="theme-color" content="#090d12">
 <style>
-:root{--bg:#0e0f11;--panel:#16181b;--panel2:#1d2024;--line:#2a2d32;--gold:#d9a521;--gold2:#f0c050;--txt:#f2f2f2;--mut:#9aa0a6}
+:root{--bg:#060d1b;--panel:#0b1a2e;--panel2:#112a46;--line:#1d3b61;--gold:#22b8cf;--gold2:#67e8f9;--txt:#f2f2f2;--mut:#9aa0a6}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);display:flex;overflow:hidden}
 #bg{position:fixed;inset:0;background-size:cover;background-position:center;opacity:.22;z-index:0;pointer-events:none}
-aside{position:relative;z-index:30;width:270px;flex:none;background:#121315;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;overflow-y:auto;transition:margin .25s,transform .25s}
+aside{position:relative;z-index:30;width:270px;flex:none;background:#07142a;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;overflow-y:auto;transition:margin .25s,transform .25s}
 body.nav-closed aside{margin-left:-270px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--gold);padding:4px 8px 18px}
 .brand svg{width:34px;height:34px}
 nav a{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;color:#c9ccd0;text-decoration:none;font-size:13.5px;font-weight:600;margin-bottom:4px;transition:.15s}
 nav a:hover{background:var(--panel2);color:#fff}
-nav a.on{background:linear-gradient(90deg,#b8860b,#d9a521);color:#111}
+nav a.on{background:linear-gradient(90deg,#1d4ed8,#22b8cf);color:#111}
 nav a span:first-child{font-size:17px;width:22px;text-align:center;flex:none}
 .foot{margin-top:auto;padding:14px 8px 0;color:var(--mut);font-size:12px}
 main{position:relative;z-index:2;flex:1;min-width:0;height:100%;overflow-y:auto}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 24px;background:rgba(14,15,17,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-weight:700}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 24px;background:rgba(6,13,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-weight:700}
 .pg{padding:28px 24px 60px;max-width:1200px;margin:0 auto;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h1{font-size:26px;margin-bottom:6px}
@@ -30,7 +30,7 @@ h2{font-size:18px;margin:30px 0 14px;color:var(--gold2)}
 .sub{color:var(--mut);margin-bottom:22px;line-height:1.5}
 .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48vh}
 .hero .logo svg{width:92px;height:92px;margin-bottom:10px}
-.big{font-size:clamp(44px,9vw,92px);font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#f0c050 55%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.big{font-size:clamp(44px,9vw,92px);font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#67e8f9 55%,#1d4ed8);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
 .search{display:flex;gap:8px;width:min(720px,100%);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px}
 .search input{flex:1;background:transparent;border:0;outline:0;color:var(--txt);font-size:16px;padding:0 12px;min-width:0}
 .search select{background:var(--panel2);color:var(--txt);border:0;border-radius:999px;padding:0 12px}
@@ -41,7 +41,7 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .card .ic{font-size:26px;margin-bottom:8px}
 .card b{display:block;margin-bottom:4px}
 .card small{color:var(--mut);line-height:1.45;display:block}
-.btn{background:linear-gradient(90deg,#b8860b,#d9a521);color:#111;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn{background:linear-gradient(90deg,#1d4ed8,#22b8cf);color:#111;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
 .btn:hover{filter:brightness(1.1)}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
@@ -55,12 +55,12 @@ label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)
 .item{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .item code{word-break:break-all;font-size:13px;color:var(--gold2)}
 .item a{color:var(--txt)}
-pre{background:#0a0b0c;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font-size:13px;color:var(--gold2);margin:10px 0;white-space:pre-wrap;word-break:break-all}
+pre{background:#050b17;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font-size:13px;color:var(--gold2);margin:10px 0;white-space:pre-wrap;word-break:break-all}
 iframe#pv{width:100%;height:340px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .num{font-size:clamp(48px,10vw,96px);font-weight:900;color:var(--gold2);text-align:center;line-height:1}
 .bar{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:14px 0}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8860b,#f0c050);transition:width .2s}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d4ed8,#67e8f9);transition:width .2s}
 .stat{text-align:center}.stat b{display:block;font-size:24px;color:var(--gold2)}.stat small{color:var(--mut)}
 .wp{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
 .wp img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
@@ -79,62 +79,628 @@ body:not(.nav-closed) #scrim{display:block}
 .pg{padding:20px 16px 60px}
 }
 </style>
+
+<style id="tema">
+body{background:
+radial-gradient(1200px 600px at 75% -10%,rgba(37,99,235,.30),transparent 60%),
+radial-gradient(900px 500px at 0% 100%,rgba(34,184,207,.18),transparent 60%),
+linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px) 0 0/40px 40px,
+linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px) 0 0/40px 40px,#060d1b}
+aside{background:linear-gradient(180deg,#07142a,#050b17);border-right:1px solid #1d3b61;box-shadow:4px 0 30px rgba(0,0,0,.5)}
+.brand{font-family:Consolas,"Courier New",monospace;letter-spacing:3px;text-shadow:0 0 14px rgba(34,184,207,.6)}
+nav a{border-radius:8px;font-family:Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.8px;text-transform:uppercase;border:1px solid transparent}
+nav a:hover{border-color:#1d3b61;background:#0f2540;color:#67e8f9}
+nav a.on{color:#fff;background:linear-gradient(90deg,rgba(29,78,216,.85),rgba(34,184,207,.45));border-color:#22b8cf;box-shadow:inset 3px 0 0 #67e8f9,0 0 22px rgba(34,184,207,.22)}
+.top{font-family:Consolas,"Courier New",monospace;letter-spacing:3px;text-transform:uppercase;font-size:13px;color:#67e8f9;border-bottom:1px solid #1d3b61}
+h1{letter-spacing:.5px}
+h2{font-family:Consolas,"Courier New",monospace;text-transform:uppercase;font-size:14px;letter-spacing:2px}
+h2::before{content:"// ";color:#2563eb}
+.big{filter:drop-shadow(0 0 24px rgba(37,99,235,.55))}
+.hero .logo svg{filter:drop-shadow(0 0 16px rgba(34,184,207,.8))}
+.search{border-radius:12px;border-color:#1d4ed8;background:rgba(11,26,46,.9);box-shadow:0 0 34px rgba(37,99,235,.28)}
+.search select,.item,input,select,textarea,pre,iframe#pv{border-radius:8px}
+.card{border-radius:12px;background:linear-gradient(160deg,rgba(17,42,70,.85),rgba(7,18,35,.92));border-color:#1d3b61}
+a.card:hover{border-color:#22b8cf;box-shadow:0 0 26px rgba(34,184,207,.28)}
+.btn{color:#fff;border-radius:8px;background:linear-gradient(90deg,#1d4ed8,#22b8cf);box-shadow:0 0 18px rgba(34,184,207,.25)}
+.btn.ghost{color:#e6f6ff;background:#112a46;border:1px solid #1d3b61;box-shadow:none}
+.btn.ghost:hover{border-color:#22b8cf}
+.bar i{box-shadow:0 0 12px #22b8cf}
+.num{text-shadow:0 0 26px rgba(34,184,207,.55)}
+.tag{border-color:#1d4ed8;color:#67e8f9}
+#toast{color:#031018}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1d4ed8;border-radius:8px}::-webkit-scrollbar-track{background:#060d1b}
+</style>
+<style id="menu-duz">
+nav a span:first-child{display:none}
+nav a,nav a:hover,nav a.on{color:#cfe9ff;padding-left:16px}
+nav a.on{font-weight:700}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="aSiKuRT">
+<meta property="og:description" content="Araçlar, kaynaklar ve hızlı erişim başlangıç sayfası">
+<meta property="og:type" content="website">
+<style id="ek">
+.big{background:linear-gradient(90deg,#67e8f9,#3b82f6 55%,#22b8cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{color:#67e8f9}
+.search select{width:auto;flex:none;color:#cfe9ff;background:#112a46;padding:0 12px}
+.search input{width:auto}
+</style>
+<style>
+#nav-search{width:calc(100% - 16px);background:#111820;border:1px solid #2b3945;color:#e8eef3;border-radius:7px}
+.nav-group{margin:4px 0 6px}
+.nav-label{padding:4px 8px 3px;color:#6f7e89;font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+</style>
+<style id="dark-compact-theme">
+:root{--bg:#090d12;--panel:#111820;--panel2:#18222c;--line:#283541;--gold:#55b8d5;--gold2:#86d3e8;--txt:#e8eef3;--mut:#91a0ad}
+body{background:radial-gradient(ellipse at 50% -25%,rgba(45,99,125,.2),transparent 58%),#090d12}
+#bg{opacity:.22}
+aside{width:248px;padding:14px 10px;background:#0d131a;border-right:1px solid #202b35;box-shadow:8px 0 24px rgba(0,0,0,.18)}
+body.nav-closed aside{margin-left:-248px}
+.brand{gap:9px;padding:5px 10px 15px;color:#dce7ee;font-family:inherit;font-size:19px;letter-spacing:.4px;text-shadow:none}
+.brand span{color:#dce7ee}
+nav{display:flex;flex-direction:column;gap:3px}
+nav a{gap:10px;margin:0;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:#aab7c2;font-family:inherit;font-size:13px;font-weight:550;letter-spacing:0;text-transform:none;transition:background .15s,border-color .15s,color .15s}
+nav a span:first-child{display:inline-flex;width:18px;height:18px;flex:none;align-items:center;justify-content:center;color:#86d3e8}
+nav a span:first-child svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:#151e27;border-color:#263440;color:#eef5f9}
+nav a.on{color:#bdeafa;background:#142530;border-color:#213d4a;box-shadow:inset 2px 0 #55b8d5}
+.foot{padding:12px 10px 2px;color:#72818e}
+main{background:transparent}
+.top{min-height:60px;gap:14px;padding:10px 24px;background:rgba(9,13,18,.92);border-bottom:1px solid #202b35;backdrop-filter:blur(12px);font-family:inherit;letter-spacing:0;text-transform:none}
+.top-title{color:#dce6ed;font-size:13px;font-weight:650;letter-spacing:.15px}
+.google-links{width:auto;display:flex;flex-direction:row;align-items:center;gap:18px;margin:0 0 0 auto}
+.google-links>a{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:4px;background:none;color:#dce6ed;font-size:13px;font-weight:450;line-height:1;text-decoration:none}
+.google-links>a:hover{background:none;color:#fff;text-decoration:underline}
+.google-apps-menu{position:relative}
+.google-links .google-apps{width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:50%;color:#c6d3dc;cursor:pointer;list-style:none}
+.google-apps::-webkit-details-marker{display:none}
+.google-links .google-apps:hover{border-color:#34434e;background:#17212a;text-decoration:none}
+.google-apps-panel{position:absolute;z-index:20;top:calc(100% + 10px);right:0;width:min(320px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:12px;border:1px solid #34434e;border-radius:16px;background:#111820;box-shadow:0 16px 42px rgba(0,0,0,.5)}
+.google-links .google-app-item{min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;border:1px solid transparent;border-radius:10px;color:#dce6ed;font-size:11px;text-align:center;text-decoration:none}
+.google-links .google-app-item:hover{border-color:#34434e;background:#17212a;text-decoration:none}
+.google-app-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#202b35;color:#a6d9e8;font-size:15px;font-weight:700}
+.google-app-icon svg{width:27px;height:27px}
+.google-apps svg{width:20px;height:20px;fill:currentColor}
+.google-links .google-avatar{width:34px;height:34px;overflow:hidden;border:2px solid transparent;border-radius:50%}
+.google-links .google-avatar:hover{border-color:#55b8d5}
+.google-avatar img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.pg{max-width:1120px;padding:30px 28px 56px}
+h1{margin-bottom:7px;color:#edf3f7;font-size:clamp(23px,2.7vw,29px);font-weight:700;letter-spacing:-.45px}
+h2{margin:28px 0 12px;color:#c4d2dc;font-family:inherit;font-size:16px;font-weight:650;letter-spacing:0;text-transform:none}
+h2::before{content:none}
+.sub{max-width:760px;margin-bottom:20px;color:#91a0ad;font-size:14px;line-height:1.6}
+.hero{min-height:43vh}
+.big{margin-bottom:8px;color:#e6eef3;background:none;-webkit-text-fill-color:currentColor;font-size:clamp(44px,8vw,76px);font-weight:780;letter-spacing:-2px;filter:none}
+.hero .logo svg{filter:none}
+
+.search{width:min(680px,100%);gap:8px;padding:6px;border:1px solid #2a3945;border-radius:11px;background:#111820;box-shadow:0 10px 34px rgba(0,0,0,.2)}
+.search input{padding:0 12px;color:#edf3f7;font-size:15px}
+.search select{width:auto;flex:none;padding:0 10px;border:1px solid #2a3945;border-radius:8px;background:#18222c;color:#c5d1da}
+.grid{gap:10px}
+.card{padding:16px;border:1px solid #26333e;border-radius:11px;background:#111820}
+a.card{transition:border-color .15s,background .15s,transform .15s}
+a.card:hover{transform:translateY(-1px);border-color:#3e6878;background:#141e27;box-shadow:none}
+.card b{color:#e0e9ef;font-size:14px;font-weight:650}
+.card small{color:#91a0ad;font-size:12px;line-height:1.55}
+.btn{padding:9px 14px;border:1px solid #58bad7;border-radius:8px;background:#55b8d5;color:#07141a;font-size:13px;font-weight:650;box-shadow:none}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.5}
+.btn.ghost{border-color:#2b3a46;background:#17212a;color:#c6d3dc;box-shadow:none}
+.btn.ghost:hover{border-color:#3a5968;background:#1b2933}
+.btn.sm{padding:6px 9px;border-radius:7px;font-size:11px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #2b3945;border-radius:8px;background:#141d26;color:#e8eef3;font:inherit}
+input::placeholder,textarea::placeholder{color:#687985}
+input:focus,select:focus,textarea:focus{border-color:#55b8d5;box-shadow:0 0 0 2px rgba(85,184,213,.13)}
+textarea{min-height:140px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+label{gap:6px;color:#9baab6;font-size:12px}
+.row{gap:9px;margin-bottom:10px}
+.list{gap:6px;margin-top:10px}
+.item{gap:10px;padding:9px 10px;border:1px solid #26333e;border-radius:8px;background:#141d26}
+.item code{color:#a6d9e8;font-size:12px}
+.item a{color:#d5e0e8}
+pre{margin:10px 0;padding:12px;border:1px solid #283541;border-radius:8px;background:#0c1117;color:#a6d9e8}
+iframe#pv{border:1px solid #2b3945;border-radius:8px}
+.cols{gap:10px}
+.num,.stat b{color:#a6d9e8;text-shadow:none}
+.num{font-size:clamp(44px,8vw,78px)}
+.stat b{font-size:22px}
+.bar{height:6px;margin:12px 0;background:#1b2731}
+.bar i{background:#55b8d5;box-shadow:none}
+.tag{border:1px solid #2d4855;border-radius:6px;background:#14232c;color:#a6d9e8}
+.wp{border:1px solid #293844;border-radius:10px}
+.ico{padding:10px;border:1px solid #293844;border-radius:9px;background:#141d26;color:#aab7c2}
+.ico:hover{border-color:#55b8d5}
+#scrim{background:rgba(0,0,0,.62)}
+#toast{border:1px solid #347286;border-radius:9px;background:#17323d;color:#d8f4fc;font-size:13px}
+ul.tips{color:#b5c1ca;font-size:13px;line-height:1.75}
+button:focus-visible,a:focus-visible{outline:2px solid #86d3e8;outline-offset:2px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{border-radius:8px;background:#34434e}
+::-webkit-scrollbar-track{background:#0b1016}
+@media(max-width:860px){
+  aside{width:248px;background:#0d131a;box-shadow:12px 0 32px rgba(0,0,0,.42)}
+  body.nav-closed aside{transform:translateX(-100%)}
+  .pg{padding:22px 16px 48px}
+  .top{padding:9px 16px}
+}
+@media(max-width:520px){
+  .top{gap:9px;padding:9px 10px}
+  .top-title{display:none}
+  .google-links{gap:11px}
+  .google-links>a{font-size:12px}
+  .google-links .google-apps{width:34px;height:34px}
+  .google-apps-panel{right:-42px}
+  .google-links .google-avatar{width:32px;height:32px}
+  .google-avatar img{width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style id="desktop-app-layout">
+body{overflow:hidden}
+aside{width:248px!important;padding:8px 8px 6px;border-right:1px solid #263640;background:rgba(12,19,25,.98)!important;box-shadow:12px 0 36px rgba(0,0,0,.12)}
+body.nav-closed aside{width:68px!important;padding:8px 8px 6px}
+.brand{min-height:52px;margin:0 0 8px;padding:4px 10px;border-bottom:1px solid #263640}
+.brand .brand-github{width:21px;height:21px}
+.brand .brand-name{font-size:18px}
+.brand .brand-vertical{display:none!important}
+nav{gap:1px;overflow-y:auto;scrollbar-width:thin}
+nav a{min-height:34px;padding:5px 8px;border-radius:7px;font-size:11.5px;gap:7px}
+nav a span:first-child{width:18px;height:18px}
+.foot{border-top:1px solid #263640;margin-top:auto;padding:6px 8px 0!important;font-size:11px}
+.top{min-height:54px!important;padding:8px 18px!important;background:rgba(9,13,18,.96)!important}
+#tog{min-width:34px;height:34px;padding:6px 8px}
+.top-title{font-size:12px}
+main{background:linear-gradient(135deg,rgba(20,29,37,.72),rgba(9,13,18,.96))}
+.pg{max-width:none!important;width:100%!important;padding:22px 28px 48px!important}
+.hero{min-height:300px!important;max-height:420px;border:1px solid #263640;border-radius:14px;background:radial-gradient(circle at 50% 35%,rgba(85,184,213,.08),transparent 48%),rgba(17,24,32,.72);box-shadow:0 18px 48px rgba(0,0,0,.14)}
+.hero .sub{margin-bottom:18px}
+.search{width:min(620px,calc(100% - 32px));padding:5px}
+.search input{font-size:14px}
+.search .btn{min-height:38px}
+.home-screen{padding:18px 24px 28px}
+.home-screen .hero{min-height:280px}
+.home-screen .home-widgets{gap:12px}
+.cols{gap:12px}
+.card{border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.widget-card{min-height:300px}
+.widget-heading h2{font-size:15px}
+.news-list{margin:12px 0}
+.news-item a{min-height:40px}
+.grid{gap:12px}
+a.card{min-height:104px}
+.row{gap:8px}
+input,select,textarea{border-radius:8px}
+textarea{min-height:120px}
+.list{gap:6px}
+.item{min-height:48px;border-radius:8px}
+pre{max-height:none;border-radius:8px}
+.tag{border-radius:6px}
+@media(max-width:860px){
+  aside{width:270px;padding:12px 10px 10px 44px}
+  body.nav-closed aside{width:270px;padding:12px 10px 10px 44px}
+  .top{min-height:52px}
+  .pg,.home-screen{padding:16px 14px 40px}
+  .hero,.home-screen .hero{min-height:260px}
+  .home-screen .home-widgets{gap:10px}
+  .widget-card{min-height:0}
+}
+</style>
+<style id="dashboard-layout">
+aside{width:clamp(248px,18vw,288px);padding:16px 12px 12px 46px;overflow-x:hidden}
+body.nav-closed aside{width:74px;margin-left:0;padding:16px 8px 12px;transform:none}
+.brand{position:relative;min-height:44px;margin-bottom:12px;padding:4px 8px;color:#e5edf2}
+.brand .brand-vertical{position:absolute;left:-34px;top:0;height:100%;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:3px;color:#86d3e8}
+.brand .brand-name{font-size:19px;font-weight:750;letter-spacing:.3px}
+.brand .brand-github{width:24px;height:24px;flex:none;color:#e5edf2}
+body.nav-closed .brand{min-height:118px;margin:0;padding:0;justify-content:center}
+body.nav-closed .brand .brand-name{display:none}
+body.nav-closed .brand .brand-github{display:none}
+body.nav-closed .brand .brand-vertical{position:static;height:auto}
+body.nav-closed nav a{justify-content:center;padding:9px 4px}
+body.nav-closed nav a span:last-child{display:none}
+body.nav-closed .foot{padding:12px 0 2px;text-align:center;font-size:0}
+body.nav-closed .foot::after{content:"©";font-size:11px}
+.top{min-height:62px}
+#tog{min-width:36px;font-size:17px}
+.hero{min-height:min(46vh,430px);gap:0}
+.hero .sub{margin-bottom:26px}
+.search .btn{min-width:88px;text-transform:uppercase;letter-spacing:.4px}
+.home-screen{width:100%;max-width:none;min-height:calc(100vh - 62px);display:flex;flex-direction:column;padding:24px clamp(18px,3vw,48px) 28px}
+.home-screen .hero{min-height:min(35vh,380px)}
+.home-widgets{margin-top:8px}
+.home-screen .home-widgets{flex:1;grid-template-columns:repeat(2,minmax(0,1fr));align-content:stretch}
+.widget-card{min-width:0}
+.widget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.widget-heading h2{margin:0}
+.widget-note{margin-top:6px;color:var(--mut);font-size:12px}
+.widget-status{min-height:84px;display:grid;align-content:center;color:var(--mut);font-size:13px;line-height:1.55}
+.widget-source{color:var(--gold2);font-size:12px;text-decoration:none}
+.widget-source:hover{text-decoration:underline}
+.news-list{display:grid;gap:6px;margin:16px 0;padding:0;list-style:none}
+.news-item a{display:block;padding:9px;border:1px solid transparent;border-radius:8px;color:var(--txt);text-decoration:none}
+.news-item a:hover{border-color:var(--line);background:var(--panel2)}
+.news-title{display:block;font-size:13px;font-weight:600;line-height:1.45}
+.news-meta{display:block;margin-top:4px;color:var(--mut);font-size:11px}
+.trend-list{display:grid;gap:7px;margin:16px 0;padding:0;list-style:none}
+.trend-item a{display:flex;align-items:center;gap:11px;min-height:36px;padding:7px 9px;border:1px solid transparent;border-radius:8px;color:var(--txt);text-decoration:none}
+.trend-item a:hover{border-color:var(--line);background:var(--panel2)}
+.trend-rank{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid var(--line);border-radius:7px;color:var(--gold2);font-size:11px}
+.trend-query{font-size:13px;font-weight:600}
+#home-tools{margin-top:18px}
+#home-tools h2{margin-bottom:10px}
+#home-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#home-tools-grid a.card{min-height:92px}
+@media(max-width:860px){
+  .home-screen{min-height:calc(100vh - 60px);padding:22px 16px 32px}
+  .home-screen .home-widgets{grid-template-columns:minmax(0,1fr)}
+  #home-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  aside{width:270px;padding:16px 12px 12px 46px;transform:translateX(0)}
+  body.nav-closed aside{width:270px;margin-left:0;padding:16px 12px 12px 46px;transform:translateX(-100%)}
+  body.nav-closed .brand{min-height:44px;margin-bottom:12px;padding:4px 8px;justify-content:flex-start}
+  body.nav-closed .brand .brand-name{display:inline}
+  body.nav-closed .brand .brand-vertical{position:absolute;height:100%}
+  body.nav-closed nav a{justify-content:flex-start;padding:8px 10px}
+  body.nav-closed nav a span:last-child{display:inline}
+  body.nav-closed .foot{padding:12px 10px 2px;text-align:left;font-size:12px}
+  body.nav-closed .foot::after{content:none}
+}
+</style>
+<style id="compact-sidebar-final">
+@media(min-width:861px){
+  aside{position:fixed!important;left:10px!important;top:10px!important;bottom:10px!important;width:max-content!important;min-width:172px!important;max-width:220px!important;padding:8px 8px 6px!important;margin:0!important;border-radius:12px!important;transform-origin:left center!important;box-shadow:0 18px 50px rgba(0,0,0,.38)!important;transition:left .22s ease,top .22s ease,width .22s ease,transform .22s ease,opacity .18s ease!important}
+  body.nav-closed aside{transform:translateX(calc(-100% - 18px)) scale(.98)!important;opacity:0!important;pointer-events:none!important}
+  main{width:calc(100vw - var(--sidebar-open-width,172px) - 10px)!important;margin-left:calc(var(--sidebar-open-width,172px) + 10px)!important;transition:width .22s ease,margin-left .22s ease!important}
+  body.nav-closed main{width:100vw!important;margin-left:0!important}
+  .brand{min-height:48px!important;margin:0 0 4px!important;padding:4px 8px!important}
+  .brand{cursor:grab!important;user-select:none!important}
+  .brand.dragging{cursor:grabbing!important}
+  .brand .brand-vertical{display:none!important}
+  nav{gap:0!important}
+  nav a{min-height:30px!important;margin:0!important;padding:4px 7px!important;gap:6px!important;font-size:11px!important}
+  nav a span:first-child{width:18px!important;height:18px!important}
+  nav a span:first-child svg{width:15px!important;height:15px!important}
+  .foot{margin-top:auto!important;padding:5px 8px 0!important;font-size:10px!important}
+  #side-resizer{position:absolute;right:-3px;top:8px;bottom:8px;width:6px;border-radius:6px;cursor:ew-resize;z-index:40}
+  #side-resizer:hover{background:#55b8d5;opacity:.55}
+  body.nav-closed .brand{min-height:48px!important}
+  body.nav-closed nav a{padding:4px!important}
+  body.nav-closed .foot{padding:5px 0 0!important}
+}
+</style>
+<style id="google-header-original">
+.top{
+  min-height:60px!important;
+  gap:14px!important;
+  padding:10px 24px!important;
+  background:rgba(9,13,18,.92)!important;
+  border-bottom:1px solid #202b35!important;
+  backdrop-filter:blur(12px)!important;
+  font-family:inherit!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.top-title{
+  color:#dce6ed!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  letter-spacing:.15px!important;
+}
+.google-links{
+  width:auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:18px!important;
+  margin:0 0 0 auto!important;
+}
+.google-links>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:4px!important;
+  background:none!important;
+  color:#dce6ed!important;
+  font-size:13px!important;
+  font-weight:450!important;
+  line-height:1!important;
+  text-decoration:none!important;
+}
+.google-links>a:hover{
+  background:none!important;
+  color:#fff!important;
+  text-decoration:underline!important;
+}
+.google-apps-menu{position:relative!important}
+.google-links .google-apps{
+  width:38px!important;
+  height:38px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:1px solid transparent!important;
+  border-radius:50%!important;
+  color:#c6d3dc!important;
+  cursor:pointer!important;
+  list-style:none!important;
+}
+.google-apps::-webkit-details-marker{display:none!important}
+.google-links .google-apps:hover{border-color:#34434e!important;background:#17212a!important;text-decoration:none!important}
+.google-apps-panel{
+  position:fixed!important;
+  z-index:2147483647!important;
+  top:58px!important;
+  right:24px!important;
+  width:min(320px,calc(100vw - 32px))!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:4px!important;
+  padding:12px!important;
+  border:1px solid #34434e!important;
+  border-radius:16px!important;
+  background:#111820!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.5)!important;
+}
+.google-apps-menu:not([open]) .google-apps-panel{display:none!important}
+.google-apps-menu[open] .google-apps-panel{display:grid!important}
+.google-links .google-app-item{
+  min-width:0!important;
+  min-height:78px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  padding:8px 4px!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
+  color:#dce6ed!important;
+  font-size:11px!important;
+  text-align:center!important;
+  text-decoration:none!important;
+}
+.google-links .google-app-item:hover{border-color:#34434e!important;background:#17212a!important;text-decoration:none!important}
+.google-app-icon{width:32px!important;height:32px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:#202b35!important;color:#a6d9e8!important;font-size:15px!important;font-weight:700!important}
+.google-app-icon svg{width:27px!important;height:27px!important}
+.google-apps svg{width:20px!important;height:20px!important;fill:currentColor!important}
+.google-links .google-avatar{width:34px!important;height:34px!important;overflow:hidden!important;border:2px solid transparent!important;border-radius:50%!important}
+.google-links .google-avatar:hover{border-color:#55b8d5!important}
+.google-avatar img{width:30px!important;height:30px!important;border-radius:50%!important;object-fit:cover!important}
+@media(max-width:520px){
+  .top{gap:9px!important;padding:9px 10px!important}
+  .top-title{display:none!important}
+  .google-links{gap:11px!important}
+  .google-links>a{font-size:12px!important}
+  .google-links .google-apps{width:34px!important;height:34px!important}
+  .google-apps-panel{top:58px!important;right:12px!important}
+  .google-links .google-avatar{width:32px!important;height:32px!important}
+  .google-avatar img{width:28px!important;height:28px!important}
+}
+</style>
 </head>
-<body>
+<body class="nav-closed">
 <div id="bg"></div><div id="scrim"></div>
 <aside>
+  <div id="side-resizer" aria-hidden="true"></div>
   <div class="brand" id="brand"></div>
+    <input id="nav-search" type="search" placeholder="Araçlarda ara..." aria-label="Menüde araç ara" style="margin:4px 8px 8px;padding:7px 9px;font-size:11px">
   <nav id="nav"></nav>
   <div class="foot">© aSiKuRT</div>
 </aside>
 <main>
-  <header class="top"><button id="tog" class="btn ghost sm" aria-label="Menüyü aç/kapat">☰</button><span id="ttl">Ana Sayfa</span></header>
+  <header class="top">
+    <button id="tog" class="btn ghost sm" aria-label="Menüyü aç/kapat" aria-expanded="true">☰</button>
+    <span class="top-title" id="top-title">aSiKuRT</span>
+    <nav class="google-links" aria-label="Google bağlantıları">
+      <a href="https://mail.google.com/mail/u/0/" target="_blank" rel="noopener noreferrer">Gmail</a>
+      <a href="https://www.google.com/imghp?hl=tr" target="_blank" rel="noopener noreferrer">Görseller</a>
+      <details class="google-apps-menu">
+        <summary class="google-apps" aria-label="Google uygulamalarını aç" title="Google uygulamaları">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg>
+        </summary>
+        <div class="google-apps-panel" aria-label="Google uygulamaları">
+          <a class="google-app-item" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><span class="google-app-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00832d" d="M15.2 6h11.3L11.3 32.4H0z"/><path fill="#0066da" d="M11.3 32.4h30.8L36.5 42H5.7z"/><path fill="#ffba00" d="M26.5 6 48 42H36.5L15.2 6z"/></svg></span>Drive</a>
+          <a class="google-app-item" href="https://mail.google.com/mail/u/0/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#ea4335">M</span>Gmail</a>
+          <a class="google-app-item" href="https://docs.google.com/document/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#4285f4">D</span>Dokümanlar</a>
+          <a class="google-app-item" href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#34a853">S</span>E-Tablolar</a>
+          <a class="google-app-item" href="https://slides.google.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#fbbc04">S</span>Slaytlar</a>
+          <a class="google-app-item" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#4285f4">31</span>Takvim</a>
+          <a class="google-app-item" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#34a853">M</span>Haritalar</a>
+          <a class="google-app-item" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#ff0033">▶</span>YouTube</a>
+          <a class="google-app-item" href="https://photos.google.com/" target="_blank" rel="noopener noreferrer"><span class="google-app-icon" style="color:#fbbc04">P</span>Fotoğraflar</a>
+        </div>
+      </details>
+      <a class="google-avatar" href="https://myaccount.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google hesabını aç" title="Google hesabı">
+        <img src="https://lh3.googleusercontent.com/ogw/AF2bZyjj1cfyoXmCT2S7Go2hqBaBCwXdKnbUWcgrA7NSg4Ux1cyQ=s32-c-mo" alt="">
+      </a>
+    </nav>
+  </header>
   <div id="view"></div>
 </main>
 <div id="toast"></div>
-
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const GA4_MEASUREMENT_ID='';
+const GA4_EXCLUSION_KEY='asi_ga4_exclude';
+let ga4Initialized=false;
+const trackPageView=pageTitle=>{
+  if(!GA4_MEASUREMENT_ID)return;
+  try{
+    if(localStorage.getItem(GA4_EXCLUSION_KEY)==='true')return;
+  }catch(error){
+    console.error('GA4 hariç tutma ayarı okunamadı:',error);
+    return;
+  }
+  if(!ga4Initialized){
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA4_MEASUREMENT_ID);
+    document.head.appendChild(script);
+    window.gtag('js',new Date());
+    window.gtag('config',GA4_MEASUREMENT_ID,{send_page_view:false});
+    ga4Initialized=true;
+  }
+  window.gtag('event','page_view',{
+    page_title:pageTitle,
+    page_path:location.pathname+location.hash,
+    page_location:location.href
+  });
+};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Kopyalandı ✓')};
 const dl=(name,text,type='text/plain')=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 const safeUrl=u=>{try{u=u.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch(e){return null}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
+document.addEventListener('click',e=>{const menu=$('.google-apps-menu');if(menu?.open&&!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('.google-apps-menu')?.removeAttribute('open')});
 
-const LOGO='<svg viewBox="0 0 48 48"><polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="#d9a521" stroke-width="3"/><text x="24" y="31" text-anchor="middle" font-size="22" font-weight="800" fill="#d9a521" font-family="Arial">A</text></svg>';
-$('#brand').innerHTML=LOGO+'<span>aSiKuRT</span>';
+const LOGO='';
+$('#brand').innerHTML=LOGO+'<svg class="brand-github" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span class="brand-name">aSiKuRT</span>';
 
-const HOME={id:'ana',t:'Ana Sayfa',i:'🏠',d:''};
+const ICONS={
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+folder:'<path d="M3 7h7l2 2h9v10H3V7Z"/><path d="M3 7V5h7l2 2"/>',
+pdf:'<path d="M6 2h8l4 4v16H6V2Z"/><path d="M14 2v5h5"/><path d="M8 16h8M8 19h5"/>',
+convert:'<path d="M4 7h16M15 3l4 4-4 4M20 17H4M9 21l-4-4 4-4"/>',
+shield:'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.4 8.9 4.5 4.5 0 0 0 7 18Z"/>',
+note:'<path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L14.5 3h-5l-.3 3.1a8 8 0 0 0-1.7 1l-2.4-1-2 3.4L5.1 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.3 3.1h5l.3-3.1a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-1 .5-1 1.2-1 2.2M12 17h.01"/>',
+home:'<path d="m3 10 9-7 9 7v10H5V10"/><path d="M9 20v-6h6v6"/>',
+console:'<path d="M7 8h10a4 4 0 0 1 3.8 5.2l-.8 2.7a2 2 0 0 1-3.3 1l-2.2-2H9.5l-2.2 2a2 2 0 0 1-3.3-1l-.8-2.7A4 4 0 0 1 7 8Z"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/>',
+tv:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="m8 21 4-3 4 3M8 9h8"/>',
+chat:'<path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.3-3.6A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7 8-7s8 2.5 8 6.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>',
+terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/>',
+apk:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+cover:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/><path d="M8 21h8"/>',
+pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m7 12 3-3 2 2 4-4"/>',
+spark:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+speed:'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 14 4-5M7 19h10"/>'
+};
+const HOME={id:'ana',t:'Ana Sayfa',i:'home',d:''};
 const NAV=[
-{id:'ps4',t:'PS4',i:'🎮',d:'Bağlantı, DNS, güvenli mod ve Remote Play ipuçları.'},
-{id:'lg',t:'LG',i:'📺',d:'LG TV destek, webOS ve uygulama bağlantıları.'},
-{id:'html',t:'HTML',i:'🧩',d:'HTML/CSS/JS yaz, canlı önizle, indir.'},
-{id:'python',t:'PYTHON',i:'🐍',d:'Tarayıcıda Python çalıştır, hazır kod parçaları.'},
-{id:'api',t:'API ANAHTAR',i:'🔑',d:'Güvenli rastgele anahtar ve UUID üretici.'},
-{id:'m3u',t:'M3U LİST',i:'🎬',d:'M3U listesi aç, filtrele, temizle, indir.'},
-{id:'pc',t:'PC HIZLANDIRMA PERFORMANS KODLARI',i:'⚡',d:'Windows bakım ve hızlandırma komutları.'},
-{id:'apk',t:'APK OLUŞTURUCU',i:'📱',d:'Siteni PWA yap, APK için hazırla.'},
-{id:'ai',t:'YAPAY ZEKA ARAÇLARI',i:'🤖',d:'Popüler yapay zeka araçları listesi.'},
-{id:'icon',t:'İCON BUL',i:'🎯',d:'Binlerce ikon ara, SVG kopyala/indir.'},
-{id:'wallpaper',t:'WALLPAPER',i:'🖼️',d:'Duvar kağıdı bul, arka plan yap.'},
-{id:'speed',t:'SPEED HIZ TESTİ',i:'🚀',d:'İndirme, yükleme ve ping ölçümü.'}
-].sort((a,b)=>a.t.localeCompare(b.t,'tr'));
+{id:'favorites',t:'Favorilerim',i:'star',d:'Favori araçlarınız.',category:'ANA MENÜ'},
+{id:'recent',t:'Son Kullanılanlar',i:'clock',d:'Son kullanılan araçlar.',category:'ANA MENÜ'},
+{id:'files',t:'Dosya Merkezi',i:'folder',d:'Dosya ve klasör işlemleri.',category:'YENİ ARAÇLAR'},
+{id:'pdf',t:'PDF Araçları',i:'pdf',d:'PDF birleştirme ve sayfa işlemleri.',category:'YENİ ARAÇLAR'},
+{id:'converters',t:'Dönüştürücüler',i:'convert',d:'Metin, veri ve renk dönüştürücüleri.',category:'YENİ ARAÇLAR'},
+{id:'security',t:'Güvenlik Merkezi',i:'shield',d:'Şifre, hash ve QR araçları.',category:'YENİ ARAÇLAR'},
+{id:'cloud',t:'Bulut Deposu',i:'cloud',d:'Google Drive dosya deposu.',category:'YENİ ARAÇLAR'},
+{id:'notes',t:'Notlarım',i:'note',d:'Kalıcı notlar.',category:'YENİ ARAÇLAR'},
+{id:'history',t:'İşlem Geçmişi',i:'history',d:'Başarı ve hata geçmişi.',category:'YENİ ARAÇLAR'},
+{id:'api',t:'API & CLOUD MERKEZİ',i:'key',d:'Google OAuth, API anahtarları ve Drive yedekleme.',category:'YENİ ARAÇLAR'},
+{id:'apk',t:'APK',i:'apk',d:'APK oluşturma sitesini aç.',url:'https://freewebtoapk.com/generator/website-url',category:'MEVCUT ARAÇLAR'},
+{id:'html',t:'HTML',i:'code',d:'HTML/CSS/JS yaz, canlı önizle, indir.',category:'MEVCUT ARAÇLAR'},
+{id:'lg',t:'LG',i:'tv',d:'LG TV destek, webOS ve uygulama bağlantıları.',category:'MEVCUT ARAÇLAR'},
+{id:'m3u',t:'M3U LİST',i:'list',d:'M3U listesi aç, filtrele, temizle, indir.',category:'MEVCUT ARAÇLAR'},
+{id:'mp3cover',t:'MP3 KAPAKLARINI SİL',i:'cover',d:'MP3 dosyalarındaki gömülü kapak görsellerini yerel olarak kaldır.',category:'MEVCUT ARAÇLAR'},
+{id:'pcrepair',t:'PC ONARIM',i:'pc',d:'Windows bakım ve onarım işlemlerini seç, onaylı toplu .bat dosyası indir.',category:'MEVCUT ARAÇLAR'},
+{id:'ps4',t:'PS4',i:'console',d:'Bağlantı, DNS, güvenli mod ve Remote Play ipuçları.',category:'MEVCUT ARAÇLAR'},
+{id:'python',t:'PYTHON',i:'terminal',d:'Tarayıcıda Python çalıştır, hazır kod parçaları.',category:'MEVCUT ARAÇLAR'},
+{id:'speed',t:'SPEED HIZ TESTİ',i:'speed',d:'İndirme, yükleme ve ping ölçümü.',category:'MEVCUT ARAÇLAR'},
+{id:'wallpaper',t:'WALLPAPER',i:'image',d:'Duvar kağıdı bul, arka plan yap.',category:'MEVCUT ARAÇLAR'},
+{id:'whatsapp',t:'WHATSAPP WEB',i:'chat',d:'',url:'https://web.whatsapp.com/',category:'MEVCUT ARAÇLAR'},
+{id:'ai',t:'YAPAY ZEKA ARAÇLARI',i:'spark',d:'Popüler yapay zeka araçları listesi.',category:'MEVCUT ARAÇLAR'},
+{id:'settings',t:'Sistem Ayarları',i:'settings',d:'Tema ve menü ayarları.',category:'SİSTEM'},
+{id:'help',t:'Yardım ve Destek',i:'help',d:'Kullanım ve kurulum yardımı.',category:'SİSTEM'}
+];
 const ALL=[HOME,...NAV];
-$('#nav').innerHTML=ALL.map(n=>`<a href="#/${n.id}" data-id="${n.id}"><span>${n.i}</span><span>${esc(n.t)}</span></a>`).join('');
+const renderNav=(query='')=>{
+  const q=query.trim().toLower();
+  const items=ALL.filter(n=>n.id==='ana'||!q||(`${n.t} ${n.d||''}`).toLower().includes(q));
+  const groups=[];
+  items.forEach(n=>{
+    const category=n.category||(n.id==='ana'?'ANA MENÜ':'');
+    if(!category)return;
+    if(!groups.includes(category))groups.push(category);
+  });
+  $('#nav').innerHTML=groups.map(category=>{
+    const rows=items.filter(n=>(n.category||(n.id==='ana'?'ANA MENÜ':''))===category);
+    return `<div class="nav-group"><div class="nav-label">${esc(category)}</div>`+rows.map(n=>`<a href="${n.url||`#/${n.id}`}" data-id="${n.id}"><span aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[n.i]||ICONS.home}</svg></span><span>${esc(n.t)}</span></a>`).join('')+'</div>';
+  }).join('');
+};
+renderNav();
+$('#nav-search').oninput=e=>renderNav(e.target.value);
+$('#nav').addEventListener('click',e=>{
+  const link=e.target.closest('a[data-id]');
+  if(!link)return;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.remove('on'));
+  link.classList.add('on');
+  link.setAttribute('aria-current','page');
+});
 
 const view=$('#view'),P={};
 const hd=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
 const page=(h,fn)=>{view.innerHTML='<div class="pg">'+h+'</div>';fn&&fn()};
+const loadScript=(src,globalName)=>{
+  if(globalName&&window[globalName])return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const old=[...document.scripts].find(s=>s.src===src);
+    if(old){old.onload=resolve;old.onerror=()=>reject(new Error('Bağımlılık yüklenemedi: '+src));return}
+    const script=document.createElement('script');script.src=src;script.async=true;
+    script.onload=resolve;script.onerror=()=>reject(new Error('Bağımlılık yüklenemedi: '+src));document.head.appendChild(script);
+  });
+};
+const addHistory=(tool,result,success=true)=>{
+  const items=load('asi_operation_history',[]);
+  items.unshift({tool,result:String(result).slice(0,500),success,at:new Date().toISOString()});
+  save('asi_operation_history',items.slice(0,200));
+};
 
 /* ---------- ANA SAYFA ---------- */
 const ENG={Google:'https://www.google.com/search?q='};
 P.ana=()=>{
 page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKuRT</h1><p class="sub">Araçlar, kaynaklar ve hızlı erişim — hepsi tek sayfada.</p>
-<form id="sf" class="search" action="https://www.google.com/search" method="get" target="_self"><input id="q" name="q" placeholder="Google'da ara..." autocomplete="on"><button type="submit" class="btn">Ara</button></form></section>`,()=>{
-  let autoSearchTimer;
+<form id="sf" class="search" action="https://www.google.com/search" method="get" target="_self" autocomplete="off"><input id="q" name="q" placeholder="Google'da ara..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Google'da ara"><button type="submit" class="btn">ARA</button></form></section>
+<section id="home-favorites"></section>
+<section class="home-widgets cols" aria-label="Google trend aramaları ve en çok okunan haberler">
+<article class="card widget-card" aria-labelledby="trends-title">
+<div class="widget-heading"><h2 id="trends-title">Google'da öne çıkan aramalar</h2></div>
+<p class="widget-note">Google Trends · Türkiye</p>
+<ol class="trend-list" id="trend-list" aria-live="polite"><li class="widget-status">Trend aramalar yükleniyor…</li></ol>
+<a class="widget-source" href="https://trends.google.com/trending?geo=TR" target="_blank" rel="noopener noreferrer">Google Trends'te tümünü gör ↗</a>
+</article>
+<article class="card widget-card" aria-labelledby="news-title">
+<div class="widget-heading"><h2 id="news-title">Google'da en çok okunan haberler</h2></div>
+<p class="widget-note">Google Haberler · Türkiye</p>
+<ol class="news-list" id="news-list" aria-live="polite"><li class="widget-status">En çok okunan haberler yükleniyor…</li></ol>
+<a class="widget-source" href="https://news.google.com/?hl=tr&amp;gl=TR&amp;ceid=TR:tr" target="_blank" rel="noopener noreferrer">Google Haberler'de tümünü gör ↗</a>
+</article>
+</section>
+<section id="home-tools" aria-label="Hızlı araçlar">
+<h2>Araç Kutusu</h2>
+<div class="grid" id="home-tools-grid"></div>
+</section>`,()=>{
+  $('#view > .pg').classList.add('home-screen');
+  const favIds=load('asi_favorites',[]);
+  const favItems=ALL.filter(n=>favIds.includes(n.id)&&n.id!=='favorites');
+  if(favItems.length){
+    $('#home-favorites').innerHTML='<h2>Favorilerim</h2><div class="grid">'+favItems.slice(0,8).map(n=>`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(n.d||'')}</small></a>`).join('')+'</div>';
+  }
+  const quickTools=['files','pdf','converters','security','cloud','notes','api','history'];
+  $('#home-tools-grid').innerHTML=quickTools.map(id=>{
+    const item=ALL.find(n=>n.id===id);
+    return item?`<a class="card" href="#/${item.id}"><b>${esc(item.t)}</b><small>${esc(item.d||'')}</small></a>`:'';
+  }).join('');
   const searchGoogle=()=> {
     const q=$('#q').value.trim();
     if(!q){return;}
@@ -142,87 +708,337 @@ page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKu
   };
   $('#sf').onsubmit=e=>{
     e.preventDefault();
-    clearTimeout(autoSearchTimer);
     searchGoogle();
   };
-  $('#q').oninput=()=>{
-    clearTimeout(autoSearchTimer);
-    autoSearchTimer=setTimeout(searchGoogle,900);
+  const trendList=$('#trend-list');
+  const loadTrends=async()=>{
+    trendList.innerHTML='<li class="widget-status">Google Trends aramaları yükleniyor…</li>';
+    try{
+      const feed='https://trends.google.com/trending/rss?geo=TR';
+      const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);
+      const response=await fetch(endpoint);
+      if(!response.ok)throw new Error('Trend servisine ulaşılamadı.');
+      const data=await response.json();
+      if(data.status!=='ok'||!Array.isArray(data.items))throw new Error('Trend akışı okunamadı.');
+      const items=data.items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()).slice(0,8);
+      if(!items.length)throw new Error('Şu anda trend arama bulunamadı.');
+      trendList.innerHTML=items.map((item,index)=>{
+        const query=item.title.trim();
+        const url='https://www.google.com/search?q='+encodeURIComponent(query);
+        return `<li class="trend-item"><a href="${url}" target="_blank" rel="noopener noreferrer"><span class="trend-rank">${index+1}</span><span class="trend-query">${esc(query)}</span></a></li>`;
+      }).join('');
+    }catch(error){
+      console.error('Google Trends yüklenemedi:',error);
+      trendList.innerHTML='<li class="widget-status">Trend aramaları şu anda yüklenemedi. Google Trends bağlantısından görüntüleyebilirsin.</li>';
+    }
   };
-  const draw=()=>{const f=load('asi_favs',[]);$('#fl').innerHTML=f.length?f.map((x,i)=>`<div class="item"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a><button class="btn ghost sm" data-d="${i}">Sil</button></div>`).join(''):'<small style="color:var(--mut)">Henüz favori yok.</small>';
-    $('#fl').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const f=load('asi_favs',[]);f.splice(+b.dataset.d,1);save('asi_favs',f);draw()})};
-  $('#fa').onclick=()=>{const u=safeUrl($('#fu').value);if(!u)return toast('Geçerli bir adres gir');const f=load('asi_favs',[]);f.push({t:$('#ft').value.trim()||new URL(u).hostname,u});save('asi_favs',f);$('#ft').value=$('#fu').value='';draw()};
-  draw();
+  loadTrends();
+  const newsList=$('#news-list');
+  const loadTopNews=async()=>{
+    try{
+      const feed='https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr';
+      const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);
+      const response=await fetch(endpoint);
+      if(!response.ok)throw new Error('Google Haberler akışına ulaşılamadı.');
+      const data=await response.json();
+      if(data.status!=='ok'||!Array.isArray(data.items))throw new Error('Google Haberler akışı okunamadı.');
+      const items=data.items.filter(item=>{
+        if(!item||typeof item.title!=='string'||!item.title.trim())return false;
+        try{return new URL(item.link).origin==='https://news.google.com'}catch{return false}
+      }).slice(0,6);
+      if(!items.length)throw new Error('Şu anda haber bulunamadı.');
+      newsList.innerHTML=items.map(item=>{
+        const title=item.title.trim();
+        const date=Date.parse(item.pubDate);
+        const published=Number.isFinite(date)?new Intl.DateTimeFormat('tr-TR',{dateStyle:'short',timeStyle:'short'}).format(date):'';
+        const source=item.author||'Google Haberler';
+        return `<li class="news-item"><a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer"><span class="news-title">${esc(title)}</span><span class="news-meta">${esc(source)}${published?' · '+esc(published):''}</span></a></li>`;
+      }).join('');
+    }catch(error){
+      console.error('Google Haberler yüklenemedi:',error);
+      newsList.innerHTML='<li class="widget-status">Haberler şu anda yüklenemedi. Google Haberler bağlantısını kullanabilirsin.</li>';
+    }
+  };
+  loadTopNews();
 });};
 
-/* ---------- API ANAHTAR ---------- */
-const SETS={a:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',h:'0123456789abcdef',u:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'};
-const rnd=(n,ch)=>{const out=[],max=Math.floor(256/ch.length)*ch.length;while(out.length<n){for(const x of crypto.getRandomValues(new Uint8Array(n*2))){if(x<max&&out.length<n)out.push(ch[x%ch.length])}}return out.join('')};
+/* ---------- NAVIGASYON / DOSYA / PDF / DONUŞTURUCÜ / GÜVENLIK SAYFALARI ---------- */
+P.favorites=()=>{
+const favorites=load('asi_favorites',[]);
+const render=()=>{
+  const items=ALL.filter(n=>favorites.includes(n.id)&&n.id!=='favorites');
+  $('#favorite-grid').innerHTML=items.length?items.map(n=>`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(n.d||'')}</small></a>`).join(''):'<div class="card"><small>Henüz favori eklenmedi. Bir araç sayfasından yıldız butonuyla ekleyebilirsiniz.</small></div>';
+};
+page(hd('Favorilerim','Favori olarak işaretlenen araçlar.')+`<div class="grid" id="favorite-grid"></div><h2>Araçlara ekle</h2><div class="grid">${ALL.filter(n=>n.category&&n.id!=='favorites').map(n=>`<div class="card"><b>${esc(n.t)}</b><button class="btn ghost sm" data-fav="${esc(n.id)}" style="margin-top:10px">Favoriye ekle</button></div>`).join('')}</div>`,()=>{
+  render();
+  $('#view').onclick=e=>{const b=e.target.closest('[data-fav]');if(!b)return;const fav=load('asi_favorites',[]);if(!fav.includes(b.dataset.fav)){fav.push(b.dataset.fav);save('asi_favorites',fav);render();addHistory('Favori','Araç favorilere ekledi',true);toast('Favorilere eklendi')}};
+});
+};
+
+P.recent=()=>{
+const items=load('asi_recent_tools',[]);
+page(hd('Son Kullanılanlar','En son açılan araçlar.')+(items.length?`<div class="grid">${items.map(x=>{const n=ALL.find(a=>a.id===x.id);return n?`<a class="card" href="#/${n.id}"><b>${esc(n.t)}</b><small>${esc(new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x.at)))}</small></a>`:''}).join('')}</div>`:'<div class="card"><small>Henüz araç kullanılmadı.</small></div>'));
+};
+
+P.files=()=>{
+const dbName='asikurt-files',storeName='files';
+const openDb=()=>new Promise((resolve,reject)=>{const r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>r.result.createObjectStore(storeName,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+const idb=(method,args)=>openDb().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(storeName,method==='getAll'?'readonly':'readwrite');const store=tx.objectStore(storeName);const req=method==='getAll'?store.getAll():store[method](...args);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}));
+const format=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(1)+' GB';
+page(hd('Dosya Merkezi','Dosyalar bu tarayıcının IndexedDB alanında kalıcı olarak saklanır.')+`
+<section class="card"><div class="row"><label>Dosya seç<input id="file-input" type="file" multiple></label><label>Klasör adı<input id="file-folder" placeholder="Örn: Belgeler"></label><label>ZIP aç<input id="file-zip-input" type="file" accept=".zip,application/zip"></label></div><div class="row"><button class="btn" id="file-upload">Dosyaları kaydet</button><button class="btn ghost" id="file-zip">ZIP oluştur</button><button class="btn ghost" id="file-zip-open">ZIP aç</button></div></section>
+<section class="cols" style="margin-top:12px"><article class="card"><b id="file-count">0 dosya</b><small id="file-size">0 B</small></article><article class="card"><b id="file-types">Uzantılar</b><small id="file-type-summary">—</small></article></section>
+<h2>Kayıtlı Dosyalar</h2><div class="list" id="file-list"></div><pre id="file-output">Hazır.</pre>`,async()=>{
+let records=[];
+const render=async()=>{records=await idb('getAll',[]).catch(()=>[]);records.sort((a,b)=>b.updated-a.updated);$('#file-list').innerHTML=records.length?records.map(f=>`<div class="item"><span style="min-width:0"><b>${esc(f.name)}</b><br><small>${esc(f.folder||'Genel')} · ${format(f.size)} · ${esc(f.type||'Bilinmeyen tür')}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-file-preview="${esc(f.id)}">Önizle</button><button class="btn ghost sm" data-file-download="${esc(f.id)}">İndir</button><button class="btn ghost sm" data-file-rename="${esc(f.id)}">Adlandır</button></span></div>`).join(''):'<div class="card"><small>Dosya yok.</small></div>';$('#file-count').textContent=records.length+' dosya';const total=records.reduce((n,f)=>n+f.size,0);$('#file-size').textContent=format(total);const types={};records.forEach(f=>{const ext=f.name.includes('.')?f.name.split('.').pop().toLowerCase():'uzantısız';types[ext]=(types[ext]||0)+1});$('#file-type-summary').textContent=Object.entries(types).map(([k,v])=>k+' '+v).join(' · ')||'—';
+  if(records.length){const seen=new Map(),dupes=[];for(const f of records){const buf=await f.blob.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).map(b=>b.toString(16).padStart(2,'0')).join('');if(seen.has(hash))dupes.push([seen.get(hash).name,f.name]);else seen.set(hash,f)}if(dupes.length)$('#file-output').textContent='Yinelenen dosyalar:\n'+dupes.map(p=>p.join(' = ')).join('\n')}};
+await render();
+$('#file-upload').onclick=async()=>{const selected=[...$('#file-input').files];if(!selected.length)return toast('Dosya seçin');for(const file of selected){await idb('put',[{id:crypto.randomUUID(),name:file.name,size:file.size,type:file.type,folder:$('#file-folder').value.trim()||'Genel',blob:file,updated:Date.now()}])}addHistory('Dosya Merkezi',selected.length+' dosya kaydedildi',true);await render();toast('Dosyalar kaydedildi');$('#file-input').value=''};
+$('#file-list').onclick=async e=>{
+ const p=e.target.closest('[data-file-preview]'),d=e.target.closest('[data-file-download]'),r=e.target.closest('[data-file-rename]');
+ const b=(p||d||r)?.dataset;const f=b?records.find(x=>x.id==(p?.dataset.filePreview||d?.dataset.fileDownload||r?.dataset.fileRename)):null;if(!f)return;
+ if(p){if(f.blob.type.startsWith('image/')||f.blob.type==='application/pdf'||f.blob.type.startsWith('text/')){const u=URL.createObjectURL(f.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)}else toast('Bu dosya türü tarayıcıda önizlenemez')}
+ if(d){const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);addHistory('Dosya Merkezi',f.name+' indirildi',true)}
+ if(r){const name=prompt('Yeni dosya adı',f.name);if(name?.trim()){f.name=name.trim();f.updated=Date.now();await idb('put',[f]);await render();addHistory('Dosya Merkezi','Dosya yeniden adlandırıldı',true)}}
+};
+$('#file-zip').onclick=async()=>{if(!records.length)return toast('Dosya yok');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');const zip=new JSZip();for(const f of records)zip.file((f.folder==='Genel'?'':f.folder+'/')+f.name,await f.blob.arrayBuffer());const blob=await zip.generateAsync({type:'blob'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='asikurt-dosyalar.zip';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);addHistory('Dosya Merkezi','ZIP oluşturuldu',true)};
+$('#file-zip-open').onclick=async()=>{const file=$('#file-zip-input').files[0];if(!file)return toast('ZIP dosyası seçin');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');try{const zip=await JSZip.loadAsync(await file.arrayBuffer());let count=0;for(const [name,entry] of Object.entries(zip.files)){if(entry.dir)continue;const blob=await entry.async('blob');await idb('put',[{id:crypto.randomUUID(),name:name.split('/').pop(),size:blob.size,type:blob.type||'application/octet-stream',folder:name.includes('/')?name.split('/').slice(0,-1).join('/'):'Arşiv',blob:new File([blob],name.split('/').pop()),updated:Date.now()}]);count++}await render();addHistory('Dosya Merkezi',count+' ZIP içeriği açıldı',true);$('#file-output').textContent=count+' dosya ZIP arşivinden açıldı.'}catch(error){$('#file-output').textContent='ZIP açılamadı: '+error.message;addHistory('Dosya Merkezi','ZIP açma başarısız',false)}};
+});
+};
+
+P.pdf=()=>{
+page(hd('PDF Araçları','Gerçek PDF işlemleri PDF-Lib kullanır. İmajlı dosyalar sayfa dönüşümünden etkilenir.')+`
+<section class="card"><div class="row"><label>PDF veya resim dosyaları<input id="pdf-files" type="file" multiple accept=".pdf,image/*"></label><label>Sayfalar veya çıktı adı<input id="pdf-pages" placeholder="Örn: 1,3-5"></label></div>
+<div class="row"><button class="btn" data-pdf="merge">PDF birleştir</button><button class="btn ghost" data-pdf="split">Sayfa çıkar</button><button class="btn ghost" data-pdf="images">PDF'den resim</button><button class="btn" data-pdf="imagepdf">Resimleri PDF yap</button><button class="btn ghost" data-pdf="rotate">Sayfa döndür</button><button class="btn ghost" data-pdf="compress">Optimize et</button></div></section><pre id="pdf-output">Bir işlem seçin.</pre>`,()=>{
+ const run=async action=>{
+  const files=[...$('#pdf-files').files];if(!files.length)return toast('Dosya seçin');
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','PDFLib');
+  const {PDFDocument,degrees}=PDFLib;
+  if(action==='merge'){const out=await PDFDocument.create();for(const file of files){const src=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}download(await out.save({useObjectStreams:true}),'birlesik.pdf','application/pdf','PDF Araçları','Birleştirme tamamlandı')}
+  if(action==='split'||action==='rotate'||action==='compress'){if(files[0].type!=='application/pdf')throw new Error('Bu işlem için PDF dosyası seçin');const src=await PDFDocument.load(await files[0].arrayBuffer(),{ignoreEncryption:true});
+   if(action==='split'){const out=await PDFDocument.create();const spec=$('#pdf-pages').value.trim()||'1';const indexes=[];spec.split(',').forEach(part=>{const p=part.trim();if(p.includes('-')){const[a,b]=p.split('-').map(Number);for(let i=a;i<=b;i++)if(i>=1&&i<=src.getPageCount())indexes.push(i-1)}else{const i=Number(p);if(i>=1&&i<=src.getPageCount())indexes.push(i-1)}});if(!indexes.length)throw new Error('Geçerli sayfa aralığı yok');const pages=await out.copyPages(src,[...new Set(indexes)]);pages.forEach(p=>out.addPage(p));download(await out.save({useObjectStreams:true}),'sayfalar.pdf','application/pdf','PDF Araçları','Sayfa çıkarma tamamlandı')}
+   if(action==='rotate'){src.getPages().forEach(p=>p.setRotation(degrees((p.getRotation().angle+90)%360)));download(await src.save({useObjectStreams:true}),'dondurulmus.pdf','application/pdf','PDF Araçları','Sayfa döndürme tamamlandı')}
+   if(action==='compress'){download(await src.save({useObjectStreams:true,addDefaultPage:false,objectsPerTick:50}),'optimize.pdf','application/pdf','PDF Araçları','PDF nesne yapısı optimize edildi')}
+  }
+  if(action==='imagepdf'){const out=await PDFDocument.create();for(const file of files){if(!file.type.startsWith('image/'))continue;const bytes=await file.arrayBuffer();const image=file.type==='image/png'?await out.embedPng(bytes):await out.embedJpg(bytes);const page=out.addPage([image.width,image.height]);page.drawImage(image,{x:0,y:0,width:image.width,height:image.height})}if(!out.getPageCount())throw new Error('PNG veya JPG dosyası seçin');download(await out.save({useObjectStreams:true}),'goruntuler.pdf','application/pdf','PDF Araçları','Resimler PDF yapıldı')}
+  if(action==='images'){
+   await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');
+   const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
+   pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+   const zip=new JSZip();
+   let pageCount=0;
+   for(const file of files){
+    if(file.type!=='application/pdf')continue;
+    const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+    for(let i=1;i<=doc.numPages;i++){
+     const page=await doc.getPage(i),viewport=page.getViewport({scale:1.5});
+     const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;
+     await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+     zip.file(`${file.name.replace(/\.pdf$/i,'')}-sayfa-${i}.png`,await blob.arrayBuffer());
+     pageCount++;
+    }
+   }
+   if(!pageCount)throw new Error('PDF dosyası seçin.');
+   const blob=await zip.generateAsync({type:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=u;a.download='pdf-sayfa-goruntuleri.zip';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+   $('#pdf-output').textContent=pageCount+' sayfa PNG olarak çıkarıldı.';addHistory('PDF Araçları',pageCount+' sayfa PNG olarak çıkarıldı',true);
+  }
+  }catch(error){$('#pdf-output').textContent='Hata: '+error.message;addHistory('PDF Araçları',error.message,false)}
+ };
+ const download=(bytes,name,type,tool,result)=>{const u=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);$('#pdf-output').textContent=result;addHistory(tool,result,true)};
+ $('#view').onclick=e=>{const b=e.target.closest('[data-pdf]');if(b)run(b.dataset.pdf)};
+});
+};
+P.converters=()=>{
+page(hd('Dönüştürücüler','JSON, XML, Base64, URL, metin, tarih, birim, renk ve QR araçları.')+`
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))">
+<section class="card"><b>JSON Formatter / Validator</b><textarea id="conv-json" spellcheck="false" placeholder='{"ad":"aSiKuRT"}'></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-json-format">Formatla</button><button class="btn ghost" id="conv-json-valid">Doğrula</button></div></section>
+<section class="card"><b>XML Formatter</b><textarea id="conv-xml" spellcheck="false" placeholder="<root><item>x</item></root>"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-xml-format">Formatla</button></div></section>
+<section class="card"><b>Base64</b><textarea id="conv-base" placeholder="Metin veya Base64"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-base-en">Encode</button><button class="btn ghost" id="conv-base-de">Decode</button></div></section>
+<section class="card"><b>URL Encode / Decode</b><textarea id="conv-url" placeholder="https://example.com/a b"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="conv-url-en">Encode</button><button class="btn ghost" id="conv-url-de">Decode</button></div></section>
+<section class="card"><b>Metin Karşılaştırma</b><div class="row"><textarea id="conv-a"></textarea><textarea id="conv-b"></textarea></div><button class="btn" id="conv-compare">Karşılaştır</button><pre id="conv-compare-out"></pre></section>
+<section class="card"><b>Kelime / Karakter Sayacı</b><textarea id="conv-text"></textarea><pre id="conv-count">0 kelime · 0 karakter</pre></section>
+<section class="card"><b>Tarih Dönüştürücü</b><input id="conv-date" type="datetime-local"><div class="row" style="margin-top:8px"><button class="btn" id="conv-date-run">ISO / Unix dönüştür</button></div><pre id="conv-date-out"></pre></section>
+<section class="card"><b>Birim Dönüştürücü</b><div class="row"><input id="conv-unit-value" type="number" value="1"><select id="conv-unit"><option value="km-mile">Kilometre → Mil</option><option value="mile-km">Mil → Kilometre</option><option value="kg-lb">Kilogram → Pound</option><option value="lb-kg">Pound → Kilogram</option><option value="c-f">Celsius → Fahrenheit</option><option value="f-c">Fahrenheit → Celsius</option></select></div><pre id="conv-unit-out"></pre></section>
+<section class="card"><b>Renk Kodu</b><input id="conv-color" type="color" value="#55b8d5"><pre id="conv-color-out">#55B8D5</pre></section>
+<section class="card"><b>QR Kod</b><input id="conv-qr-text" placeholder="Metin veya URL"><div class="row" style="margin-top:8px"><button class="btn" id="conv-qr">QR oluştur</button></div><canvas id="conv-qr-canvas"></canvas></section>
+</div><pre id="conv-output">Sonuç burada görünür.</pre>`,()=>{
+ $('#conv-json-format').onclick=()=>{try{$('#conv-output').textContent=JSON.stringify(JSON.parse($('#conv-json').value),null,2);addHistory('JSON Formatter','Formatlama başarılı',true)}catch(e){$('#conv-output').textContent='Geçersiz JSON: '+e.message;addHistory('JSON Formatter','Geçersiz JSON',false)}};
+ $('#conv-json-valid').onclick=()=>{try{JSON.parse($('#conv-json').value);$('#conv-output').textContent='Geçerli JSON.';addHistory('JSON Validator','JSON geçerli',true)}catch(e){$('#conv-output').textContent='Geçersiz JSON: '+e.message;addHistory('JSON Validator','JSON geçersiz',false)}};
+ $('#conv-base-en').onclick=()=>{$('#conv-output').textContent=btoa(unescape(encodeURIComponent($('#conv-base').value)))};
+ $('#conv-base-de').onclick=()=>{try{$('#conv-output').textContent=decodeURIComponent(escape(atob($('#conv-base').value.trim())))}catch(e){$('#conv-output').textContent='Geçersiz Base64'}};
+ $('#conv-url-en').onclick=()=>{$('#conv-output').textContent=encodeURIComponent($('#conv-url').value)};
+ $('#conv-url-de').onclick=()=>{try{$('#conv-output').textContent=decodeURIComponent($('#conv-url').value)}catch(e){$('#conv-output').textContent='Geçersiz URL kodu'}};
+ $('#conv-xml-format').onclick=()=>{try{const x=new DOMParser().parseFromString($('#conv-xml').value,'application/xml');if(x.querySelector('parsererror'))throw new Error('Geçersiz XML');$('#conv-output').textContent=x.documentElement.outerHTML;addHistory('XML Formatter','Formatlama başarılı',true)}catch(e){$('#conv-output').textContent='Geçersiz XML: '+e.message;addHistory('XML Formatter','Formatlama başarısız',false)}};
+ $('#conv-compare').onclick=()=>{const a=$('#conv-a').value.split('\n'),b=$('#conv-b').value.split('\n'),lines=[];for(let i=0;i<Math.max(a.length,b.length);i++)if(a[i]!==b[i])lines.push(`${i+1}: ${a[i]||'(boş)'} != ${b[i]||'(boş)'}`);$('#conv-compare-out').textContent=lines.length?lines.join('\n'):'Metinler aynı.';addHistory('Metin karşılaştırma','Karşılaştırma tamamlandı',true)};
+ $('#conv-text').oninput=e=>{const s=e.target.value;$('#conv-count').textContent=(s.trim()?s.trim().split(/\s+/).length:0)+' kelime · '+s.length+' karakter'};
+ $('#conv-date-run').onclick=()=>{const d=new Date($('#conv-date').value);if(!$('#conv-date').value||isNaN(d)){$('#conv-date-out').textContent='Geçerli tarih seçin.';return}$('#conv-date-out').textContent='ISO: '+d.toISOString()+'\nUnix (ms): '+d.getTime()+'\nUnix (s): '+Math.floor(d.getTime()/1000);addHistory('Tarih dönüştürücü','Dönüşüm tamamlandı',true)};
+ const convUnit=()=>{const v=Number($('#conv-unit-value').value),type=$('#conv-unit').value,f={'km-mile':v=>v*.621371,'mile-km':v=>v*1.60934,'kg-lb':v=>v*2.20462,'lb-kg':v=>v*.453592,'c-f':v=>v*9/5+32,'f-c':v=>(v-32)*5/9};$('#conv-unit-out').textContent=Number.isFinite(v)?String(f[type](v)):'Geçerli sayı girin'};$('#conv-unit-value').oninput=convUnit;$('#conv-unit').onchange=convUnit;convUnit();
+ $('#conv-color').oninput=e=>{const h=e.target.value.slice(1),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);$('#conv-color-out').textContent=e.target.value.toUpperCase()+'\nRGB('+r+', '+g+', '+b+')'};
+ $('#conv-qr').onclick=async()=>{const text=$('#conv-qr-text').value.trim();if(!text)return toast('Metin girin');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode');const temp=document.createElement('div');new QRCode(temp,{text,width:256,height:256,colorDark:'#e8eef3',colorLight:'#111820'});setTimeout(()=>{const source=temp.querySelector('canvas')||temp.querySelector('img'),canvas=$('#conv-qr-canvas');canvas.width=256;canvas.height=256;if(source)canvas.getContext('2d').drawImage(source,0,0,256,256);addHistory('QR oluşturucu','QR oluşturuldu',true)},100)};
+});
+};
+
+P.security=()=>{
+const hashText=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+page(hd('Güvenlik Merkezi','Şifre, hash, anahtar ve QR güvenlik araçları.')+`
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr)">
+<section class="card"><b>Güçlü Şifre Üretici</b><label>Uzunluk<input id="sec-length" type="number" min="8" max="128" value="24"></label><label><input id="sec-symbol" type="checkbox" checked style="width:auto"> Semboller</label><div class="row" style="margin-top:8px"><button class="btn" id="sec-password">Üret</button></div><pre id="sec-password-out"></pre></section>
+<section class="card"><b>Şifre Gücü Kontrolü</b><input id="sec-check" type="password"><pre id="sec-check-out">Güç: —</pre></section>
+<section class="card"><b>SHA-256 Hash</b><textarea id="sec-hash-text"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="sec-hash-run">Hash hesapla</button></div><pre id="sec-hash-out"></pre></section>
+<section class="card"><b>Dosya Hash Kontrolü</b><input id="sec-file" type="file"><pre id="sec-file-out"></pre></section>
+<section class="card"><b>QR Kod Oluştur / Oku</b><input id="sec-qr-text" placeholder="Metin veya URL"><div class="row" style="margin-top:8px"><button class="btn" id="sec-qr-run">Oluştur</button><label style="max-width:220px">QR resim oku<input id="sec-qr-file" type="file" accept="image/*"></label></div><canvas id="sec-qr-canvas"></canvas><pre id="sec-qr-out"></pre></section>
+</div>`,()=>{
+ $('#sec-password').onclick=()=>{const n=Math.max(8,Math.min(128,+$('#sec-length').value||24));const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+($('#sec-symbol').checked?'!@#$%^&*_-+=':'');const data=crypto.getRandomValues(new Uint8Array(n));$('#sec-password-out').textContent=[...data].map(x=>chars[x%chars.length]).join('');addHistory('Şifre üretici','Güçlü parola üretildi',true)};
+ $('#sec-check').oninput=e=>{const s=e.target.value;let score=0;if(s.length>=8)score++;if(s.length>=12)score++;if(/[a-z]/.test(s)&&/[A-Z]/.test(s))score++;if(/\d/.test(s))score++;if(/[^A-Za-z0-9]/.test(s))score++;$('#sec-check-out').textContent='Güç: '+['Çok zayıf','Zayıf','Orta','İyi','Güçlü','Çok güçlü'][score]+' ('+s.length+' karakter)'};
+ $('#sec-hash-run').onclick=async()=>{$('#sec-hash-out').textContent=await hashText($('#sec-hash-text').value);addHistory('SHA-256','Metin hash hesaplandı',true)};
+ $('#sec-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))).map(b=>b.toString(16).padStart(2,'0')).join('');$('#sec-file-out').textContent=h;addHistory('Dosya hash','Dosya hash hesaplandı',true)};
+ $('#sec-qr-run').onclick=async()=>{const text=$('#sec-qr-text').value.trim();if(!text)return toast('QR içeriği girin');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode');const temp=document.createElement('div');new QRCode(temp,{text,width:256,height:256,colorDark:'#e8eef3',colorLight:'#111820'});setTimeout(()=>{const source=temp.querySelector('canvas')||temp.querySelector('img'),canvas=$('#sec-qr-canvas');canvas.width=256;canvas.height=256;canvas.getContext('2d').drawImage(source,0,0,256,256)},100)};
+ $('#sec-qr-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!('BarcodeDetector'in window)){ $('#sec-qr-out').textContent='Güncel Chrome veya Edge QR okuma API lazım.';return}try{const detector=new BarcodeDetector({formats:['qr_code']}),bitmap=await createImageBitmap(f),codes=await detector.detect(bitmap);$('#sec-qr-out').textContent=codes.length?codes.map(c=>c.rawValue).join('\\n'):'QR kod bulunamadı.'}catch(error){$('#sec-qr-out').textContent='QR okunamadı: '+error.message}};
+});
+};
+
+P.cloud=()=>{
+page(hd('Bulut Deposu','Google OAuth ile kişisel Google Drive dosyalarını listele, yükle ve indir.')+`
+<section class="card"><div class="row"><button class="btn" id="cloud-login">Google ile bağlan</button><button class="btn ghost" id="cloud-refresh" disabled>Listeyi yenile</button><button class="btn ghost" id="cloud-parent" disabled>Üst klasöre dön</button></div><p id="cloud-status" class="sub" style="margin:8px 0 0">Oturum durumu kontrol ediliyor...</p></section>
+<section class="card" style="margin-top:12px"><div class="row"><label>Dosya yükle<input id="cloud-files" type="file" multiple></label><label>Klasör adı<input id="cloud-folder-name" placeholder="Yeni klasör"></label></div><div class="row"><button class="btn" id="cloud-upload" disabled>Yükle</button><button class="btn ghost" id="cloud-folder" disabled>Klasör oluştur</button></div></section>
+<h2>Drive Dosyaları</h2><div class="list" id="cloud-list"></div>`,()=>{
+ let csrf='',folderId='root',parents=[];
+ const api=async(url,opt={})=>{const h={'Content-Type':'application/json',...(opt.headers||{})};if(csrf&&opt.method&&opt.method!=='GET')h['X-CSRF-Token']=csrf;const r=await fetch(url,{...opt,headers:h,credentials:'same-origin'});let d=null;try{d=await r.json()}catch{}if(!r.ok)throw new Error(d?.error||`HTTP ${r.status}`);return d};
+ const load=async()=>{try{const c=await api('/api/config');if(!c.csrfToken){const s=await api('/api/session',{method:'POST'});csrf=s.csrfToken}else csrf=c.csrfToken;if(!c.authenticated){$('#cloud-status').textContent='Google hesabıyla giriş yapmalısınız.';$('#cloud-login').disabled=false;return}$('#cloud-login').style.display='none';['cloud-refresh','cloud-upload','cloud-folder'].forEach(id=>$('#'+id).disabled=false);list()}catch(e){$('#cloud-status').textContent=e.message}};
+ const list=async()=>{try{$('#cloud-status').textContent='Dosyalar okunuyor...';const d=await api('/api/drive/files?folderId='+encodeURIComponent(folderId));$('#cloud-list').innerHTML=d.files.length?d.files.map(f=>`<div class="item"><span><b>${esc(f.name)}</b><small>${esc(f.mimeType)} · ${esc(f.size||'')}</small></span><span style="display:flex;gap:6px">${f.mimeType==='application/vnd.google-apps.folder'?`<button class="btn sm" data-cloud-open="${esc(f.id)}">Aç</button>`:`<button class="btn ghost sm" data-cloud-download="${esc(f.id)}" data-cloud-name="${esc(f.name)}">İndir</button>`}</span></div>`).join(''):'<div class="card"><small>Bu klasörde dosya yok.</small></div>';$('#cloud-status').textContent='Senkronizasyon aktif.';$('#cloud-parent').disabled=!parents.length}catch(e){$('#cloud-status').textContent=e.message}};
+ $('#cloud-login').onclick=()=>location.assign('/auth/google');$('#cloud-refresh').onclick=list;
+ $('#cloud-parent').onclick=()=>{folderId=parents.pop()||'root';list()};
+ $('#cloud-list').onclick=e=>{const open=e.target.closest('[data-cloud-open]'),down=e.target.closest('[data-cloud-download]');if(open){parents.push(folderId);folderId=open.dataset.cloudOpen;list()}if(down){const a=document.createElement('a');a.href='/api/drive/files/'+encodeURIComponent(down.dataset.cloudDownload)+'/download';a.download=down.dataset.cloudName||'dosya';a.click();addHistory('Bulut Deposu','Dosya indirme istendi',true)}};
+ $('#cloud-folder').onclick=async()=>{const name=$('#cloud-folder-name').value.trim();if(!name)return toast('Klasör adı girin');try{await api('/api/drive/folders',{method:'POST',body:JSON.stringify({name,parentId:folderId})});$('#cloud-folder-name').value='';toast('Klasör oluşturuldu');addHistory('Bulut Deposu','Klasör oluşturuldu',true);list()}catch(e){$('#cloud-status').textContent=e.message}};
+ $('#cloud-upload').onclick=async()=>{const files=[...$('#cloud-files').files];if(!files.length)return toast('Dosya seçin');const fd=new FormData();fd.append('folderId',folderId);files.forEach(f=>fd.append('files',f));try{const r=await fetch('/api/drive/files',{method:'POST',headers:{'X-CSRF-Token':csrf},body:fd,credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);$('#cloud-files').value='';toast(files.length+' dosya yüklendi');addHistory('Bulut Deposu',files.length+' dosya yüklendi',true);list()}catch(e){$('#cloud-status').textContent=e.message}};
+ load();
+});
+};
+
+P.notes=()=>{
+let editing=null;
+const getNotes=()=>load('asi_notes',[]);
+const render=()=>{const notes=getNotes().sort((a,b)=>b.updated-a.updated);$('#notes-list').innerHTML=notes.length?notes.map(n=>`<div class=\"item\"><span style=\"min-width:0\"><b>${esc(n.title)}</b><br><small>${esc(n.body.slice(0,100))}</small></span><span style=\"display:flex;gap:6px\"><button class=\"btn ghost sm\" data-note-edit=\"${esc(n.id)}\">Düzenle</button><button class=\"btn ghost sm\" data-note-delete=\"${esc(n.id)}\">Sil</button></span></div>`).join(''):'<div class=\"card\"><small>Not yok.</small></div>'};
+page(hd('Notlarım','Notlar bu tarayıcıda otomatik olarak saklanır.')+`<section class="card"><label>Başlık<input id="note-title"></label><label>Not<textarea id="note-body" style="min-height:180px"></textarea></label><div class="row" style="margin-top:12px"><button class="btn" id="note-save">Kaydet</button><button class="btn ghost" id="note-new">Yeni</button></div></section><h2>Notlar</h2><div class="list" id="notes-list"></div>`,()=>{
+ render();
+ $('#note-save').onclick=()=>{const title=$('#note-title').value.trim(),body=$('#note-body').value;if(!title&&!body)return toast('Başlık veya içerik girin');const notes=getNotes(),now=Date.now();if(editing){const n=notes.find(x=>x.id===editing);if(n){n.title=title||'Adsız not';n.body=body;n.updated=now}}else notes.unshift({id:crypto.randomUUID(),title:title||'Adsız not',body,updated:now});save('asi_notes',notes);editing=null;$('#note-title').value='';$('#note-body').value='';render();addHistory('Notlarım','Not kaydedildi',true);toast('Not kaydedildi')};
+ $('#note-new').onclick=()=>{editing=null;$('#note-title').value='';$('#note-body').value='';$('#note-title').focus()};
+ $('#note-body').oninput=()=>{if(editing){clearTimeout(window.__noteTimer);window.__noteTimer=setTimeout(()=>$('#note-save').click(),700)}};
+ $('#notes-list').onclick=e=>{const ed=e.target.closest('[data-note-edit]'),del=e.target.closest('[data-note-delete]');if(ed){const n=getNotes().find(x=>x.id===ed.dataset.noteEdit);if(n){editing=n.id;$('#note-title').value=n.title;$('#note-body').value=n.body;window.scrollTo({top:0,behavior:'smooth'})}}if(del&&confirm('Not silinsin mi?')){save('asi_notes',getNotes().filter(x=>x.id!==del.dataset.noteDelete));render();addHistory('Notlarım','Not silindi',true)}};
+});
+};
+
+P.history=()=>{
+const render=()=>{const items=load('asi_operation_history',[]);$('#history-list').innerHTML=items.length?items.map(x=>`<div class="item"><span><b>${esc(x.tool)}</b><br><small>${esc(x.result)}</small></span><span><span class="tag">${x.success?'Başarılı':'Başarısız'}</span><br><small>${esc(new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x.at)))}</small></span></div>`).join(''):'<div class="card"><small>İşlem geçmişi boş.</small></div>'};
+page(hd('İşlem Geçmişi','Son işlemler. Gizli anahtarlar veya parolalar kaydedilmez.')+`<div class="row"><button class="btn ghost" id="history-clear">Geçmişi temizle</button></div><div class="list" id="history-list"></div>`,()=>{render();$('#history-clear').onclick=()=>{if(confirm('İşlem geçmişi temizlensin mi?')){save('asi_operation_history',[]);render();toast('Geçmiş temizlendi')}}});
+};
+
+P.settings=()=>{
+page(hd('Sistem Ayarları','Menü ve oturum tercihleri.')+`<section class="card"><div class="row"><button class="btn" id="settings-nav-open">Menüyü aç</button><button class="btn ghost" id="settings-nav-close">Menüyü kapat</button><button class="btn ghost" id="settings-clear-local">Sadece bu sitenin yerel araç tercihini temizle</button></div><pre id="settings-output">Tercihler tarayıcıda saklanır.</pre></section>`,()=>{
+ $('#settings-nav-open').onclick=()=>{document.body.classList.remove('nav-closed');save('asi_nav_open',true);$('#settings-output').textContent='Menü açıldı.'};
+ $('#settings-nav-close').onclick=()=>{document.body.classList.add('nav-closed');save('asi_nav_open',false);$('#settings-output').textContent='Menü kapatıldı.'};
+ $('#settings-clear-local').onclick=()=>{['asi_recent_tools','asi_operation_history','asi_favorites','asi_notes'].forEach(k=>localStorage.removeItem(k));$('#settings-output').textContent='Favoriler, son kullanılanlar, notlar ve işlem geçmişi temizlendi.';toast('Yerel tercihler temizlendi')};
+});
+};
+
+P.help=()=>{
+page(hd('Yardım ve Destek','Google Cloud, Drive ve yerel araçlar hakkında kullanım bilgisi.')+`
+<section class="card"><h2>Google OAuth</h2><ul class="tips"><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Credentials</a> ekranında Web OAuth istemcisi oluşturun.</li><li>İzinli redirect URI olarak sunucu adresini + <code>/auth/google/callback</code> ekleyin.</li><li>Google Drive API ve OAuth consent screen yapılandırmalarını tamamlayın.</li><li>API anahtarı verilerini yalnızca sunucu ortamındaki <code>.env</code> dosyasına ekleyin.</li></ul></section>
+<section class="card" style="margin-top:12px"><h2>Desteklenen İşlemler</h2><ul class="tips"><li>Dosya Merkezi tarayıcıya IndexedDB ile kalıcı olarak kaydeder.</li><li>PDF işlemleri pdf-lib ve PDF.js kütüphaneleriyle tarayıcıda çalışır.</li><li>Bulut Deposu gerçek Google Drive API ile yükleme ve indirme yapar.</li><li>QR okuma özelliği tarayıcı destekliyorsa BarcodeDetector API'sini kullanır.</li></ul></section>`);
+};
+
 P.api=()=>{
-page(hd('API ANAHTAR','Tarayıcının güvenli rastgele sayı üreticisiyle anahtar, token ve UUID üret.')+`
-<div class="card"><div class="row"><label>Ön ek<input id="ap" value="ask_"></label><label>Uzunluk<input id="al" type="number" min="8" max="128" value="40"></label><label>Karakter seti<select id="ac"><option value="a">Harf + Rakam</option><option value="h">Hex</option><option value="u">URL-güvenli</option></select></label><label>Adet<input id="an" type="number" min="1" max="20" value="3"></label></div>
-<div class="row"><button class="btn" id="ag">Anahtar üret</button><button class="btn ghost" id="au">UUID üret</button></div><div class="list" id="ao"></div></div>
-<h2>Kayıtlı Anahtarlarım</h2><div class="card"><small style="color:var(--mut)">Sadece bu tarayıcıda saklanır. Gerçek/gizli anahtarlarını burada tutma.</small>
-<div class="row" style="margin-top:12px"><label>Ad<input id="kn" placeholder="Örn: Test API"></label><label>Anahtar<input id="kv"></label><button class="btn" id="ks">Kaydet</button></div><div class="list" id="kl"></div></div>`,()=>{
-  const out=a=>$('#ao').innerHTML=a.map(k=>`<div class="item"><code>${esc(k)}</code><span><button class="btn sm" data-copy="${esc(k)}">Kopyala</button> <button class="btn ghost sm" data-use="${esc(k)}">Kullan</button></span></div>`).join('');
-  $('#ag').onclick=()=>{const n=Math.min(20,Math.max(1,+$('#an').value||1)),l=Math.min(128,Math.max(8,+$('#al').value||32));out(Array.from({length:n},()=>$('#ap').value+rnd(l,SETS[$('#ac').value])))};
-  $('#au').onclick=()=>out(Array.from({length:+$('#an').value||1},()=>crypto.randomUUID()));
-  $('#ao').onclick=e=>{const b=e.target.closest('[data-use]');if(b){$('#kv').value=b.dataset.use;$('#kn').focus()}};
-  const draw=()=>{const k=load('asi_keys',[]);$('#kl').innerHTML=k.map((x,i)=>`<div class="item"><span><b>${esc(x.n)}</b><br><code>${esc(x.v)}</code></span><span><button class="btn sm" data-copy="${esc(x.v)}">Kopyala</button> <button class="btn ghost sm" data-d="${i}">Sil</button></span></div>`).join('');
-    $('#kl').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=load('asi_keys',[]);k.splice(+b.dataset.d,1);save('asi_keys',k);draw()})};
-  $('#ks').onclick=()=>{if(!$('#kv').value.trim())return toast('Anahtar boş');const k=load('asi_keys',[]);k.push({n:$('#kn').value.trim()||'Adsız',v:$('#kv').value.trim()});save('asi_keys',k);$('#kn').value=$('#kv').value='';draw()};
-  $('#ag').click();draw();
-});};
+page(hd('API & CLOUD STORAGE MERKEZİ','Google OAuth, gerçek API testleri ve kişisel Google Drive yedekleme.')+`
+<section class="cols" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:12px">
+ <article class="card"><b>Bağlantı Durumu</b><p id="api-connection-status" class="sub" style="margin:8px 0 0">Oturum hazırlanıyor...</p></article>
+ <article class="card"><b>Son Senkronizasyon</b><p id="api-last-sync" class="sub" style="margin:8px 0 0">—</p></article>
+ <article class="card"><b>Güvenlik</b><p class="sub" style="margin:8px 0 0">AES-256-GCM sunucu şifrelemesi · CSRF · HttpOnly oturum</p></article>
+</section>
+<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><b id="api-auth-title">Google hesabı bağlı değil</b><small id="api-auth-sub" style="display:block;margin-top:4px">Bağlantı için sunucu tarafında OAuth yapılandırılması gerekir.</small></div><div class="row" style="margin:0"><button class="btn" id="api-google-login">Google ile bağlan</button><button class="btn ghost" id="api-disconnect" style="display:none">Bağlantıyı kes</button></div></div></section>
+<h2>API Anahtarlarım</h2>
+<section class="card">
+ <div class="row"><label>Servis adı<input id="api-service-name" placeholder="Örn: OpenAI API"></label><label>API sağlayıcısı<input id="api-provider" placeholder="Örn: OpenAI / GitHub / Google"></label><label>Durum<select id="api-active"><option value="true">Aktif</option><option value="false">Pasif</option></select></label></div>
+ <div class="row"><label>API Key<input id="api-key" type="password" autocomplete="off"></label><label>API Secret<input id="api-secret" type="password" autocomplete="off"></label></div><div class="row"><button class="btn ghost sm" id="api-key-toggle" type="button">Anahtarı göster/gizle</button></div>
+ <div class="row"><label>API Endpoint<input id="api-endpoint" type="url" placeholder="https://api.example.com/v1/resource"></label></div>
+ <label>Açıklama<textarea id="api-description" style="min-height:70px" placeholder="Abonelik, izin veya kullanım notları"></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" id="api-save">Kaydı ekle</button><button class="btn ghost" id="api-cancel-edit" style="display:none">İptal</button></div>
+</section>
+<div class="row" style="margin-top:12px"><label>Arama<input id="api-search" placeholder="Servis veya sağlayıcı ara"></label><label>Filtre<select id="api-filter"><option value="all">Tümü</option><option value="active">Aktif</option><option value="inactive">Pasif</option></select></label></div>
+<div class="list" id="api-record-list"></div>
+<h2>Google Drive Bağlantısı &amp; Yedekleme</h2>
+<section class="card"><div class="row"><button class="btn" id="api-drive-sync">Şimdi senkronize et</button><button class="btn ghost" id="api-backups-load">Yedekleri listele</button></div><p id="api-drive-status" class="sub" style="margin:8px 0 0">Google Drive senkronizasyonu için giriş yapın.</p><div class="list" id="api-backup-list"></div></section>
+<h2>Son API Testi</h2><pre id="api-test-output" aria-live="polite">Henüz API isteği gönderilmedi.</pre>`,()=>{
+ let csrf='',editingId=null,records=[];
+ const apiFetch=async(url,options={})=>{const headers={'Content-Type':'application/json',...(options.headers||{})};if(csrf&&options.method&&options.method!=='GET')headers['X-CSRF-Token']=csrf;const response=await fetch(url,{...options,headers,credentials:'same-origin'});let data=null;try{data=await response.json()}catch{}if(!response.ok)throw new Error(data?.error||`HTTP ${response.status}`);return data};
+ const setStatus=text=>{$('#api-connection-status').textContent=text};
+ const clearForm=()=>{editingId=null;['api-service-name','api-provider','api-key','api-secret','api-endpoint','api-description'].forEach(id=>$('#'+id).value='');$('#api-active').value='true';$('#api-save').textContent='Kaydı ekle';$('#api-cancel-edit').style.display='none'};
+ const render=()=>{const q=$('#api-search').value.trim().toLowerCase(),filter=$('#api-filter').value;const visible=records.filter(r=>{const matches=!q||(r.serviceName+' '+r.provider).toLowerCase().includes(q);return matches&&(filter==='all'||(filter==='active'?r.active:!r.active))});$('#api-record-list').innerHTML=visible.length?visible.map(r=>`<div class="item"><span style="min-width:0"><b>${esc(r.serviceName)}</b><br><small>${esc(r.provider)} · ${r.active?'Aktif':'Pasif'} · ${esc(r.endpoint||'Endpoint yok')}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-api-test="${esc(r.id)}">Test et</button><button class="btn ghost sm" data-api-edit="${esc(r.id)}">Düzenle</button><button class="btn ghost sm" data-api-copy="${esc(r.id)}">Kopyala</button><button class="btn ghost sm" data-api-delete="${esc(r.id)}">Sil</button></span></div>`).join(''):'<div class="card"><small>Henüz kayıtlı API bulunmuyor.</small></div>'};
+ const loadRecords=async()=>{const data=await apiFetch('/api/records');records=data.records||[];render()};
+ const refresh=async()=>{try{let config=await apiFetch('/api/config');if(!config.csrfToken){const session=await apiFetch('/api/session',{method:'POST'});csrf=session.csrfToken}else csrf=config.csrfToken;if(config.authenticated){const me=await apiFetch('/api/me');$('#api-auth-title').textContent=me.name||me.email||'Google hesabı bağlı';$('#api-auth-sub').textContent=me.email||'Google hesabınız doğrulandı';$('#api-google-login').style.display='none';$('#api-disconnect').style.display='';$('#api-last-sync').textContent=me.lastSync?new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'medium'}).format(new Date(me.lastSync)):'Henüz senkronize edilmedi';setStatus(me.driveConnected?'Google Drive bağlı':'Google hesabı bağlı; Drive izni bekleniyor');if(me.driveConnected)$('#api-drive-status').textContent='Bağlantı aktif. Ana klasör: API_YONETIM_MERKEZI';await loadRecords()}else{$('#api-auth-title').textContent=config.oauthConfigured?'Google hesabı bağlı değil':'Google OAuth yapılandırması eksik';$('#api-auth-sub').textContent=config.oauthConfigured?'API kayıtlarını kişisel Drive hesabınıza bağlayın.':'Sunucu ortamında Client ID, Client Secret ve şifreleme anahtarı tanımlanmalıdır.';$('#api-google-login').disabled=!config.oauthConfigured;setStatus(config.oauthConfigured?'Bağlantı bekliyor':'OAuth kurulumu gerekli')}}catch(error){setStatus('Oturum hatası: '+error.message)}};
+ $('#api-save').onclick=async()=>{const payload={serviceName:$('#api-service-name').value.trim(),provider:$('#api-provider').value.trim(),apiKey:$('#api-key').value,apiSecret:$('#api-secret').value,endpoint:$('#api-endpoint').value.trim(),description:$('#api-description').value.trim(),active:$('#api-active').value==='true'};if(!payload.serviceName||!payload.provider)return toast('Servis adı ve sağlayıcı zorunlu');try{if(editingId)await apiFetch('/api/records/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(payload)});else await apiFetch('/api/records',{method:'POST',body:JSON.stringify(payload)});toast(editingId?'API kaydı güncellendi':'API kaydı oluşturuldu');clearForm();await loadRecords()}catch(error){toast(error.message)}};
+ $('#api-cancel-edit').onclick=clearForm;$('#api-key-toggle').onclick=()=>{$('#api-key').type=$('#api-key').type==='password'?'text':'password';$('#api-secret').type=$('#api-secret').type==='password'?'text':'password'};$('#api-search').oninput=render;$('#api-filter').onchange=render;
+ $('#api-record-list').onclick=async e=>{const test=e.target.closest('[data-api-test]'),edit=e.target.closest('[data-api-edit]'),copy=e.target.closest('[data-api-copy]'),del=e.target.closest('[data-api-delete]');if(test){const id=test.dataset.apiTest;$('#api-test-output').textContent='Gerçek API isteği gönderiliyor...';try{const data=await apiFetch('/api/records/'+encodeURIComponent(id)+'/test',{method:'POST',body:JSON.stringify({method:'GET'})});$('#api-test-output').textContent='HTTP '+data.status+' '+(data.statusText||'')+'\n\n'+JSON.stringify(data.data,null,2)}catch(error){$('#api-test-output').textContent='Hata: '+error.message}}if(edit){const r=records.find(x=>x.id===edit.dataset.apiEdit);if(!r)return;editingId=r.id;$('#api-service-name').value=r.serviceName;$('#api-provider').value=r.provider;$('#api-key').value=r.apiKey||'';$('#api-secret').value='';$('#api-endpoint').value=r.endpoint||'';$('#api-description').value=r.description||'';$('#api-active').value=r.active?'true':'false';$('#api-save').textContent='Değişiklikleri kaydet';$('#api-cancel-edit').style.display='';window.scrollTo({top:document.querySelector('#api-service-name').getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}if(copy){const r=records.find(x=>x.id===copy.dataset.apiCopy);if(r?.apiKey){navigator.clipboard.writeText(r.apiKey).then(()=>toast('API Key kopyalandı')).catch(()=>toast('Panoya kopyalama izni yok'))}else toast('API Key bulunamadı')}if(del){const r=records.find(x=>x.id===del.dataset.apiDelete);if(r&&confirm(`"${r.serviceName}" kaydı silinsin mi?`)){try{await apiFetch('/api/records/'+encodeURIComponent(r.id),{method:'DELETE'});toast('Kayıt silindi');await loadRecords()}catch(error){toast(error.message)}}}};
+ $('#api-google-login').onclick=()=>location.assign('/auth/google');
+ $('#api-disconnect').onclick=async()=>{if(!confirm('Google Drive bağlantısını kesmek istiyor musunuz?'))return;try{await apiFetch('/api/auth/disconnect',{method:'POST'});toast('Google Drive bağlantısı kesildi');refresh()}catch(error){toast(error.message)}};
+ $('#api-drive-sync').onclick=async()=>{const b=$('#api-drive-sync');b.disabled=true;$('#api-drive-status').textContent='Drive klasörleri ve kayıtlar senkronize ediliyor...';try{const data=await apiFetch('/api/drive/sync',{method:'POST'});$('#api-drive-status').textContent=`${data.count} kayıt Drive'a senkronize edildi.`;$('#api-last-sync').textContent=new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'medium'}).format(new Date(data.lastSync))}catch(error){$('#api-drive-status').textContent=error.message}finally{b.disabled=false}};
+ $('#api-backups-load').onclick=async()=>{try{const data=await apiFetch('/api/drive/backups');$('#api-backup-list').innerHTML=(data.backups||[]).map(b=>`<div class="item"><span><b>${esc(b.name)}</b><small>${esc(b.createdTime||'')}</small></span><button class="btn sm" data-api-restore="${esc(b.id)}">Geri yükle</button></div>`).join('')||'<div class="card"><small>Yedek bulunamadı.</small></div>'}catch(error){$('#api-drive-status').textContent=error.message}};
+ $('#api-backup-list').onclick=async e=>{const b=e.target.closest('[data-api-restore]');if(!b||!confirm('Seçili yedekten geri yükleme yapılsın mı? Mevcut kayıtlar değiştirilecektir.'))return;try{const data=await apiFetch('/api/drive/backups/'+encodeURIComponent(b.dataset.apiRestore)+'/restore',{method:'POST'});toast(data.restored+' kayıt geri yüklendi');await loadRecords()}catch(error){$('#api-drive-status').textContent=error.message}};
+ refresh();
+});
+};
 
 /* ---------- APK OLUŞTURUCU ---------- */
 P.apk=()=>{
-page(hd('APK OLUŞTURUCU','Tarayıcı içinde gerçek APK derlenemez. Doğru yol: siteni PWA yap, sonra PWABuilder ile APK/AAB al. Aşağıdaki araç PWA dosyalarını hazırlar.')+`
+page(hd('APK OLUŞTURUCU','HTML kodunu buraya yaz, önizle ve site dosyası olarak indir. Tarayıcı içinde APK derlenemez; indirilen HTML GitHub Pages veya başka bir HTTPS sunucusuna yayınlanıp PWABuilder ile APK’ya çevrilir.')+`
 <div class="card"><div class="row"><label>Uygulama adı<input id="mn" value="aSiKuRT"></label><label>Kısa ad<input id="ms" value="aSiKuRT"></label></div>
-<div class="row"><label>Başlangıç yolu<input id="mu" value="./"></label><label>Tema rengi<input id="mt" type="color" value="#d9a521"></label><label>Arka plan<input id="mb" type="color" value="#0e0f11"></label></div>
-<div class="row"><label>512x512 PNG ikon yolu<input id="mi" value="icon-512.png"></label></div>
-<h2 style="margin-top:6px">manifest.json</h2><pre id="mo"></pre>
-<div class="row"><button class="btn" id="mc">Kopyala</button><button class="btn ghost" id="md">manifest.json indir</button></div></div>
-<h2>Adımlar</h2><div class="card"><ul class="tips"><li>manifest.json ve 512x512 PNG ikonu depoya ekle; index.html &lt;head&gt; içine: <code>&lt;link rel="manifest" href="manifest.json"&gt;</code></li><li>Siteyi GitHub Pages'te yayınla (HTTPS gerekir).</li><li>Aşağıdaki PWABuilder'a site adresini yapıştır → Android paketini indir.</li></ul>
-<div class="row" style="margin-top:12px"><a class="btn" target="_blank" rel="noopener" href="https://www.pwabuilder.com/">PWABuilder</a><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/GoogleChromeLabs/bubblewrap">Bubblewrap</a><a class="btn ghost" target="_blank" rel="noopener" href="https://developer.android.com/studio">Android Studio</a></div></div>`,()=>{
-  const gen=()=>JSON.stringify({name:$('#mn').value,short_name:$('#ms').value,start_url:$('#mu').value,scope:'./',display:'standalone',background_color:$('#mb').value,theme_color:$('#mt').value,icons:[{src:$('#mi').value,sizes:'512x512',type:'image/png',purpose:'any maskable'}]},null,2);
-  const up=()=>$('#mo').textContent=gen();document.querySelectorAll('.pg input').forEach(i=>i.oninput=up);up();
-  $('#mc').onclick=()=>copy(gen());$('#md').onclick=()=>dl('manifest.json',gen(),'application/json');
+<div class="row"><label>Tema rengi<input id="mt" type="color" value="#55b8d5"></label><label>Arka plan rengi<input id="mb" type="color" value="#090d12"></label></div>
+<label>HTML kodu<textarea id="mhtml" spellcheck="false" style="min-height:240px"></textarea></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="mrun">Önizle</button><button class="btn ghost" id="mcopy">Kodu kopyala</button><button class="btn" id="mhtml-download">HTML olarak indir</button></div>
+<iframe id="mpv" sandbox="allow-scripts allow-forms allow-modals" title="APK HTML önizleme"></iframe></div>
+<h2>APK Oluşturma Adımları</h2><div class="card"><ul class="tips"><li>HTML dosyasını indir ve GitHub Pages'te yayınla.</li><li>HTTPS adresini PWABuilder'a yapıştır.</li><li>PWABuilder'da Android paketini seçip APK veya AAB indir.</li></ul>
+<div class="row" style="margin-top:12px"><a class="btn" target="_blank" rel="noopener" href="https://www.pwabuilder.com/">PWABuilder ile APK oluştur</a><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/GoogleChromeLabs/bubblewrap">Bubblewrap</a></div></div>`,()=>{
+  const saved=load('asi_apk_html','<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>aSiKuRT</title>\n</head>\n<body>\n<h1>Merhaba aSiKuRT</h1>\n</body>\n</html>');
+  $('#mhtml').value=saved;
+  const build=()=>{
+    const name=($('#mn').value.trim()||'aSiKuRT').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const shortName=($('#ms').value.trim()||name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let html=$('#mhtml').value||'<h1>'+esc(name)+'</h1>';
+    if(/<!doctype html/i.test(html)||/<html[\s>]/i.test(html)){
+      const manifest=JSON.stringify({name,short_name:shortName,start_url:'./',scope:'./',display:'standalone',background_color:$('#mb').value,theme_color:$('#mt').value,icons:[{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]});
+      if(/<meta name="theme-color"/i.test(html))html=html.replace(/<meta name="theme-color"[^>]*>/i,`<meta name="theme-color" content="${$('#mt').value}">`);
+      else html=html.replace(/<head>/i,`<head>\n<meta name="theme-color" content="${$('#mt').value}">`);
+      if(!/<link[^>]+rel=["']manifest["']/i.test(html))html=html.replace(/<head>/i,`<head>\n<link rel="manifest" href="data:application/json,${encodeURIComponent(manifest)}">`);
+    }else{
+      html=`<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="theme-color" content="${$('#mt').value}">\n<title>${esc(name)}</title>\n</head>\n<body>\n${html}\n</body>\n</html>`;
+    }
+    return html;
+  };
+  const run=()=>{$('#mpv').srcdoc=build();save('asi_apk_html',$('#mhtml').value)};
+  let timer;$('#mhtml').oninput=()=>{clearTimeout(timer);timer=setTimeout(run,400)};
+  $('#mrun').onclick=run;
+  $('#mcopy').onclick=()=>copy(build());
+  $('#mhtml-download').onclick=()=>{
+    const filename=(($('#mn').value.trim()||'asikurt')+'.html').replace(/[^a-z0-9._-]+/gi,'-').replace(/^-|-$/g,'')||'asikurt.html';
+    dl(filename,build(),'text/html');
+  };
+  run();
 });};
 
 /* ---------- HTML ---------- */
 P.html=()=>{
-const def=load('asi_html',{h:'<h1>Merhaba aSiKuRT</h1>\n<button id="b">Tıkla</button>',c:'body{font-family:sans-serif;background:#111;color:#f0c050;text-align:center;padding:40px}\nbutton{padding:10px 20px;border-radius:10px;border:0;background:#d9a521}',j:'document.getElementById("b").onclick=()=>alert("Çalışıyor!")'});
+const def=load('asi_html',{h:'<h1>Merhaba aSiKuRT</h1>\n<button id="b">Tıkla</button>',c:'body{font-family:sans-serif;background:#111;color:#67e8f9;text-align:center;padding:40px}\nbutton{padding:10px 20px;border-radius:10px;border:0;background:#22b8cf}',j:'document.getElementById("b").onclick=()=>alert("Çalışıyor!")'});
 page(hd('HTML','Kodunu yaz, canlı önizle. Önizleme güvenli sandbox içinde çalışır.')+`
 <div class="cols"><label>HTML<textarea id="th" spellcheck="false"></textarea></label><label>CSS<textarea id="tc" spellcheck="false"></textarea></label><label>JavaScript<textarea id="tj" spellcheck="false"></textarea></label></div>
 <div class="row" style="margin-top:12px"><button class="btn" id="hr">Çalıştır</button><button class="btn ghost" id="hc">Kodu kopyala</button><button class="btn ghost" id="hd">.html indir</button><button class="btn ghost" id="hx">Temizle</button></div>
 <iframe id="pv" sandbox="allow-scripts allow-forms allow-modals" title="Önizleme"></iframe>`,()=>{
   $('#th').value=def.h;$('#tc').value=def.c;$('#tj').value=def.j;
-  const build=()=>'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+$('#tc').value+'</style></head><body>'+$('#th').value+'<script>'+$('#tj').value+'<\/script></body></html>';
+  const build=()=>`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${$('#tc').value}</style></head><body>${$('#th').value}<script>${$('#tj').value}<\/script></body></html>`;
   const run=()=>{$('#pv').srcdoc=build();save('asi_html',{h:$('#th').value,c:$('#tc').value,j:$('#tj').value})};
   let t;['#th','#tc','#tj'].forEach(s=>$(s).oninput=()=>{clearTimeout(t);t=setTimeout(run,400)});
   $('#hr').onclick=run;$('#hc').onclick=()=>copy(build());$('#hd').onclick=()=>dl('sayfa.html',build(),'text/html');
   $('#hx').onclick=()=>{$('#th').value=$('#tc').value=$('#tj').value='';run()};run();
-});};
-
-/* ---------- İCON BUL ---------- */
-P.icon=()=>{
-page(hd('İCON BUL','Iconify veritabanında binlerce ikon ara.')+`
-<form class="search" id="if" style="width:100%;max-width:640px;margin-bottom:18px"><input id="iq" placeholder="Örn: home, user, arrow, game..."><button class="btn">Ara</button></form>
-<div id="ip" class="card" style="display:none;margin-bottom:16px"></div>
-<div class="grid" id="ig" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"></div>`,()=>{
-  const ok=s=>/^[a-z0-9-]+:[a-z0-9-]+$/i.test(s),url=s=>'https://api.iconify.design/'+s.replace(':','/')+'.svg';
-  const show=name=>{const p=$('#ip');p.style.display='block';p.innerHTML=`<div class="row"><img src="${url(name)}?color=%23d9a521&height=64" height="64" alt=""><div style="flex:1"><b>${esc(name)}</b></div><button class="btn sm" id="i1">İsmi kopyala</button><button class="btn sm" id="i2">SVG kodu</button><button class="btn sm" id="i3">SVG indir</button><button class="btn ghost sm" id="i4">img etiketi</button></div>`;
-    $('#i1').onclick=()=>copy(name);$('#i4').onclick=()=>copy(`<img src="${url(name)}" alt="${name}">`);
-    const get=async()=>(await fetch(url(name))).text();
-    $('#i2').onclick=async()=>{try{copy(await get())}catch(e){toast('Alınamadı')}};
-    $('#i3').onclick=async()=>{try{dl(name.replace(':','-')+'.svg',await get(),'image/svg+xml')}catch(e){toast('Alınamadı')}};};
-  const go=async q=>{const g=$('#ig');g.innerHTML='<small style="color:var(--mut)">Aranıyor…</small>';
-    try{const r=await fetch('https://api.iconify.design/search?query='+encodeURIComponent(q)+'&limit=72');const d=await r.json();const L=(d.icons||[]).filter(ok);
-      g.innerHTML=L.length?L.map(n=>`<div class="ico" data-n="${esc(n)}"><img loading="lazy" src="${url(n)}?color=%23d9a521" alt=""><span>${esc(n)}</span></div>`).join(''):'<small style="color:var(--mut)">Sonuç yok.</small>'}
-    catch(e){g.innerHTML='<small style="color:var(--mut)">Bağlantı hatası. İnternetini kontrol et.</small>'}};
-  $('#ig').onclick=e=>{const c=e.target.closest('[data-n]');if(c)show(c.dataset.n)};
-  $('#if').onsubmit=e=>{e.preventDefault();const q=$('#iq').value.trim();if(q)go(q)};
-  $('#iq').value='home';go('home');
 });};
 
 /* ---------- LG ---------- */
@@ -231,6 +1047,10 @@ P.lg=()=>{
 page(hd('LG','LG TV için resmi destek ve geliştirici bağlantıları.')+links([
 ['LG Destek (TR)','https://www.lg.com/tr/destek/','Kılavuz, yazılım güncelleme, servis'],
 ['webOS TV Developer','https://webostv.developer.lge.com/','webOS uygulama geliştirme ve dokümanlar'],
+['webOS Dev Manager Desktop v1.99.5','https://github.com/webosbrew/dev-manager-desktop/releases/tag/v1.99.5','Windows, macOS ve Linux için masaüstü sürümü'],
+['Dev Manager Desktop Sürümleri','https://github.com/webosbrew/dev-manager-desktop/releases','Tüm Dev Manager Desktop sürümleri'],
+['webOS IPTV Player v1.15.0','https://github.com/lennylxx/webos-iptv-player/releases/tag/v1.15.0','webOS IPTV Player sürüm paketi'],
+['webOS Homebrew Uygulamaları','https://repo.webosbrew.org/apps/','Homebrew uygulama deposu'],
 ['LG Content Store','https://www.lgappstv.com/','LG TV uygulama mağazası'],
 ['LG ThinQ','https://www.lg.com/tr/thinq','Telefonla TV ve cihaz kontrolü'],
 ['Plex','https://www.plex.tv/','Kendi medya sunucun'],
@@ -238,56 +1058,392 @@ page(hd('LG','LG TV için resmi destek ve geliştirici bağlantıları.')+links(
 ])+`<h2>Pratik İpuçları</h2><div class="card"><ul class="tips"><li>Yazılım güncelleme: Ayarlar → Tüm Ayarlar → Genel → Bu TV Hakkında → Güncellemeleri Kontrol Et.</li><li>Yavaş internet: Wi-Fi yerine kablo dene veya DNS'i 1.1.1.1 / 8.8.8.8 yap (Ağ → Gelişmiş Wi-Fi Ayarları).</li><li>Uygulama donuyorsa: TV'yi kapat, fişten çek, 30 sn bekle, tekrar aç.</li></ul><small style="color:var(--mut)">Menü adları model ve webOS sürümüne göre değişebilir.</small></div>`);};
 
 /* ---------- M3U LİST ---------- */
-const nameOf=l=>{let q=false;for(let i=0;i<l.length;i++){const c=l[i];if(c=='"')q=!q;else if(c==','&&!q)return l.slice(i+1).trim()}return''};
-const parseM3U=t=>{const out=[];let cur=null;for(let l of t.split(/\r?\n/)){l=l.trim();if(!l)continue;
-  if(l.startsWith('#EXTINF')){const a=k=>{const r=l.match(new RegExp(k+'="([^"]*)"','i'));return r?r[1]:''};cur={name:nameOf(l),group:a('group-title'),logo:a('tvg-logo'),raw:l}}
-  else if(!l.startsWith('#')){out.push(Object.assign({name:l,group:'',logo:'',raw:'#EXTINF:-1,'+l},cur||{},{url:l}));cur=null}}return out};
+const nameOf=l=>{
+  const comma=l.indexOf(',');
+  return comma>=0?l.slice(comma+1).trim():'İsimsiz';
+};
+const parseM3U=t=>{
+  const out=[];let info=null;
+  for(let l of t.replace(/\r\n?/g,'\n').split('\n')){
+    l=l.trim();if(!l)continue;
+    if(l.startsWith('#EXTINF')){info=l;continue}
+    if(/^#/.test(l))continue;
+    if(!/^(https?|rtmp|rtsp):\/\//i.test(l)||!info)continue;
+    let name=nameOf(info);
+    const tvgName=info.match(/tvg-name="([^"]*)"/i)?.[1]?.trim();
+    if(tvgName)name=tvgName;
+    const attr=k=>info.match(new RegExp(k+'="([^"]*)"','i'))?.[1]||'';
+    let raw=info;
+    if(!/tvg-name\s*=/.test(raw))raw=raw.replace(/^(#EXTINF:[^ ]*)/,`$1 tvg-name="${name.replace(/"/g,'')}"`);
+    if(!/group-title\s*=/.test(raw))raw=raw.replace(/^(#EXTINF:[^ ]*)/,`$1 group-title="${attr('group-title')||'Genel'}"`);
+    out.push({name:name||'İsimsiz',group:attr('group-title')||'Genel',logo:attr('tvg-logo'),raw,url:l});
+    info=null;
+  }
+  return out;
+};
+const GITHUB_M3U=[
+  {name:'Türkiye',path:'countries/tr.m3u',file:'turkiye.m3u'},
+  {name:'Haber',path:'categories/news.m3u',file:'haber.m3u'},
+  {name:'Spor',path:'categories/sports.m3u',file:'spor.m3u'},
+  {name:'Belgesel',path:'categories/documentary.m3u',file:'belgesel.m3u'},
+  {name:'Müzik',path:'categories/music.m3u',file:'muzik.m3u'}
+].map(list=>({...list,url:'https://iptv-org.github.io/iptv/'+list.path}));
 P.m3u=()=>{
-let items=[];
-page(hd('M3U LİST','Kendi M3U listeni yükle, kanalları ara, grupla, yinelenenleri temizle ve yeniden indir.')+`
+let items=[],selected=[],backup=[];
+page(hd('M3U LİST','Liste yükle, birleştir, filtrele, seç ve LG TV / SS IPTV uyumlu M3U olarak indir.')+`
+<h2>GitHub’dan Hazır Listeler</h2><div class="grid">${GITHUB_M3U.map((list,index)=>`<article class="card"><b>${esc(list.name)}</b><small style="margin:6px 0 10px">Liste adresi · GitHub’da aç veya kopyala</small><a class="item" href="${esc(list.url)}" target="_blank" rel="noopener noreferrer"><code>${esc(list.url)}</code></a><div class="row" style="margin:10px 0 0"><button class="btn sm" data-github-load="${index}">Listeyi aç</button><button class="btn ghost sm" data-github-download="${index}">M3U indir</button><button class="btn ghost sm" data-copy="${esc(list.url)}">Adresi kopyala</button></div></article>`).join('')}</div>
+<p class="sub" style="margin-top:10px">Listeler iptv-org GitHub projesinden gelir. Kanal adreslerinin çalışması yayın kaynağına göre değişebilir. <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">Kaynak proje ↗</a></p>
 <div class="card"><div class="row"><label>Dosya yükle<input type="file" id="mf" accept=".m3u,.m3u8,.txt"></label><label>veya adresten al<input id="mu" placeholder="https://.../liste.m3u"></label><button class="btn ghost" id="mg">Adresten al</button></div>
-<label>veya buraya yapıştır<textarea id="mt" placeholder="#EXTM3U ..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn" id="mp">Listeyi oku</button></div>
+<label>veya buraya yapıştır<textarea id="mt" placeholder="#EXTM3U ..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn" id="mp">Listeyi oku</button><button class="btn ghost" id="ma">+ Liste ekle</button></div>
 <small style="color:var(--mut)">Adresten alma, sitenin CORS iznine bağlıdır; olmazsa dosya yükle veya yapıştır.</small></div>
-<div id="mw" style="display:none"><h2>Kanallar <span class="tag" id="mc"></span></h2>
-<div class="row"><label>Ara<input id="mq" placeholder="Kanal adı"></label><label>Grup<select id="mgr"></select></label><button class="btn ghost" id="md">Yinelenenleri sil</button><button class="btn" id="mx">Filtreliyi indir (.m3u)</button></div><div class="list" id="ml"></div></div>`,()=>{
-  const cur=()=>{const q=$('#mq').value.toLowerCase(),g=$('#mgr').value;return items.filter(i=>(!g||i.group===g)&&(!q||i.name.toLowerCase().includes(q)))};
-  const draw=()=>{const f=cur();$('#mc').textContent=f.length+' / '+items.length;
-    $('#ml').innerHTML=f.slice(0,300).map(i=>`<div class="item"><span><b>${esc(i.name||'(adsız)')}</b> ${i.group?`<span class="tag">${esc(i.group)}</span>`:''}<br><code>${esc(i.url)}</code></span><button class="btn sm" data-copy="${esc(i.url)}">Kopyala</button></div>`).join('')+(f.length>300?`<small style="color:var(--mut)">İlk 300 gösteriliyor; indirme tüm filtreli listeyi içerir.</small>`:'')};
+<div id="mw" style="display:none">
+<h2>Ana Liste <span class="tag" id="mc"></span></h2>
+<div class="row"><label>Ara<input id="mq" placeholder="Kanal adı"></label><label>Grup<select id="mgr"></select></label><select id="ms" aria-label="Sıralama"><option value="original">Orijinal sıra</option><option value="az">A-Z</option></select><button class="btn ghost" id="mb">Filtreyi ekle</button><button class="btn ghost" id="md">Yinelenenleri sil</button></div>
+<div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h2>Sonuçlar</h2><div class="list" id="ml"></div></div><div><h2>Yeni Liste <span class="tag" id="msc">${0}</span></h2><div class="row"><button class="btn ghost sm" id="muo">Geri al</button><button class="btn ghost sm" id="mclear">Tümünü temizle</button><button class="btn sm" id="mx">LG / SS IPTV olarak indir</button></div><div class="list" id="msl"></div></div></div></div>`,()=>{
+  const saveBackup=()=>{backup=selected.map(i=>({...i}))};
+  const cur=()=>{
+    const q=$('#mq').value.toLowerCase(),g=$('#mgr').value;
+    let f=items.filter(i=>(!g||i.group===g)&&(!q||i.name.toLowerCase().includes(q)));
+    if($('#ms').value==='az')f=[...f].sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+    return f;
+  };
+  const draw=()=>{
+    const f=cur();
+    $('#mc').textContent=f.length+' / '+items.length;
+    $('#ml').innerHTML=f.slice(0,300).map(i=>'<div class="item"><span><b>'+esc(i.name||'(adsız)')+'</b> '+(i.group?'<span class="tag">'+esc(i.group)+'</span>':'')+'<br><code>'+esc(i.url)+'</code></span><button class="btn sm" data-source-index="'+items.indexOf(i)+'">Listeye ekle</button></div>').join('')+(f.length>300?'<small style="color:var(--mut)">İlk 300 gösteriliyor.</small>':'');
+    $('#msc').textContent=selected.length+' kanal';
+    $('#msl').innerHTML=selected.map((i,index)=>`<div class="item"><span><b>${index+1}. ${esc(i.name||'(adsız)')}</b><br><code>${esc(i.url)}</code></span><span><button class="btn ghost sm" data-move="-1" data-selected="${index}" aria-label="Yukarı taşı">↑</button><button class="btn ghost sm" data-move="1" data-selected="${index}" aria-label="Aşağı taşı">↓</button><button class="btn ghost sm" data-remove="${index}" aria-label="Sil">✕</button></span></div>`).join('');
+  };
   const fill=()=>{const gs=[...new Set(items.map(i=>i.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));$('#mgr').innerHTML='<option value="">Tüm gruplar</option>'+gs.map(g=>`<option>${esc(g)}</option>`).join('');$('#mw').style.display='block';draw()};
-  const read=t=>{items=parseM3U(t);if(!items.length)return toast('Kanal bulunamadı');fill();toast(items.length+' kanal okundu')};
-  $('#mp').onclick=()=>read($('#mt').value);
-  $('#mf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#mt').value='';read(r.result)};r.readAsText(f)};
-  $('#mg').onclick=async()=>{const u=safeUrl($('#mu').value);if(!u)return toast('Geçerli adres gir');try{const r=await fetch(u);read(await r.text())}catch(e){toast('Alınamadı (CORS). Dosya yükle.')}};
-  $('#mq').oninput=draw;$('#mgr').onchange=draw;
-  $('#md').onclick=()=>{const s=new Set();const n=items.length;items=items.filter(i=>!s.has(i.url)&&s.add(i.url));fill();toast((n-items.length)+' yinelenen silindi')};
-  $('#mx').onclick=()=>{const f=cur();if(!f.length)return toast('Liste boş');dl('liste.m3u','#EXTM3U\n'+f.map(i=>i.raw+'\n'+i.url).join('\n')+'\n','audio/x-mpegurl')};
+  const read=(t,append=false)=>{
+    const parsed=parseM3U(t);
+    if(!parsed.length)return toast('Geçerli kanal bulunamadı');
+    if(append)items=[...items,...parsed];else items=parsed;
+    fill();toast(items.length+' kanal okundu');
+  };
+  const fetchPlaylist=async list=>{
+    const response=await fetch(list.url,{cache:'no-store'});
+    if(!response.ok)throw new Error('GitHub listesi alınamadı (HTTP '+response.status+').');
+    const text=await response.text();
+    if(!text.trimStart().startsWith('#EXTM3U'))throw new Error('GitHub adresinden geçerli M3U listesi gelmedi.');
+    return text;
+  };
+  const downloadPlaylist=async(list,button)=>{
+    button.disabled=true;
+    try{const text=await fetchPlaylist(list);dl(list.file,text,'audio/x-mpegurl')}
+    catch(error){console.error('GitHub M3U indirilemedi:',error);toast(error.message||'GitHub listesi indirilemedi.')}
+    finally{button.disabled=false}
+  };
+  $('#view').querySelectorAll('[data-github-load]').forEach(button=>button.onclick=async()=>{
+    const list=GITHUB_M3U[Number(button.dataset.githubLoad)];
+    if(!list)return;
+    button.disabled=true;$('#mu').value=list.url;
+    try{$('#mt').value=await fetchPlaylist(list);read($('#mt').value,true)}
+    catch(error){console.error('GitHub M3U listesi açılamadı:',error);toast(error.message||'GitHub listesi açılamadı.')}
+    finally{button.disabled=false}
+  });
+  $('#view').querySelectorAll('[data-github-download]').forEach(button=>button.onclick=()=>{
+    const list=GITHUB_M3U[Number(button.dataset.githubDownload)];
+    if(list)downloadPlaylist(list,button);
+  });
+  $('#mp').onclick=()=>read($('#mt').value,false);
+  $('#ma').onclick=()=>read($('#mt').value,true);
+  $('#mf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#mt').value='';read(r.result,false)};r.readAsText(f)};
+  $('#mg').onclick=async()=>{const u=safeUrl($('#mu').value);if(!u)return toast('Geçerli adres gir');try{const r=await fetch(u);read(await r.text(),true)}catch(e){toast('Alınamadı (CORS). Dosya yükle.')}};
+  $('#mq').oninput=draw;$('#mgr').onchange=draw;$('#ms').onchange=draw;
+  $('#ml').onclick=e=>{
+    const button=e.target.closest('[data-source-index]');
+    if(!button)return;
+    saveBackup();
+    const item=items[Number(button.dataset.sourceIndex)];
+    if(item)selected.push({...item});
+    draw();
+  };
+  $('#mb').onclick=()=>{
+    const f=cur();
+    if(!f.length)return toast('Filtreli kanal bulunamadı');
+    saveBackup();selected=[...selected,...f.map(i=>({...i}))];draw();toast(f.length+' kanal listeye eklendi');
+  };
+  $('#md').onclick=()=>{
+    const s=new Set(),n=items.length;
+    items=items.filter(i=>!s.has(i.url)&&s.add(i.url));
+    fill();toast((n-items.length)+' yinelenen kaynak kanal silindi');
+  };
+  $('#muo').onclick=()=>{
+    if(!backup.length)return toast('Geri alınacak işlem yok');
+    selected=backup.map(i=>({...i}));backup=[];draw();toast('Son işlem geri alındı');
+  };
+  $('#mclear').onclick=()=>{
+    if(!selected.length)return toast('Yeni liste zaten boş');
+    saveBackup();selected=[];draw();toast('Yeni liste temizlendi');
+  };
+  $('#msl').onclick=e=>{
+    const remove=e.target.closest('[data-remove]');
+    if(remove){
+      saveBackup();selected.splice(Number(remove.dataset.remove),1);draw();return;
+    }
+    const move=e.target.closest('[data-move]');
+    if(move){
+      const index=Number(move.dataset.selected),direction=Number(move.dataset.move),next=index+direction;
+      if(next<0||next>=selected.length)return;
+      saveBackup();[selected[index],selected[next]]=[selected[next],selected[index]];draw();
+    }
+  };
+  $('#mx').onclick=()=>{
+    if(!selected.length)return toast('Liste boş');
+    const text='#EXTM3U\n'+selected.map(i=>{
+      let raw=i.raw||`#EXTINF:-1 tvg-name="${i.name.replace(/"/g,'')}" group-title="${i.group||'Genel'}",${i.name}`;
+      if(!/tvg-name\s*=/.test(raw))raw=raw.replace(/^(#EXTINF:[^ ]*)/,`$1 tvg-name="${i.name.replace(/"/g,'')}"`);
+      if(!/group-title\s*=/.test(raw))raw=raw.replace(/^(#EXTINF:[^ ]*)/,`$1 group-title="${(i.group||'Genel').replace(/"/g,'')}"`);
+      return raw+'\n'+i.url;
+    }).join('\n')+'\n';
+    dl('liste.m3u',text,'audio/x-mpegurl');
+  };
 });};
 
-/* ---------- PC HIZLANDIRMA ---------- */
-const CMDS=[
-['Geçici dosyaları temizle','PowerShell','Remove-Item -Path $env:TEMP\\* -Recurse -Force -ErrorAction SilentlyContinue'],
-['DNS önbelleğini temizle','CMD','ipconfig /flushdns'],
-['Yüksek performans güç planı','CMD','powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'],
-['Sistem dosyalarını onar (yönetici)','CMD','sfc /scannow'],
-['Windows görüntüsünü onar (yönetici)','CMD','DISM /Online /Cleanup-Image /RestoreHealth'],
-['Disk hatalarını tara','CMD','chkdsk C: /scan'],
-['Ağı sıfırla (yönetici, yeniden başlat)','CMD','netsh winsock reset & netsh int ip reset'],
-['Disk Temizleme aracını aç','CMD','cleanmgr'],
-['Başlangıç uygulamalarını yönet','CMD','taskmgr'],
-['Bellek tanılama aracı','CMD','mdsched'],
-['Depolama özeti','PowerShell','Get-PSDrive -PSProvider FileSystem']
-];
-P.pc=()=>{
-page(hd('PC HIZLANDIRMA PERFORMANS KODLARI','Güvenli Windows bakım komutları. Kopyala, CMD/PowerShell\'e yapıştır. (Yönetici yazanlar için "Yönetici olarak çalıştır".)')+`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${CMDS.map(c=>`<div class="card"><b>${esc(c[0])}</b> <span class="tag">${c[1]}</span><pre>${esc(c[2])}</pre><button class="btn sm" data-copy="${esc(c[2])}">Kopyala</button></div>`).join('')}</div>
-<div class="card" style="margin-top:16px"><ul class="tips"><li>Komutları çalıştırmadan önce ne yaptıklarını oku; önemli dosyaların yedeğini al.</li><li>Kayıt defteri hileleri ve "RAM temizleyici" programları genelde fayda yerine risk getirir, bu yüzden listede yok.</li></ul></div>`);};
+/* ---------- MP3 KAPAK ---------- */
+P.mp3cover=()=>{
+let processed=[];
+const synchsafe=n=>new Uint8Array([(n>>21)&127,(n>>14)&127,(n>>7)&127,n&127]);
+const readSynchsafe=(bytes,offset)=>{
+  return ((bytes[offset]&127)<<21)|((bytes[offset+1]&127)<<14)|((bytes[offset+2]&127)<<7)|(bytes[offset+3]&127);
+};
+const removeId3Cover=bytes=>{
+  if(bytes.length<10)return{bytes,removed:false};
+  const view=new Uint8Array(bytes);
+  if(String.fromCharCode(view[0],view[1],view[2])!=='ID3')return{bytes,removed:false};
+  const major=view[3],flags=view[4];
+  const tagSize=readSynchsafe(view,6);
+  const tagEnd=Math.min(view.length,10+tagSize+(flags&16?10:0));
+  if(tagSize<1||tagEnd>view.length)return{bytes,removed:false};
+  let offset=10;
+  if(major>=3&&(flags&64)){
+    const extSize=major===4?readSynchsafe(view,offset):view[offset]<<24|view[offset+1]<<16|view[offset+2]<<8|view[offset+3];
+    offset+=major===4?4+(extSize||0):10+(extSize||0);
+  }
+  const kept=new Uint8Array(tagEnd-offset);
+  let keptOffset=0,removed=false;
+  while(offset<tagEnd){
+    let frameId='',headerSize,frameSize;
+    if(view[offset]===0)break;
+    if(major===2){
+      if(offset+6>tagEnd)break;
+      frameId=String.fromCharCode(view[offset],view[offset+1],view[offset+2]);
+      frameSize=(view[offset+3]<<16)|(view[offset+4]<<8)|view[offset+5];
+      headerSize=6;
+    }else{
+      if(offset+10>tagEnd)break;
+      frameId=String.fromCharCode(view[offset],view[offset+1],view[offset+2],view[offset+3]);
+      frameSize=major===4?readSynchsafe(view,offset+4):((view[offset+4]<<24)|(view[offset+5]<<16)|(view[offset+6]<<8)|view[offset+7])>>>0;
+      headerSize=10;
+    }
+    if(frameSize<0||offset+headerSize+frameSize>tagEnd)break;
+    const frameEnd=offset+headerSize+frameSize;
+    if(!((major===2&&frameId==='PIC')||(major>=3&&frameId==='APIC'))){
+      kept.set(view.slice(offset,frameEnd),keptOffset);keptOffset+=frameEnd-offset;
+    }else{
+      removed=true;
+    }
+    offset=frameEnd;
+  }
+  if(offset<tagEnd){{const padding=view.slice(offset,tagEnd);kept.set(padding,keptOffset);keptOffset+=padding.length}}
+  if(!removed)return{bytes,removed:false};
+  const padding=Math.max(0,tagSize-keptOffset);
+  const finalTagSize=keptOffset+padding;
+  const header=new Uint8Array(10);
+  header.set(view.slice(0,10));
+  header.set(synchsafe(finalTagSize),6);
+  const rest=view.slice(tagEnd);
+  const out=new Uint8Array(header.length+keptOffset+padding+rest.length);
+  out.set(header,0);out.set(kept.slice(0,keptOffset),10);
+  if(padding)out.fill(0,10+keptOffset,10+finalTagSize);
+  out.set(rest,10+finalTagSize);
+  return{bytes:out.buffer,removed:true};
+};
+page(hd('MP3 KAPAKLARINI SİL','MP3 dosyalarındaki gömülü ID3 albüm kapağı karelerini kaldır. Dosyalar sunucuya gönderilmez; işlem yalnızca bu tarayıcıda yapılır.')+`
+<div class="card"><div class="row"><label>MP3 dosyalarını seç<input id="mp3files" type="file" accept=".mp3,audio/mpeg" multiple></label></div>
+<div class="row"><button class="btn" id="mp3run" type="button" disabled>Kapakları kaldır</button><button class="btn ghost" id="mp3all" type="button" disabled>Tümünü indir</button></div>
+<small style="color:var(--mut)">Orijinal dosyalar değiştirilmez. İşlem sonucu dosyalar indirilen yeni MP3 dosyalarıdır. Dosya adlarına <code>-kapaksiz</code> eklenir.</small></div>
+<h2>Dosyalar <span class="tag" id="mp3count">0</span></h2><div class="list" id="mp3list"></div>`,()=>{
+  const formatSize=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+  $('#mp3files').onchange=()=>{
+    processed=[];
+    const files=[...$('#mp3files').files].filter(file=>file.name.toLowerCase().endsWith('.mp3')||file.type==='audio/mpeg');
+    $('#mp3count').textContent=files.length+' seçili';
+    $('#mp3run').disabled=!files.length;
+    $('#mp3all').disabled=true;
+    $('#mp3list').innerHTML=files.map(file=>'<div class="item"><span><b>'+esc(file.name)+'</b><br><code>'+formatSize(file.size)+'</code></span><span class="tag">Bekliyor</span></div>').join('');
+  };
+  $('#mp3run').onclick=async()=>{
+    const files=[...$('#mp3files').files].filter(file=>file.name.toLowerCase().endsWith('.mp3')||file.type==='audio/mpeg');
+    if(!files.length)return toast('MP3 dosyası seç');
+    const button=$('#mp3run');button.disabled=true;
+    processed=[];
+    $('#mp3list').replaceChildren();
+    let removedCount=0;
+    for(const file of files){
+      const row=document.createElement('div');row.className='item';
+      row.innerHTML='<span><b>'+esc(file.name)+'</b><br><code>İşleniyor...</code></span>';
+      $('#mp3list').append(row);
+      try{
+        const source=await file.arrayBuffer();
+        const result=removeId3Cover(source);
+        if(result.removed)removedCount++;
+        const outputName=file.name.replace(/\.mp3$/i,'')+'-kapaksiz.mp3';
+        const blob=new Blob([result.bytes],{type:'audio/mpeg'});
+        const url=URL.createObjectURL(blob);
+        processed.push({name:outputName,blob,url});
+        row.innerHTML='<span><b>'+esc(file.name)+'</b><br><code>'+esc(outputName)+' · '+(result.removed?'Kapak kaldırıldı':'Kapak bulunmadı')+'</code></span><button class="btn sm" data-mp3-download="'+(processed.length-1)+'">İndir</button>';
+      }catch(error){
+        row.innerHTML='<span><b>'+esc(file.name)+'</b><br><code>Hata: '+esc(error.message)+'</code></span>';
+      }
+    }
+    $('#mp3all').disabled=!processed.length;
+    toast(removedCount+' dosyadan kapak kaldırıldı');
+    button.disabled=false;
+  };
+  $('#mp3list').onclick=e=>{
+    const button=e.target.closest('[data-mp3-download]');
+    if(!button)return;
+    const item=processed[Number(button.dataset.mp3Download)];
+    if(!item)return;
+    const link=document.createElement('a');link.href=item.url;link.download=item.name;link.click();
+  };
+  $('#mp3all').onclick=()=>{
+    processed.forEach((item,index)=>{
+      setTimeout(()=>{const link=document.createElement('a');link.href=item.url;link.download=item.name;link.click()},index*150);
+    });
+  };
+});};
+
+/* ---------- PC ONARIM ---------- */
+P.pcrepair=()=>{
+page(hd('PC ONARIM','Windows bakım komutlarını seçip yönetici izni isteyen güvenli bir .bat dosyası oluştur. Komutlar tarayıcıdan otomatik çalıştırılmaz.')+`
+<div class="card" style="border-color:#5a3d26">
+<b>Önemli uyarı</b>
+<p class="sub" style="margin:8px 0 0">Bu panel kesinlikle ağır işlemleri otomatik yapmaz. İndirilen dosyayı açmadan önce Windows'un güvenlik uyarısını inceleyin ve sadece anladığınız işlemleri onaylayın. Disk onarımı, Sistem Dosyası Denetimi ve DISM süresi uzun olabilir.</p>
+</div>
+<h2>Bakım Seçenekleri</h2>
+<div class="cols">
+<label style="min-height:86px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)">
+<span><input id="pc-temp" type="checkbox" checked style="width:auto"> Geçici dosyaları temizle</span>
+<small>%TEMP%, Windows TEMP ve DNS önbelleği</small>
+</label>
+<label style="min-height:86px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)">
+<span><input id="pc-browser" type="checkbox" style="width:auto"> Chrome/Edge önbelleğini temizle</span>
+<small>Parola, çerez veya oturum bilgileri silinmez</small>
+</label>
+<label style="min-height:86px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)">
+<span><input id="pc-disk" type="checkbox" checked style="width:auto"> Diskleri optimize et</span>
+<small>Optimize-Volume / retrim komutu</small>
+</label>
+<label style="min-height:86px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)">
+<span><input id="pc-sfc" type="checkbox" checked style="width:auto"> Sistem dosyalarını tara</span>
+<small>SFC /scannow</small>
+</label>
+<label style="min-height:86px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)">
+<span><input id="pc-dism" type="checkbox" style="width:auto"> Windows bileşenini onar</span>
+<small>DISM /RestoreHealth, internet gerekli olabilir</small>
+</label>
+<label style="min-height:86px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)">
+<span><input id="pc-report" type="checkbox" checked style="width:auto"> Sistem raporu oluştur</span>
+<small>Donanım, disk, sürücü ve Windows bilgileri</small>
+</label>
+</div>
+<div class="row" style="margin-top:14px">
+<button class="btn" id="pc-preview" type="button">Komutları önizle</button>
+<button class="btn ghost" id="pc-download" type="button">Güvenli bakım dosyasını indir</button>
+</div>
+<pre id="pc-output" aria-live="polite">Seçenekleri işaretleyip önizleme yapın.</pre>`,()=>{
+  const checked=id=>$('#'+id).checked;
+  const build=()=>{
+    const lines=[
+      '@echo off',
+      'setlocal',
+      'title aSiKuRT PC Onarim',
+      'color 0B',
+      'echo aSiKuRT PC Onarim - Windows Bakim Paketi',
+      'echo.',
+      'net session >nul 2>&1',
+      'if errorlevel 1 (',
+      '  echo Yoneticilik izni gerekiyor.',
+      "  powershell -NoProfile -Command \"Start-Process -FilePath '%~f0' -Verb RunAs\"",
+      '  exit /b',
+      ')',
+      'set "LOG=%ProgramData%\\aSiKuRT-PC"',
+      'if not exist "%LOG%" mkdir "%LOG%"',
+      'set "REPORT=%LOG%\\sistem-bilgisi.txt"',
+      'echo Yuksek onayli islem basladi: %DATE% %TIME% > "%LOG%\\bakim-log.txt"',
+      ''
+    ];
+    if(checked('pc-temp')){
+      lines.push(
+        'echo [1] Gecici dosyalar temizleniyor...',
+        'del /s /q /f "%TEMP%\\*" >nul 2>&1',
+        'for /d %%D in ("%TEMP%\\*") do rd /s /q "%%D" >nul 2>&1',
+        'del /s /q /f "%SystemRoot%\\Temp\\*" >nul 2>&1',
+        'for /d %%D in ("%SystemRoot%\\Temp\\*") do rd /s /q "%%D" >nul 2>&1',
+        'ipconfig /flushdns',
+        ''
+      );
+    }
+    if(checked('pc-browser')){
+      lines.push(
+        'echo [2] Chrome ve Edge onbellekleri temizleniyor...',
+        'taskkill /F /IM chrome.exe >nul 2>&1',
+        'taskkill /F /IM msedge.exe >nul 2>&1',
+        'if exist "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache" rd /s /q "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache"',
+        'if exist "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache" rd /s /q "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache"',
+        'if exist "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache" rd /s /q "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache"',
+        'if exist "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Code Cache" rd /s /q "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Code Cache"',
+        'echo Tarayici onbellekleri temizlendi.',
+        ''
+      );
+    }
+    if(checked('pc-disk')){
+      lines.push(
+        'echo [3] Diskler optimize ediliyor...',
+        "powershell -NoProfile -Command \"Get-Volume | Where-Object {$_.DriveLetter -and $_.DriveType -eq 'Fixed'} | ForEach-Object {Optimize-Volume -DriveLetter $_.DriveLetter -Verbose}\"",
+        ''
+      );
+    }
+    if(checked('pc-sfc')){
+      lines.push('echo [4] SFC taramasi basliyor...','sfc /scannow','');
+    }
+    if(checked('pc-dism')){
+      lines.push('echo [5] DISM bileşen onarimi basliyor...','DISM /Online /Cleanup-Image /RestoreHealth','');
+    }
+    if(checked('pc-report')){
+      lines.push(
+        'echo [6] Sistem bilgileri kaydediliyor...',
+        'systeminfo > "%REPORT%"',
+        'wmic diskdrive get Model,Size,Status >> "%REPORT%" 2>&1',
+        'echo Rapor: %REPORT%',
+        ''
+      );
+    }
+    lines.push(
+      'echo.',
+      'echo Bakim dosyasi tamamlandi.',
+      'echo Log: %LOG%\\bakim-log.txt',
+      'pause',
+      'endlocal'
+    );
+    return lines.join('\r\n');
+  };
+  $('#pc-preview').onclick=()=>{
+    const preview=build();
+    $('#pc-output').textContent=preview.length>7000?preview.slice(0,7000)+'\n...':preview;
+  };
+  $('#pc-download').onclick=()=>{
+    dl('aSiKuRT-PC-Onarim.bat',build(),'application/octet-stream');
+    toast('Bakım dosyası indirildi');
+  };
+});};
 
 /* ---------- PS4 ---------- */
 P.ps4=()=>{
 page(hd('PS4','Resmi destek bağlantıları ve pratik ipuçları.')+links([
-['PlayStation Destek','https://www.playstation.com/tr-tr/support/','Yardım, sorun giderme, onarım'],
-['PSN Durumu','https://status.playstation.com/','Ağ hizmetleri çalışıyor mu?'],
-['PS Remote Play','https://remoteplay.dl.playstation.net/remoteplay/lang/tr/index.html','PS4\'ü PC veya telefondan oyna'],
-['PlayStation Store','https://store.playstation.com/tr-tr/','Oyun ve indirimler'],
 ['GoldHEN Sunucu Arayüzü','https://gamerhack.github.io/g2all/','GamerHack PS4 5.05 - 14.02 GoldHEN sunucusu']
 ])+`<h2>İpuçları</h2><div class="card"><ul class="tips"><li>Daha iyi bağlantı: Ayarlar → Ağ → İnternet Bağlantısı Kur → Özel; DNS: 1.1.1.1 ve 8.8.8.8. Mümkünse LAN kablosu kullan.</li><li>Güvenli Mod: Konsolu tamamen kapat, güç düğmesine basılı tut, ikinci bip sesinde bırak.</li><li>Güvenli Modda "Veritabanını Yeniden Oluştur" yavaşlayan sistemi toparlayabilir (veri silmez, uzun sürebilir).</li><li>Yer aç: Ayarlar → Depolama → Sistem Depolaması → kullanılmayan oyun ve kayıtları sil.</li><li>Aşırı ısınma: Havalandırmaları tozdan temizle, açık ve havadar yere koy.</li></ul></div>`);};
 
@@ -359,26 +1515,127 @@ const AI=[
 ['Runway','https://runwayml.com/','Video'],['ElevenLabs','https://elevenlabs.io/','Ses'],['Suno','https://suno.com/','Müzik'],['Canva','https://www.canva.com/','Tasarım']
 ];
 P.ai=()=>{
-page(hd('YAPAY ZEKA ARAÇLARI','Sık kullanılan yapay zeka araçları.')+`<div class="row"><label>Filtrele<input id="aq" placeholder="Ad veya tür: görsel, kodlama..."></label></div><div class="grid" id="ag2"></div>`,()=>{
+page(hd('YAPAY ZEKA ARAÇLARI','Sık kullanılan yapay zeka araçları.')+`<div class="row"><label>Filtrele<input id="aq" placeholder="Ad veya tür: görsel, kodlama..."></label></div><div class="grid" id="ag2"></div>
+<h2>Bilgilendirme</h2><section class="card" aria-labelledby="visitor-stats-title">
+<b id="visitor-stats-title">Site ziyaret istatistikleri</b>
+<p id="visitor-stats-status" class="widget-note" role="status" aria-live="polite"></p>
+<p class="widget-note">Google Analytics 4 yalnızca toplu ziyaret ve sayfa görüntülenme istatistikleri sağlar; ziyaretçilerin isimlerini göstermez. Ölçüm kimliği siteye eklenince sayılar Google Analytics raporlarında görünür, bu sayfada sayaç olarak gösterilmez.</p>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="ga4-exclude" type="button" aria-pressed="false"></button><a class="btn" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Google Analytics raporları</a><a class="btn ghost" href="https://support.google.com/analytics/answer/9539598" target="_blank" rel="noopener noreferrer">GA4 kurulum bilgisi</a></div>
+<small style="color:var(--mut)">Hariç tutma seçeneği yalnızca bu tarayıcıda geçerlidir. Tüm cihazlarınız için GA4'te dahili trafik filtresi ayarlayın.</small>
+</section>`,()=>{
   const d=()=>{const q=$('#aq').value.toLowerCase();$('#ag2').innerHTML=AI.filter(a=>(a[0]+' '+a[2]).toLowerCase().includes(q)).map(a=>`<a class="card" target="_blank" rel="noopener noreferrer" href="${a[1]}"><b>${esc(a[0])}</b><span class="tag">${esc(a[2])}</span></a>`).join('')};
   $('#aq').oninput=d;d();
+  const status=$('#visitor-stats-status');
+  const excludeButton=$('#ga4-exclude');
+  const updateExclusion=()=>{
+    const excluded=load(GA4_EXCLUSION_KEY,false)===true;
+    excludeButton.setAttribute('aria-pressed',String(excluded));
+    excludeButton.textContent=excluded?'Bu tarayıcı hariç tutuluyor':'Bu tarayıcıyı sayım dışında tut';
+    status.textContent=GA4_MEASUREMENT_ID
+      ?'GA4 etkin. Toplam ziyaretleri Google Analytics raporlarında görebilirsiniz.'
+      :'GA4 henüz yapılandırılmadı; şu anda ziyaret ölçümü yapılmıyor. Etkinleştirmek için siteye GA4 Measurement ID eklenmelidir.';
+  };
+  excludeButton.onclick=()=>{
+    const excluded=load(GA4_EXCLUSION_KEY,false)===true;
+    try{
+      localStorage.setItem(GA4_EXCLUSION_KEY,JSON.stringify(!excluded));
+      updateExclusion();
+    }catch(error){
+      status.textContent='Hariç tutma tercihi kaydedilemedi: '+error.message;
+    }
+  };
+  updateExclusion();
 });};
 
 /* ---------- ROUTER ---------- */
-function route(){
-  const id=location.hash.replace(/^#\/?/,'')||'ana';
+function route(closeMobileMenu=false){
+  const id=(location.hash.replace(/^#\/?/,'').split(/[?&]/)[0]||'ana');
   const n=ALL.find(x=>x.id===id)||HOME;
-  $('#ttl').textContent=n.t;document.title=(n.id==='ana'?'':n.t+' • ')+'aSiKuRT';
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===n.id));
-  (P[n.id]||P.ana)();$('main').scrollTop=0;
-  if(innerWidth<=860)document.body.classList.add('nav-closed');
+  if(n.id!=='ana'){
+    const recent=load('asi_recent_tools',[]).filter(x=>x.id!==n.id);
+    recent.unshift({id:n.id,title:n.t,at:new Date().toISOString()});
+    save('asi_recent_tools',recent.slice(0,20));
+  }
+  document.title=(n.id==='ana'?'':n.t+' • ')+'aSiKuRT';
+  $('#top-title').textContent=n.id==='ana'?'Ana Sayfa':n.t;
+  document.querySelectorAll('#nav a').forEach(a=>{
+    const active=a.dataset.id===n.id;
+    a.classList.toggle('on',active);
+    if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  (P[n.id]||P.ana)();trackPageView(n.t);$('main').scrollTop=0;
+  if(closeMobileMenu&&innerWidth<=860)document.body.classList.add('nav-closed');
+  $('#tog').setAttribute('aria-expanded',String(!document.body.classList.contains('nav-closed')));
 }
-$('#tog').onclick=()=>document.body.classList.toggle('nav-closed');
-$('#scrim').onclick=()=>document.body.classList.add('nav-closed');
-addEventListener('hashchange',route);
+$('#tog').onclick=()=>{
+  document.body.classList.toggle('nav-closed');
+  save('asi_nav_open',!document.body.classList.contains('nav-closed'));
+  $('#tog').setAttribute('aria-expanded',String(!document.body.classList.contains('nav-closed')));
+  if(!document.body.classList.contains('nav-closed')){
+    const side=$('aside');
+    document.documentElement.style.setProperty('--sidebar-open-width',(side.offsetWidth||172)+'px');
+  }
+};
+$('#scrim').onclick=()=>{
+  document.body.classList.add('nav-closed');
+  save('asi_nav_open',false);
+  $('#tog').setAttribute('aria-expanded','false');
+};
+if(innerWidth>860){
+  const side=$('aside');
+  const brand=$('.brand');
+  document.documentElement.style.setProperty('--sidebar-open-width',side.offsetWidth+'px');
+  let drag=null;
+  brand.onpointerdown=e=>{
+    if(e.pointerType==='touch'&&e.target.closest('svg'))return;
+    const rect=side.getBoundingClientRect();
+    drag={mode:'move',dx:e.clientX-rect.left,dy:e.clientY-rect.top};
+    brand.classList.add('dragging');
+    brand.setPointerCapture(e.pointerId);
+  };
+  brand.onpointermove=e=>{
+    if(!drag||drag.mode!=='move')return;
+    const left=Math.min(innerWidth-side.offsetWidth,Math.max(0,e.clientX-drag.dx));
+    const top=Math.min(innerHeight-side.offsetHeight,Math.max(0,e.clientY-drag.dy));
+    side.style.left=left+'px';
+    side.style.top=top+'px';
+  };
+  brand.onpointerup=()=>{drag=null;brand.classList.remove('dragging')};
+  const resizer=$('#side-resizer');
+  resizer.onpointerdown=e=>{
+    drag={mode:'resize',x:e.clientX,width:side.offsetWidth};
+    resizer.setPointerCapture(e.pointerId);
+  };
+  resizer.onpointermove=e=>{
+    if(!drag||drag.mode!=='resize')return;
+    const width=Math.min(220,Math.max(172,drag.width+(e.clientX-drag.x)));
+    side.style.width=width+'px';
+    document.documentElement.style.setProperty('--sidebar-open-width',width+'px');
+  };
+  resizer.onpointerup=()=>{drag=null};
+}
+addEventListener('hashchange',()=>route(true));
 const savedBg=load('asi_bg','');if(savedBg)$('#bg').style.backgroundImage=`url("${savedBg}")`;
-if(innerWidth<=860)document.body.classList.add('nav-closed');
+const storedNavOpen=load('asi_nav_open',null);
+const navOpen=storedNavOpen===null?innerWidth>860:storedNavOpen;
+document.body.classList.toggle('nav-closed',!navOpen);
 route();
 </script>
+
+<script id="ek-js">
+(function(){
+  const q=s=>document.querySelector(s);
+  document.addEventListener('keydown',e=>{
+    const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'');
+    if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){
+      e.preventDefault();
+      if(!q('#q')){location.hash='#/ana';setTimeout(()=>q('#q')&&q('#q').focus(),200)}else q('#q').focus()}});
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=37',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
+  }
+})();
+</script>
+
 </body>
 </html>
