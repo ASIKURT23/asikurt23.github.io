@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace '__PACKAGE_NAME__'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
         applicationId "__PACKAGE_NAME__"

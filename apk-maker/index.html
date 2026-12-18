@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="HTML, JSON, ZIP ve logodan GitHub Actions ile Android APK üret.">
+  <title>APK Oluşturucu · aSiKuRT</title>
+  <link rel="icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/apk-maker/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <a class="brand" href="/" aria-label="aSiKuRT ana sayfa">aSiKuRT</a>
+      <span class="secure-badge">GitHub Actions · Gradle</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">ANDROID APP BUILDER</p>
+      <h1>APK Oluşturucu</h1>
+      <p>HTML, JSON, proje ZIP’i ve uygulama logosunu yükle. GitHub Actions gerçek Android APK dosyasını derleyip indirmeye hazırlar.</p>
+    </section>
+
+    <section class="settings panel" aria-labelledby="settings-title">
+      <details>
+        <summary id="settings-title">Bağlantı ayarları</summary>
+        <div class="settings-grid">
+          <label>Vercel API adresi
+            <input id="api-url" type="url" autocomplete="url" placeholder="https://proje-adin.vercel.app">
+          </label>
+          <label>Özel erişim anahtarı
+            <input id="access-key" type="password" autocomplete="off" placeholder="Vercel APK_ACCESS_KEY">
+          </label>
+        </div>
+        <p class="hint">GitHub token’ı bu sayfaya girilmez. Erişim anahtarı yalnızca bellekte tutulur; token Vercel ortam sırrında saklanır.</p>
+      </details>
+    </section>
+    <aside class="notice" role="note">
+      APK derleme backend’i ayrı bir <strong>private GitHub deposu</strong> kullanmalıdır. Yüklemeler
+      geçici bir dala yazılır; herkese açık depolar API tarafından reddedilir. HTML, JSON ve ZIP
+      içeriğini yalnızca bu özel depoda işlemeyi kabul ediyorsan devam et.
+    </aside>
+
+    <section class="panel app-settings" aria-label="Uygulama bilgileri">
+      <label>Uygulama adı
+        <input id="app-name" maxlength="40" value="Yeni Uygulamam" autocomplete="off">
+      </label>
+      <label>Android paket kimliği
+        <input id="package-name" maxlength="150" value="com.asikurt23.webapp" spellcheck="false" autocomplete="off">
+      </label>
+    </section>
+
+    <section class="upload-grid" aria-label="APK kaynak dosyaları">
+      <article class="upload-card" data-kind="html">
+        <label class="dropzone" for="file-html">
+          <input id="file-html" type="file" accept=".html,text/html" hidden>
+          <span class="file-icon" aria-hidden="true">&lt;/&gt;</span>
+          <strong>HTML Dosyası</strong>
+          <span class="hint">.html · sürükle veya seç</span>
+        </label>
+        <div class="file-info" hidden></div>
+      </article>
+
+      <article class="upload-card" data-kind="json">
+        <label class="dropzone" for="file-json">
+          <input id="file-json" type="file" accept=".json,application/json" hidden>
+          <span class="file-icon" aria-hidden="true">{ }</span>
+          <strong>JSON Dosyası</strong>
+          <span class="hint">.json · sürükle veya seç</span>
+        </label>
+        <div class="file-info" hidden></div>
+      </article>
+
+      <article class="upload-card" data-kind="project">
+        <label class="dropzone" for="file-project">
+          <input id="file-project" type="file" accept=".zip,application/zip" hidden>
+          <span class="file-icon" aria-hidden="true">ZIP</span>
+          <strong>Proje ZIP’i</strong>
+          <span class="hint">.zip · statik varlıklar</span>
+        </label>
+        <div class="file-info" hidden></div>
+      </article>
+
+      <article class="upload-card" data-kind="logo">
+        <label class="dropzone" for="file-logo">
+          <input id="file-logo" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+          <span class="file-icon" aria-hidden="true">LOGO</span>
+          <strong>Uygulama Logosu</strong>
+          <span class="hint">PNG, JPG, SVG veya WebP · en fazla 5 MB</span>
+          <img class="logo-preview" alt="Logo önizlemesi" hidden>
+        </label>
+        <div class="file-info" hidden></div>
+      </article>
+    </section>
+
+    <section class="panel build-panel" aria-label="APK oluşturma">
+      <button id="build-button" class="build-button" type="button">APK Oluştur</button>
+      <div id="progress-area" class="progress-area" aria-live="polite">
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        <ol class="steps">
+          <li data-stage="prepare">Dosyalar hazırlanıyor</li>
+          <li data-stage="upload">GitHub’a yükleniyor</li>
+          <li data-stage="build">APK Gradle ile derleniyor</li>
+          <li data-stage="ready">APK hazır</li>
+        </ol>
+      </div>
+      <div id="error-box" class="message error" role="alert" hidden></div>
+      <div id="success-box" class="message success" role="status" hidden></div>
+      <a id="download-button" class="download-button" hidden>APK’yı İndir</a>
+      <a id="run-link" class="run-link" target="_blank" rel="noopener noreferrer" hidden>GitHub Actions çalıştırma günlüğünü aç</a>
+    </section>
+
+    <footer>
+      <a href="/">← aSiKuRT ana sayfa</a>
+      <span>GitHub token’ı bu sayfaya asla eklenmez.</span>
+    </footer>
+  </main>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="/apk-maker/config.js"></script>
+  <script defer src="/apk-maker/app.js"></script>
+</body>
+</html>

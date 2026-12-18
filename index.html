@@ -629,7 +629,7 @@ const NAV=[
 {id:'notes',t:'Notlarım',i:'note',d:'Kalıcı notlar.',category:'YENİ ARAÇLAR'},
 {id:'history',t:'İşlem Geçmişi',i:'history',d:'Başarı ve hata geçmişi.',category:'YENİ ARAÇLAR'},
 {id:'api',t:'API & CLOUD MERKEZİ',i:'key',d:'Google OAuth, API anahtarları ve Drive yedekleme.',category:'YENİ ARAÇLAR'},
-{id:'apk',t:'APK OLUŞTURUCU',i:'apk',d:'Logolu Android uygulama projesi oluştur, GitHub Actions ile APK derle.',category:'MEVCUT ARAÇLAR'},
+{id:'apk',t:'APK OLUŞTURUCU',i:'apk',d:'HTML, JSON, ZIP ve logo yükleyip GitHub Actions ile APK üret.',url:'apk-maker/',category:'MEVCUT ARAÇLAR'},
 {id:'html',t:'HTML',i:'code',d:'HTML/CSS/JS yaz, canlı önizle, indir.',category:'MEVCUT ARAÇLAR'},
 {id:'lg',t:'LG',i:'tv',d:'LG TV destek, webOS ve uygulama bağlantıları.',category:'MEVCUT ARAÇLAR'},
 {id:'m3u',t:'M3U LİST',i:'list',d:'M3U listesi aç, filtrele, temizle, indir.',category:'MEVCUT ARAÇLAR'},
@@ -1219,6 +1219,7 @@ page(hd('APK OLUŞTURUCU','Uygulama bilgilerini ve logonu ekle. Hazır Android p
     finally{createButton.disabled=false}
   };
 });};
+P.apk=()=>location.assign('/apk-maker/');
 
 /* ---------- HTML ---------- */
 P.html=()=>{
@@ -1883,7 +1884,7 @@ route();
       if(!q('#q')){location.hash='#/ana';setTimeout(()=>q('#q')&&q('#q').focus(),200)}else q('#q').focus()}});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=39',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=40',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.error('Service worker kaydedilemedi:',err)));
   }
 })();
 </script>

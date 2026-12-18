@@ -1,0 +1,118 @@
+name: APK derle
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: Payload ve build kimliği
+        required: true
+        type: string
+      payload_ref:
+        description: Payload geçici branch'i
+        required: true
+        type: string
+      app_name:
+        description: Android uygulama adı
+        required: true
+        type: string
+      package_name:
+        description: Android paket kimliği
+        required: true
+        type: string
+      logo_name:
+        description: Yüklenen logo dosya adı
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build kimliğini ve geçici branch'i doğrula
+        env:
+          BUILD_ID: ${{ inputs.build_id }}
+          PAYLOAD_REF: ${{ inputs.payload_ref }}
+        run: |
+          if [[ ! "$BUILD_ID" =~ ^[0-9a-f]{32}$ ]]; then
+            echo "::error::Geçersiz build_id"
+            exit 1
+          fi
+          if [[ "$PAYLOAD_REF" != "apk-build-${BUILD_ID}" ]]; then
+            echo "::error::payload_ref build_id ile eşleşmiyor"
+            exit 1
+          fi
+
+  build:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Payload branch'ini checkout et
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.payload_ref }}
+          persist-credentials: false
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Uygulama HTML, JSON ve ikonunu hazırla
+        env:
+          BUILD_ID: ${{ inputs.build_id }}
+          APP_NAME: ${{ inputs.app_name }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          LOGO_NAME: ${{ inputs.logo_name }}
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python scripts/build-apk.py \
+            --build-id "$BUILD_ID" \
+            --app-name "$APP_NAME" \
+            --package-name "$PACKAGE_NAME" \
+            --logo-name "$LOGO_NAME"
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle 8.9 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Gerçek debug APK derle
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK artifact olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-artifact
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Geçici payload branch'ini temizle
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ID: ${{ inputs.build_id }}
+          PAYLOAD_REF: ${{ inputs.payload_ref }}
+        run: |
+          if [[ ! "$BUILD_ID" =~ ^[0-9a-f]{32}$ || "$PAYLOAD_REF" != "apk-build-${BUILD_ID}" ]]; then
+            echo "::warning::Geçersiz payload branch kimliği; otomatik temizlik atlandı"
+            exit 0
+          fi
+          if ! gh api --method DELETE \
+            "repos/${GITHUB_REPOSITORY}/git/refs/heads/apk-build-${BUILD_ID}"; then
+            echo "::warning::Payload branch otomatik silinemedi: ${PAYLOAD_REF}"
+          fi

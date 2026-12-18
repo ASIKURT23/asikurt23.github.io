@@ -76,10 +76,62 @@ Bu veriler canlı resmi tarife değildir; resmî saatler için IETT, Metro İsta
 
 ## APK Oluşturucu
 
-APK Oluşturucu, uygulama adı, Android paket kimliği, başlangıç HTTPS adresi veya yerel HTML
-içeriği ve yüklenen logodan Actions ile APK derleyen bir Android proje ZIP'i hazırlar. ZIP
-kullanıcının kendi GitHub deposuna yüklenir; `Actions → APK derle` workflow'u APK'yı artifact
-olarak yayınlar. Site GitHub kimlik bilgisi istemez ve depoya otomatik dosya göndermez.
+[APK Oluşturucu](https://asikurt23.github.io/apk-maker/) HTML, JSON, statik varlık ZIP'i ve logoyu
+alır; GitHub Actions ile gerçek debug APK derler, sonucu Vercel API üzerinden tarayıcıya indirir.
+Frontend GitHub Pages'te, API Vercel Functions'ta çalışır. `api/` altındaki Node.js fonksiyonları
+GitHub token'ını yalnızca Vercel ortamında kullanır; `apk-maker/config.js` içine token konmaz.
+
+### Güvenli kurulum
+
+1. **Ayrı ve private bir backend deposu oluştur.** Örneğin `apk-builder-backend`. Site deposu
+   herkese açık kalabilir; yüklenen dosyaları taşıyan backend deposu mutlaka private olmalıdır.
+2. Bu depoya aşağıdaki yolları aynı yapıyla ekle ve `main` dalına gönder:
+   - `.github/workflows/build-apk.yml`
+   - `scripts/build-apk.py`
+   - `apk-template/manifest.json`
+   - `apk-template/files/` içindeki tüm dosyalar
+3. Vercel'de bu site deposundan bir proje oluştur. Root dizini değiştirme; `api/` fonksiyonları
+   otomatik yayımlanır. Node.js 22 kullanılır.
+4. Vercel → **Settings → Environment Variables** altında aşağıdaki değerleri Production (ve
+   istersen Preview) için ekle. `GITHUB_OWNER` ve `GITHUB_REPO`, site reposunu değil **private
+   backend reposunu** göstermelidir.
+
+   | Değişken | Değer |
+   | --- | --- |
+   | `GITHUB_OWNER` | Backend deposunun sahibi |
+   | `GITHUB_REPO` | Private backend deposunun adı |
+   | `GITHUB_BRANCH` | `main` |
+   | `GITHUB_WORKFLOW_FILE` | `build-apk.yml` |
+   | `GITHUB_TOKEN` | Sadece private backend deposuna erişebilen fine-grained token |
+   | `APK_ACCESS_KEY` | En az 32 rastgele byte; ör. `openssl rand -hex 32` |
+   | `APP_ALLOWED_ORIGIN` | `https://asikurt23.github.io` |
+
+5. Fine-grained GitHub token'ını yalnızca private backend deposuna sınırla; **Contents: Read and
+   write** ile **Actions: Read and write** izinlerini ver. Vercel değişkenlerini kaydettikten
+   sonra projeyi yeniden deploy et.
+6. APK Oluşturucu sayfasında **Bağlantı ayarları** bölümüne Vercel proje URL'sini ve Vercel'de
+   tanımladığın aynı `APK_ACCESS_KEY` değerini gir. API adresi bu tarayıcıda saklanır; erişim
+   anahtarı sayfa belleğinden başka yere kaydedilmez. GitHub token'ı sayfaya hiçbir zaman girilmez.
+
+Backend, yükleme öncesi GitHub deposunun private olduğunu doğrular ve public depoyu reddeder.
+Payload, build için private depoda geçici bir `apk-build-<id>` dalına eklenir; workflow tamamlanınca
+dal silinir. Private repo erişim token'ı bu akışın yetki sınırıdır. HTML/JSON/ZIP dosyalarını yalnızca
+bu özel backend'de işlemeyi kabul ediyorsan yükle.
+
+### Test
+
+1. UTF-8 kodlu `index.html` oluştur (ör. `<h1>Merhaba APK</h1>`), geçerli bir `data.json`
+   oluştur (ör. `{"mesaj":"Merhaba"}`) ve PNG/JPG/WebP/SVG logo hazırla.
+2. `project.zip` içine uygulamanın ek statik dosyalarını koy; ör. `images/kapak.png` veya
+   `css/style.css`. ZIP içindeki içerikler uygulama varlığı olarak kopyalanır; build script,
+   JavaScript, Gradle veya başka ZIP içeriğini komut olarak çalıştırmaz.
+3. Dört dosyayı yükle, uygulama adı ve `com.ornek.uygulama` biçiminde Android paket kimliği gir,
+   **APK Oluştur** seç. Sayfa işlemi izler; başarılı olunca `.apk` indirme bağlantısı gösterir.
+   Başarısız derlemede GitHub Actions günlüğü bağlantısı verilir.
+
+Her yükleme boyut sınırına tabidir; ZIP içindeki en fazla 200 dosya ve 10 MB açılmış içerik kabul
+edilir. `compileSdk` ve `targetSdk` 34, `minSdk` 24'tür. Bu proje GitHub'a push veya commit yapmaz;
+Vercel ve GitHub ayarları yönetici tarafından bir kez yapılandırılmalıdır.
 
 ## Otobüs Saatleri
 
