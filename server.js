@@ -10,7 +10,7 @@ const multer = require("multer");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
-const ORIGIN = (process.env.APP_ORIGIN || `http://localhost:${PORT}`).replace(/\/$/, "");
+const ORIGIN = (process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`).replace(/\/$/, "");
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const DATA_DIR = path.join(ROOT, "data");
 fs.mkdirSync(DATA_DIR, { recursive: true });

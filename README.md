@@ -47,8 +47,18 @@ npm start
 ```
 
 Uygulama `http://localhost:3000` adresinde çalışır. Üretimde Node sunucusunu bir HTTPS reverse
-proxy (Nginx/Caddy) veya Node destekli barındırma platformu üzerinde yayınla ve `APP_ORIGIN`
-ile `GOOGLE_REDIRECT_URI` değerlerini HTTPS adreslerine çevir.
+proxy (Nginx/Caddy) veya Node destekli barındırma platformu üzerinde yayınla. Özel hostta `APP_ORIGIN`
+ile `GOOGLE_REDIRECT_URI` değerlerini HTTPS adreslerine çevir; Render `RENDER_EXTERNAL_URL` değerini
+otomatik kullanır.
+
+APK Studio için GitHub Pages tek başına yeterli değildir; statik site POST API isteklerini
+işleyemez. Render dağıtımı için kökteki `render.yaml` Blueprint'ini kullan. Servis Node uygulamasını
+ve statik sayfaları aynı HTTPS adresinde sunar; `RENDER_EXTERNAL_URL` OAuth callback adresini
+otomatik belirler. APK Studio sayfasını `asikurt23.github.io` yerine Render servis adresinden aç.
+SQLite oturumları için Blueprint 1 GB kalıcı disk ve ücretli `0.5c-512mb` planı tanımlar.
+GitHub OAuth uygulamasının callback adresi `https://<render-servis-adı>.onrender.com/auth/github/callback`
+olmalı; `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, `ALLOWED_GITHUB_USER`,
+`GITHUB_OWNER`, `GITHUB_REPO` ve `GITHUB_TOKEN` değerlerini Render panelinde tanımla.
 
 ### Veri ve klasörler
 
@@ -80,8 +90,8 @@ Bu veriler canlı resmi tarife değildir; resmî saatler için IETT, Metro İsta
 bağlı ek varlıklar için ZIP'i, uygulama ayarlarını ve isteğe bağlı açılış sesini alır; yalnızca
 yapılandırılan GitHub OAuth hesabı için aynı-origin Node API üzerinden GitHub Actions'da gerçek
 debug APK derler.
-GitHub Pages yalnızca statik ön yüzdür. Üretim oturumu GitHub OAuth korumalı bir Node sunucusunda
-veya Vercel'de çalıştırılmalıdır.
+GitHub Pages yalnızca statik ön yüzdür ve APK API isteklerini yanıtlayamaz. Üretimde sayfayı ve
+GitHub OAuth korumalı Node API'sini aynı HTTPS origin'de çalıştır; Render Blueprint'i bu düzeni sağlar.
 
 ### Güvenli kurulum
 
