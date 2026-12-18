@@ -1,0 +1,17 @@
+{
+  "files": [
+    { "source": "files/gitignore.txt", "target": ".gitignore" },
+    { "source": "files/README.md", "target": "README.md" },
+    { "source": "files/build.gradle", "target": "build.gradle" },
+    { "source": "files/gradle.properties", "target": "gradle.properties" },
+    { "source": "files/settings.gradle", "target": "settings.gradle" },
+    { "source": "files/workflow.yml", "target": ".github/workflows/build-apk.yml" },
+    { "source": "files/app-build.gradle", "target": "app/build.gradle" },
+    { "source": "files/AndroidManifest.xml", "target": "app/src/main/AndroidManifest.xml" },
+    { "source": "files/MainActivity.java", "target": "scripts/templates/MainActivity.java" },
+    { "source": "files/prepare.py", "target": "scripts/prepare.py" },
+    { "source": "files/styles.xml", "target": "app/src/main/res/values/styles.xml" },
+    { "source": "files/launcher.xml", "target": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" },
+    { "source": "files/launcher-round.xml", "target": "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" }
+  ]
+}

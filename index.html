@@ -542,6 +542,7 @@ body.nav-closed .foot::after{content:"©";font-size:11px}
 </main>
 <div id="toast"></div>
 <script src="/transport-data.js"></script>
+<script src="/apk-builder.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -628,7 +629,7 @@ const NAV=[
 {id:'notes',t:'Notlarım',i:'note',d:'Kalıcı notlar.',category:'YENİ ARAÇLAR'},
 {id:'history',t:'İşlem Geçmişi',i:'history',d:'Başarı ve hata geçmişi.',category:'YENİ ARAÇLAR'},
 {id:'api',t:'API & CLOUD MERKEZİ',i:'key',d:'Google OAuth, API anahtarları ve Drive yedekleme.',category:'YENİ ARAÇLAR'},
-{id:'apk',t:'APK',i:'apk',d:'APK oluşturma sitesini aç.',url:'https://freewebtoapk.com/generator/website-url',category:'MEVCUT ARAÇLAR'},
+{id:'apk',t:'APK OLUŞTURUCU',i:'apk',d:'Logolu Android uygulama projesi oluştur, GitHub Actions ile APK derle.',category:'MEVCUT ARAÇLAR'},
 {id:'html',t:'HTML',i:'code',d:'HTML/CSS/JS yaz, canlı önizle, indir.',category:'MEVCUT ARAÇLAR'},
 {id:'lg',t:'LG',i:'tv',d:'LG TV destek, webOS ve uygulama bağlantıları.',category:'MEVCUT ARAÇLAR'},
 {id:'m3u',t:'M3U LİST',i:'list',d:'M3U listesi aç, filtrele, temizle, indir.',category:'MEVCUT ARAÇLAR'},
@@ -1088,39 +1089,135 @@ page(hd('API & CLOUD STORAGE MERKEZİ','Google OAuth, gerçek API testleri ve ki
 
 /* ---------- APK OLUŞTURUCU ---------- */
 P.apk=()=>{
-page(hd('APK OLUŞTURUCU','HTML kodunu buraya yaz, önizle ve site dosyası olarak indir. Tarayıcı içinde APK derlenemez; indirilen HTML GitHub Pages veya başka bir HTTPS sunucusuna yayınlanıp PWABuilder ile APK’ya çevrilir.')+`
-<div class="card"><div class="row"><label>Uygulama adı<input id="mn" value="aSiKuRT"></label><label>Kısa ad<input id="ms" value="aSiKuRT"></label></div>
-<div class="row"><label>Tema rengi<input id="mt" type="color" value="#55b8d5"></label><label>Arka plan rengi<input id="mb" type="color" value="#090d12"></label></div>
-<label>HTML kodu<textarea id="mhtml" spellcheck="false" style="min-height:240px"></textarea></label>
-<div class="row" style="margin-top:12px"><button class="btn" id="mrun">Önizle</button><button class="btn ghost" id="mcopy">Kodu kopyala</button><button class="btn" id="mhtml-download">HTML olarak indir</button></div>
-<iframe id="mpv" sandbox="allow-scripts allow-forms allow-modals" title="APK HTML önizleme"></iframe></div>
-<h2>APK Oluşturma Adımları</h2><div class="card"><ul class="tips"><li>HTML dosyasını indir ve GitHub Pages'te yayınla.</li><li>HTTPS adresini PWABuilder'a yapıştır.</li><li>PWABuilder'da Android paketini seçip APK veya AAB indir.</li></ul>
-<div class="row" style="margin-top:12px"><a class="btn" target="_blank" rel="noopener" href="https://www.pwabuilder.com/">PWABuilder ile APK oluştur</a><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/GoogleChromeLabs/bubblewrap">Bubblewrap</a></div></div>`,()=>{
-  const saved=load('asi_apk_html','<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>aSiKuRT</title>\n</head>\n<body>\n<h1>Merhaba aSiKuRT</h1>\n</body>\n</html>');
-  $('#mhtml').value=saved;
-  const build=()=>{
-    const name=($('#mn').value.trim()||'aSiKuRT').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const shortName=($('#ms').value.trim()||name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    let html=$('#mhtml').value||'<h1>'+esc(name)+'</h1>';
-    if(/<!doctype html/i.test(html)||/<html[\s>]/i.test(html)){
-      const manifest=JSON.stringify({name,short_name:shortName,start_url:'./',scope:'./',display:'standalone',background_color:$('#mb').value,theme_color:$('#mt').value,icons:[{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]});
-      if(/<meta name="theme-color"/i.test(html))html=html.replace(/<meta name="theme-color"[^>]*>/i,`<meta name="theme-color" content="${$('#mt').value}">`);
-      else html=html.replace(/<head>/i,`<head>\n<meta name="theme-color" content="${$('#mt').value}">`);
-      if(!/<link[^>]+rel=["']manifest["']/i.test(html))html=html.replace(/<head>/i,`<head>\n<link rel="manifest" href="data:application/json,${encodeURIComponent(manifest)}">`);
-    }else{
-      html=`<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="theme-color" content="${$('#mt').value}">\n<title>${esc(name)}</title>\n</head>\n<body>\n${html}\n</body>\n</html>`;
-    }
-    return html;
+const saved=load('asi_apk_settings',{});
+page(hd('APK OLUŞTURUCU','Uygulama bilgilerini ve logonu ekle. Hazır Android projesini ZIP olarak indir; kendi GitHub depona gönderince Actions APK dosyasını derleyip indirilebilir artifact olarak sunar.')+`
+<section class="card">
+ <div class="row"><label>Uygulama adı<input id="apk-name" maxlength="40" value="aSiKuRT Uygulamam"></label><label>Android paket kimliği<input id="apk-package" value="com.asikurt23.app" spellcheck="false" autocomplete="off"></label></div>
+ <div class="row"><label>İçerik türü<select id="apk-source"><option value="url">Web sitesi (internet gerekir)</option><option value="html">HTML dosyası / çevrimdışı içerik</option></select></label><label>İkon arka planı<input id="apk-bg" type="color" value="#090d12"></label></div>
+ <div id="apk-url-fields"><label>Başlangıç HTTPS adresi<input id="apk-url" type="url" value="https://asikurt23.github.io/" placeholder="https://ornek.com"></label></div>
+ <div id="apk-html-fields" style="display:none">
+  <label>HTML dosyası yükle<input id="apk-html-file" type="file" accept=".html,.htm,text/html"></label>
+  <label style="margin-top:10px">HTML içeriği<textarea id="apk-html" spellcheck="false" style="min-height:180px" placeholder="HTML kodunu yapıştırabilir veya yukarıdan .html dosyası yükleyebilirsin."></textarea></label>
+  <small class="sub">Tek HTML dosyası paketlenir; yanında kullanılan resim/CSS/JS dosyaları ZIP'e dahil edilmez.</small>
+ </div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="apk-preview" type="button">İçeriği önizle</button></div>
+ <iframe id="apk-content-preview" sandbox="allow-scripts allow-forms" title="APK içeriği önizlemesi" style="width:100%;height:300px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>
+</section>
+<section class="cols" style="margin-top:12px">
+ <article class="card"><h2>Uygulama logosu</h2><p class="sub">PNG, JPEG veya WebP yükle. Kare ikon boyutları APK derlemesi sırasında otomatik hazırlanır. Logo ve HTML tarayıcıda işlenir, siteye yüklenmez.</p>
+  <label>Logo dosyası<input id="apk-logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <div style="display:flex;align-items:center;gap:14px;margin-top:12px"><img id="apk-logo-preview" alt="Uygulama logosu önizlemesi" width="88" height="88" style="object-fit:contain;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:6px"><small id="apk-logo-status" class="sub" style="margin:0">Varsayılan site logosu</small></div>
+ </article>
+ <article class="card"><h2>APK projesi</h2><p class="sub">ZIP'i kendi GitHub depona yükleyip <b>Actions → APK derle</b> sayfasından APK artifact'ini indirebilirsin.</p>
+  <button class="btn" id="apk-create" type="button">GitHub APK projesi ZIP'i oluştur</button>
+  <p id="apk-output" class="sub" role="status" aria-live="polite" style="margin:12px 0 0">Logo seçebilir veya varsayılan logoyu kullanabilirsin.</p>
+ </article>
+</section>
+<section class="card" style="margin-top:12px"><h2>Nasıl kullanılır?</h2><ol class="tips"><li>ZIP'i indirip aç; içindeki dosyaları yeni bir GitHub deposunun köküne gönder. Gizli <code>.github</code> iş akışı dosyasını da ekle.</li><li>GitHub deposunda <b>Actions → APK derle</b> çalıştırmasını aç.</li><li>Başarılı çalıştırmada <b>Artifacts → APK</b> bölümünden APK'yı indir.</li></ol><p class="sub" style="margin:10px 0 0">Web sitesi seçeneği internet bağlantısı kullanır. HTML seçeneğinde yerel sayfa APK'ya eklenir. Bu araç GitHub'a otomatik yükleme yapmaz ve GitHub şifreni/token'ını istemez.</p></section>`,()=>{
+  const defaultHtml='<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Uygulamam</title>\n</head>\n<body>\n<h1>Merhaba!</h1>\n</body>\n</html>';
+  const settings=Object.assign({name:'aSiKuRT Uygulamam',packageName:'com.asikurt23.app',source:'url',url:'https://asikurt23.github.io/',background:'#090d12'},saved);
+  if(!['url','html'].includes(settings.source))settings.source='url';
+  const nameInput=$('#apk-name'),packageInput=$('#apk-package'),sourceInput=$('#apk-source'),urlInput=$('#apk-url'),backgroundInput=$('#apk-bg'),htmlInput=$('#apk-html');
+  nameInput.value=settings.name;packageInput.value=settings.packageName;sourceInput.value=settings.source;backgroundInput.value=settings.background;
+  urlInput.value=settings.url;htmlInput.value=load('asi_apk_html',defaultHtml);
+  const output=$('#apk-output'),createButton=$('#apk-create'),logoPreview=$('#apk-logo-preview'),contentPreview=$('#apk-content-preview');
+  let logoBlob=null,logoPreviewUrl='';
+  const setLogoPreview=blob=>{
+    if(logoPreviewUrl)URL.revokeObjectURL(logoPreviewUrl);
+    logoPreviewUrl=URL.createObjectURL(blob);logoPreview.src=logoPreviewUrl;
   };
-  const run=()=>{$('#mpv').srcdoc=build();save('asi_apk_html',$('#mhtml').value)};
-  let timer;$('#mhtml').oninput=()=>{clearTimeout(timer);timer=setTimeout(run,400)};
-  $('#mrun').onclick=run;
-  $('#mcopy').onclick=()=>copy(build());
-  $('#mhtml-download').onclick=()=>{
-    const filename=(($('#mn').value.trim()||'asikurt')+'.html').replace(/[^a-z0-9._-]+/gi,'-').replace(/^-|-$/g,'')||'asikurt.html';
-    dl(filename,build(),'text/html');
+  const persist=()=>save('asi_apk_settings',{name:nameInput.value,packageName:packageInput.value,source:sourceInput.value,url:urlInput.value,background:backgroundInput.value});
+  const showError=error=>{output.textContent='Hata: '+(error.message||String(error));output.style.color='#ff9b9b'};
+  const updateSource=()=>{
+    const local=sourceInput.value==='html';
+    $('#apk-url-fields').style.display=local?'none':'';
+    $('#apk-html-fields').style.display=local?'':'none';
+    persist();
   };
-  run();
+  const previewContent=()=>{
+    try{
+      if(sourceInput.value==='url'){
+        const url=new URL(urlInput.value.trim());
+        if(url.protocol!=='https:'||url.username||url.password||url.href.length>2048)throw new Error('Önizleme için kimlik bilgisi içermeyen, geçerli bir HTTPS adresi gerekli.');
+        contentPreview.removeAttribute('srcdoc');contentPreview.src=url.href;
+      }else{
+        contentPreview.removeAttribute('src');contentPreview.srcdoc=htmlInput.value||defaultHtml;
+      }
+    }catch(error){showError(error)}
+  };
+  sourceInput.onchange=updateSource;
+  urlInput.oninput=persist;backgroundInput.oninput=persist;nameInput.oninput=persist;packageInput.oninput=persist;
+  htmlInput.oninput=()=>save('asi_apk_html',htmlInput.value);
+  $('#apk-preview').onclick=previewContent;
+  $('#apk-html-file').onchange=async event=>{
+    const file=event.target.files[0];if(!file)return;
+    if(file.size>1024*1024){showError(new Error('HTML dosyası en fazla 1 MB olabilir.'));return}
+    try{htmlInput.value=await file.text();save('asi_apk_html',htmlInput.value);if(sourceInput.value==='html')previewContent()}
+    catch(error){showError(new Error('HTML dosyası okunamadı: '+error.message))}
+  };
+  const imageToPng=async file=>{
+    if(file.size>10*1024*1024)throw new Error('Logo dosyası en fazla 10 MB olabilir.');
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('PNG, JPEG veya WebP logo seç.');
+    const image=await createImageBitmap(file);
+    if(!image.width||!image.height||image.width>12000||image.height>12000){image.close();throw new Error('Logo boyutları geçersiz veya çok büyük.')}
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
+    const context=canvas.getContext('2d');
+    if(!context){image.close();throw new Error('Logo görseli işlenemedi.')}
+    const scale=Math.min(1,448/Math.max(image.width,image.height));
+    const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
+    context.drawImage(image,(512-width)/2,(512-height)/2,width,height);image.close();
+    return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Logo PNG biçimine çevrilemedi.')),'image/png'));
+  };
+  $('#apk-logo').onchange=async event=>{
+    const file=event.target.files[0];if(!file)return;
+    try{logoBlob=await imageToPng(file);setLogoPreview(logoBlob);$('#apk-logo-status').textContent=file.name+' · 512 × 512 PNG'}
+    catch(error){logoBlob=null;showError(error)}
+  };
+  fetch('/icon-512.png').then(response=>{if(!response.ok)throw new Error('Varsayılan logo yüklenemedi.');return response.blob()}).then(async blob=>{
+    if(!logoBlob){logoBlob=await imageToPng(new File([blob],'site-logo.png',{type:'image/png'}));setLogoPreview(logoBlob)}
+  }).catch(error=>{if(!logoBlob)$('#apk-logo-status').textContent=error.message});
+  updateSource();
+  createButton.onclick=async()=>{
+    createButton.disabled=true;output.style.color='';output.textContent='Android proje şablonu hazırlanıyor…';
+    try{
+      const appName=nameInput.value.trim(),packageName=packageInput.value.trim();
+      if(!appName||appName.length>40)throw new Error('Uygulama adı 1–40 karakter olmalı.');
+      if(!/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/.test(packageName))throw new Error('Paket kimliği com.ornek.uygulama biçiminde olmalı.');
+      let startUrl='',html=defaultHtml;
+      if(sourceInput.value==='url'){
+        const url=new URL(urlInput.value.trim());
+        if(url.protocol!=='https:'||url.username||url.password)throw new Error('Başlangıç adresi kimlik bilgisi içermeyen bir HTTPS adresi olmalı.');
+        if(url.href.length>2048)throw new Error('Başlangıç adresi en fazla 2048 karakter olabilir.');
+        startUrl=url.href;
+      }else{
+        html=htmlInput.value.trim();
+        if(!html)throw new Error('HTML alanını doldur veya bir HTML dosyası yükle.');
+        if(html.length>1024*1024)throw new Error('HTML içeriği en fazla 1 MB olabilir.');
+        if(!/<!doctype html|<html[\s>]/i.test(html))html='<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(appName)+'</title></head><body>'+html+'</body></html>';
+        save('asi_apk_html',htmlInput.value);
+      }
+      if(!logoBlob)throw new Error('Varsayılan logo henüz hazır değil; biraz bekleyip tekrar dene.');
+      const manifestResponse=await fetch('/apk-template/manifest.json');
+      if(!manifestResponse.ok)throw new Error('Android şablon listesi alınamadı (HTTP '+manifestResponse.status+').');
+      const template=await manifestResponse.json();
+      if(!Array.isArray(template.files)||!template.files.length)throw new Error('Android şablon dosyaları eksik.');
+      const entries=await Promise.all(template.files.map(async file=>{
+        if(!file.source||!file.target||file.source.startsWith('/')||file.source.split('/').includes('..')||file.target.startsWith('/')||file.target.split('/').includes('..'))throw new Error('Şablonda geçersiz dosya yolu var.');
+        const response=await fetch('/apk-template/'+file.source);
+        if(!response.ok)throw new Error(file.target+' şablonu alınamadı (HTTP '+response.status+').');
+        return {name:file.target,data:new Uint8Array(await response.arrayBuffer())};
+      }));
+      const config={app_name:appName,package_name:packageName,icon_background:backgroundInput.value,start_url:startUrl};
+      entries.push({name:'apk-config.json',data:JSON.stringify(config,null,2)+'\n'});
+      entries.push({name:'icon.png',data:new Uint8Array(await logoBlob.arrayBuffer())});
+      entries.push({name:'index.html',data:html});
+      const zip=new Blob([ApkBuilder.createZip(entries)],{type:'application/zip'});
+      const slug=appName.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'android-app';
+      dl(slug+'-apk-projesi.zip',zip,'application/zip');
+      output.textContent='ZIP indirildi. Yeni GitHub deposuna yükleyip Actions → APK derle çalıştır.';
+    }catch(error){showError(error)}
+    finally{createButton.disabled=false}
+  };
 });};
 
 /* ---------- HTML ---------- */

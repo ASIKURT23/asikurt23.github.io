@@ -74,6 +74,13 @@ Hat ve durak verileri, sağlanan otobüs/raylı sistem dosyalarından referans m
 Bu veriler canlı resmi tarife değildir; resmî saatler için IETT, Metro İstanbul, Marmaray ve
 İBB Açık Veri bağlantıları gösterilir.
 
+## APK Oluşturucu
+
+APK Oluşturucu, uygulama adı, Android paket kimliği, başlangıç HTTPS adresi veya yerel HTML
+içeriği ve yüklenen logodan Actions ile APK derleyen bir Android proje ZIP'i hazırlar. ZIP
+kullanıcının kendi GitHub deposuna yüklenir; `Actions → APK derle` workflow'u APK'yı artifact
+olarak yayınlar. Site GitHub kimlik bilgisi istemez ve depoya otomatik dosya göndermez.
+
 ## Otobüs Saatleri
 
 [Otobüs Saatleri uygulaması](https://asikurt23.github.io/otobus/) İstanbul otobüs hatlarını,

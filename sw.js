@@ -1,4 +1,4 @@
-const C='asikurt-v39',F=['./','index.html','manifest.json','transport-data.js','icon-192.png','icon-512.png'];
+const C='asikurt-v40',F=['./','index.html','manifest.json','transport-data.js','icon-192.png','icon-512.png','apk-builder.js','apk-template/manifest.json','apk-template/files/gitignore.txt','apk-template/files/README.md','apk-template/files/build.gradle','apk-template/files/gradle.properties','apk-template/files/settings.gradle','apk-template/files/workflow.yml','apk-template/files/app-build.gradle','apk-template/files/AndroidManifest.xml','apk-template/files/MainActivity.java','apk-template/files/prepare.py','apk-template/files/styles.xml','apk-template/files/launcher.xml','apk-template/files/launcher-round.xml'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(C);
   await Promise.all(F.map(async path=>{
