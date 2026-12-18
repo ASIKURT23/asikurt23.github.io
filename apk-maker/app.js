@@ -456,8 +456,9 @@
       await downloadArtifact(buildId);
       setProgress(100, 'ready', ['prepare', 'check', 'build', 'verify', 'ready']);
       ui.state.textContent = 'Tamamlandı';
-      ui.success.textContent = 'APK hazır. İndirme bağlantısı aşağıda.';
       ui.download.hidden = false;
+      ui.success.textContent = 'APK hazır. İndirme başlatılıyor; başlamazsa aşağıdaki düğmeye bas.';
+      ui.download.click();
       if (latestRunUrl) { ui.runLink.href = latestRunUrl; ui.runLink.hidden = false; }
       saveHistory({ name: settings.appName, version: settings.versionName, date: new Date().toLocaleString('tr-TR'), status: 'Başarılı' });
     } catch (error) {
