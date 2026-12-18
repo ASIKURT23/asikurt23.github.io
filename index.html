@@ -617,6 +617,7 @@ speed:'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 14 4-5M7 19h10"/>'
 const HOME={id:'ana',t:'Ana Sayfa',i:'home',d:''};
 const NAV=[
 {id:'transport',t:'ULAŞIM MERKEZİ',i:'transport',d:'İstanbul toplu taşıma hat, durak ve hareket bilgileri.',category:'ULAŞIM MERKEZİ'},
+{id:'otobus',t:'OTOBÜS SAATLERİ',i:'transport',d:'İETT otobüs hatları, güzergahları ve sefer saatleri.',url:'otobus/',category:'ULAŞIM MERKEZİ'},
 {id:'favorites',t:'Favorilerim',i:'star',d:'Favori araçlarınız.',category:'ANA MENÜ'},
 {id:'recent',t:'Son Kullanılanlar',i:'clock',d:'Son kullanılan araçlar.',category:'ANA MENÜ'},
 {id:'files',t:'Dosya Merkezi',i:'folder',d:'Dosya ve klasör işlemleri.',category:'YENİ ARAÇLAR'},
@@ -989,6 +990,7 @@ page(hd('ULAŞIM MERKEZİ','İstanbul toplu taşıma hatları, durakları ve res
 <h2>İstanbul Haritası</h2>
 <iframe title="İstanbul haritası" style="width:100%;height:380px;border:1px solid var(--line);border-radius:10px" src="https://www.openstreetmap.org/export/embed.html?bbox=28.7%2C40.85%2C29.35%2C41.25&amp;layer=mapnik" loading="lazy"></iframe>
 <p class="sub" style="margin-top:10px">Not: Ek dosyalardaki veriler referans/özellikle tahmini tarifedir. Canlı sefer veya araç konumu onaylanmadıysa gösterilmez. Resmî saatler için bağlantılar esas alınmalıdır.</p>
+<h2>Otobüs Saatleri</h2><div class="row"><a class="btn" href="otobus/">Otobüs Saatleri Uygulamasını Aç</a></div>
 <h2>Resmî Kaynaklar</h2><div class="row"><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://iett.istanbul/">İETT</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.metro.istanbul/SeferDurumlari/SeferDetaylari">Metro İstanbul Sefer Detayları</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://marmaray.gov.tr/">Marmaray</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://data.ibb.gov.tr/">İBB Açık Veri</a></div>`,()=>{
  const favoriteKey='asi_transport_favorites';
  const favorites=load(favoriteKey,[]);

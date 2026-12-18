@@ -74,6 +74,12 @@ Hat ve durak verileri, sağlanan otobüs/raylı sistem dosyalarından referans m
 Bu veriler canlı resmi tarife değildir; resmî saatler için IETT, Metro İstanbul, Marmaray ve
 İBB Açık Veri bağlantıları gösterilir.
 
+## Otobüs Saatleri
+
+[Otobüs Saatleri uygulaması](https://asikurt23.github.io/otobus/) İstanbul otobüs hatlarını,
+güzergahları ve sefer saatlerini ayrı bir sayfa olarak sunar. GitHub Actions'taki
+`Saatleri güncelle` iş akışı her gün saatleri `saatler.json` dosyasına aktarır.
+
 Gerçek canlı API bağlantısı için `.env` dosyasında:
 
 ```env

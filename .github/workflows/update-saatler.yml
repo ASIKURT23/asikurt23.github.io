@@ -1,0 +1,31 @@
+name: Saatleri güncelle
+
+on:
+  schedule:
+    - cron: '30 2 * * *'     # her gün 05:30 (Türkiye saati)
+  workflow_dispatch:         # elle de çalıştırılabilir
+
+permissions:
+  contents: write
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: İETT'den saatleri çek
+        run: node scripts/fetch-iett.js
+      - name: Değişiklik varsa kaydet
+        run: |
+          if [ -n "$(git status --porcelain saatler.json)" ]; then
+            git config user.name "saat-bot"
+            git config user.email "saat-bot@users.noreply.github.com"
+            git add saatler.json
+            git commit -m "Saatler güncellendi"
+            git push
+          else
+            echo "Değişiklik yok."
+          fi

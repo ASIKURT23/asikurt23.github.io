@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="79 serisi otobüs hatları için sefer saatleri, güzergah durakları ve canlı seyir takibi.">
+<title>Otobüs Saatleri Takip Sistemi</title>
+<style>
+/* ==========================================================================
+   Otobüs Saatleri Takip Sistemi
+   ========================================================================== */
+
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f172a;
+  --accent: #38bdf8;
+  --brand: #dc2626;
+  --brand-dark: #b91c1c;
+  --green: #16a34a;
+  --green-bg: #dcfce7;
+  --green-border: #22c55e;
+  --amber: #d97706;
+  --amber-bg: #fef3c7;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.icon { width: 18px; height: 18px; flex: none; }
+
+/* ---------- Uygulama kabuğu ---------- */
+.app {
+  width: 100%;
+  max-width: 780px;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #fff;
+  padding: 18px 20px 20px;
+  text-align: center;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--brand); display: grid; place-items: center;
+}
+.brand-icon svg { width: 22px; height: 22px; color: #fff; }
+.brand-icon { width: 40px; height: 40px; background: none; border-radius: 0; }
+.brand-icon img { width: 40px; height: 40px; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.brand-text { font-weight: 700; letter-spacing: .02em; color: #e2e8f0; }
+.clock { font-size: 2.3rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.date { color: #94a3b8; font-size: .92rem; margin-top: 4px; }
+
+/* ---------- Seçim paneli ---------- */
+.panel {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.span-2 { grid-column: span 2; }
+.form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+label { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+select {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: #fff; color: var(--text); outline: none; width: 100%;
+}
+select:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, .2); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 10px; padding: 12px 16px;
+  font: inherit; font-weight: 700; cursor: pointer; transition: transform .1s, background .2s;
+}
+.btn:active { transform: scale(.98); }
+.btn:focus-visible, .icon-btn:focus-visible { outline: 3px solid rgba(56, 189, 248, .5); outline-offset: 2px; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-dark { background: var(--primary); color: #fff; padding: 9px 18px; }
+
+/* ---------- Özet çubuğu ---------- */
+.summary {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+  font-size: .9rem; color: var(--muted);
+}
+.summary b { color: var(--text); }
+
+/* ---------- Canlı seyir ---------- */
+.live { padding: 18px 20px 6px; }
+.section-title { font-size: .95rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+.live-list { display: flex; flex-direction: column; gap: 12px; }
+
+.live-item {
+  border: 1px solid var(--green-border); background: linear-gradient(180deg, #f0fdf4, #fff);
+  border-radius: var(--radius); padding: 14px 16px 12px;
+}
+.live-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.live-time { font-size: 1.15rem; font-weight: 800; color: #166534; font-variant-numeric: tabular-nums; }
+.live-badge { font-size: .78rem; font-weight: 700; background: var(--green-bg); color: #166534; padding: 4px 10px; border-radius: 999px; }
+
+.track { position: relative; height: 6px; background: #d1fae5; border-radius: 999px; margin: 0 14px 22px; }
+.track-fill { position: absolute; inset: 0 auto 0 0; background: var(--green); border-radius: 999px; transition: width 1s linear; }
+.bus-marker {
+  position: absolute; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center;
+  box-shadow: 0 3px 8px rgba(220, 38, 38, .45); transition: left 1s linear; z-index: 1;
+}
+.bus-marker svg { width: 18px; height: 18px; animation: bob .9s ease-in-out infinite; }
+.track-end { position: absolute; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--green); }
+.track-end.start { left: -7px; }
+.track-end.end { right: -7px; }
+
+.live-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; font-size: .85rem; color: var(--muted); }
+.live-meta b { color: var(--text); }
+
+/* ---------- Sefer tablosu ---------- */
+.schedule { padding: 18px 20px 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.dot-active { background: var(--brand); }
+.dot-upcoming { background: var(--green-border); }
+.dot-past { background: #cbd5e1; }
+
+.schedule-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  max-height: 420px; overflow-y: auto; padding: 2px 6px 2px 2px;
+}
+.time-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-variant-numeric: tabular-nums; color: #334155;
+}
+.card-row { display: flex; align-items: center; gap: 6px; }
+.card-bus { width: 16px; height: 16px; color: #94a3b8; }
+.card-time { font-weight: 700; font-size: 1.02rem; }
+.card-note { font-size: .65rem; font-weight: 800; background: var(--amber-bg); color: var(--amber); padding: 1px 6px; border-radius: 999px; }
+
+.time-card.upcoming { background: var(--green-bg); border-color: var(--green-border); color: #15803d; box-shadow: 0 4px 12px rgba(34, 197, 94, .15); }
+.time-card.upcoming .card-bus { color: var(--green); }
+.time-card.past { background: #f1f5f9; color: #94a3b8; }
+.time-card.past .card-bus { color: #cbd5e1; }
+
+.time-card.active {
+  grid-column: span 2; background: #fff1f2; border-color: #fda4af; color: #9f1239;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, .15);
+}
+.time-card.active .card-bus { color: var(--brand); animation: bob .9s ease-in-out infinite; }
+.card-track { position: relative; width: calc(100% - 16px); height: 4px; background: #fecdd3; border-radius: 999px; margin: 10px 8px 12px; }
+.card-track .track-fill { background: var(--brand); }
+.card-track .bus-marker { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.card-track .bus-marker svg { width: 13px; height: 13px; animation: none; }
+.card-stop { font-size: .72rem; font-weight: 600; text-align: center; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 24px 0; font-size: .95rem; }
+.note { margin-top: 14px; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Durak penceresi ---------- */
+.modal {
+  display: none; position: fixed; inset: 0; z-index: 1000; padding: 20px;
+  background: rgba(15, 23, 42, .55); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal.active { display: flex; }
+.modal-content {
+  background: #fff; width: 100%; max-width: 520px; max-height: 84vh; border-radius: 18px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .35);
+}
+.modal-header { padding: 14px 20px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.modal-title { font-weight: 800; }
+.modal-sub { font-size: .8rem; color: #94a3b8; margin-top: 2px; }
+.icon-btn { background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: 6px; }
+.modal-body { padding: 14px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 0; }
+.modal-footer { padding: 12px 20px; border-top: 1px solid var(--border); text-align: right; }
+
+.stop-item { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 8px 0 8px 0; position: relative; font-size: .88rem; }
+.stop-item::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.stop-item:first-child::before { top: 50%; }
+.stop-item:last-child::before { bottom: 50%; }
+.stop-marker { position: relative; z-index: 1; width: 26px; height: 26px; display: grid; place-items: center; }
+.stop-marker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #94a3b8; }
+.stop-marker svg { display: none; }
+.stop-name { font-weight: 600; min-width: 0; }
+.stop-name small { display: block; font-weight: 500; color: var(--muted); font-size: .74rem; }
+.stop-eta { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .82rem; color: var(--muted); }
+
+.stop-item.passed .stop-name, .stop-item.passed .stop-eta { color: #94a3b8; }
+.stop-item.passed .stop-marker::before { background: #94a3b8; border-color: #94a3b8; }
+.stop-item.passed::before { background: #cbd5e1; }
+.stop-item.current .stop-marker::before { display: none; }
+.stop-item.current .stop-marker svg {
+  display: block; width: 26px; height: 26px; padding: 4px; border-radius: 50%;
+  background: var(--brand); color: #fff; animation: bob .9s ease-in-out infinite;
+}
+.stop-item.current { background: #fff1f2; border-radius: 10px; margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
+.stop-item.current .stop-name, .stop-item.current .stop-eta { color: #9f1239; }
+
+/* ---------- Animasyonlar ---------- */
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .5); } 50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 600px) {
+  body { padding: 0; }
+  .app { border-radius: 0; box-shadow: none; }
+  .panel { grid-template-columns: 1fr; }
+  .span-2 { grid-column: span 1; }
+  .schedule-grid { grid-template-columns: repeat(3, 1fr); }
+  .time-card.active { grid-column: span 3; }
+  .live, .schedule, .summary { padding-left: 14px; padding-right: 14px; }
+}
+
+/* ==========================================================================
+   Animasyonlar
+   ========================================================================== */
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(28px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes flashText { 0% { background: #fde68a; box-shadow: 0 0 0 4px #fde68a; } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+@keyframes stripes { to { background-position: 17px 0; } }
+@keyframes roadMove { to { background-position: -30px 0; } }
+@keyframes speed { 0% { transform: translateX(0); opacity: .9; } 100% { transform: translateX(-7px); opacity: 0; } }
+@keyframes drive { from { left: -90px; } to { left: 100%; } }
+@keyframes cloud { from { left: -90px; } to { left: 105%; } }
+@keyframes glowGreen { 0%, 100% { box-shadow: 0 4px 12px rgba(34, 197, 94, .15); } 50% { box-shadow: 0 0 0 4px rgba(34, 197, 94, .22), 0 6px 16px rgba(34, 197, 94, .3); } }
+@keyframes glowRed { 0%, 100% { box-shadow: 0 4px 14px rgba(220, 38, 38, .15); } 50% { box-shadow: 0 0 0 4px rgba(220, 38, 38, .16), 0 6px 18px rgba(220, 38, 38, .28); } }
+@keyframes clockGlow { 0%, 100% { text-shadow: 0 0 0 rgba(56, 189, 248, 0); } 50% { text-shadow: 0 0 18px rgba(56, 189, 248, .55); } }
+@keyframes rowPulse { 0%, 100% { background: #fff1f2; } 50% { background: #ffe4e6; } }
+@keyframes pinBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } 70% { transform: translateY(1px); } }
+
+/* ---------- Yan görünüm otobüs ---------- */
+.bus-side { display: block; width: 100%; height: 100%; overflow: visible; }
+.bus-side .wheel { transform-box: fill-box; transform-origin: center; animation: spin .45s linear infinite; }
+
+/* ---------- Başlık sahnesi: bulutlar, yol, giden otobüs ---------- */
+.app-header { position: relative; overflow: hidden; padding-bottom: 62px; }
+.app-header > :not(.scene) { position: relative; z-index: 2; }
+.clock { animation: clockGlow 3.2s ease-in-out infinite; }
+.scene { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; z-index: 1; pointer-events: none; }
+.cloud { position: absolute; height: 11px; width: 44px; border-radius: 11px; background: rgba(255, 255, 255, .12); animation: cloud linear infinite; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+.cloud::before { width: 19px; height: 19px; left: 7px; top: -9px; }
+.cloud::after { width: 13px; height: 13px; left: 24px; top: -5px; }
+.cloud.c1 { top: 4px; animation-duration: 40s; }
+.cloud.c2 { top: 20px; animation-duration: 56s; animation-delay: -22s; transform: scale(.7); }
+.cloud.c3 { top: 8px; animation-duration: 66s; animation-delay: -45s; transform: scale(.55); }
+.road { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #0b1220; }
+.road::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px;
+  background: repeating-linear-gradient(90deg, #94a3b8 0 14px, transparent 14px 30px);
+  animation: roadMove .55s linear infinite;
+}
+.scene-bus { position: absolute; bottom: 7px; width: 66px; height: 39px; animation: drive 13s linear infinite, bob .6s ease-in-out infinite; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); }
+
+/* ---------- Canlı seyir: yol şeridi ve otobüs ---------- */
+.live:not([hidden]) { animation: fadeIn .4s ease; }
+.live-item { animation: slideUp .5s cubic-bezier(.2, .8, .2, 1) both; }
+.track { height: 12px; margin: 16px 14px 30px; background: #334155; border-radius: 999px; }
+.track::after {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .85) 0 8px, transparent 8px 18px);
+  animation: roadMove .6s linear infinite;
+}
+.track-fill {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0 6px, transparent 6px 12px), #16a34a;
+  background-size: 17px 17px; animation: stripes .8s linear infinite; opacity: .95;
+}
+.track-end { top: -1px; z-index: 2; }
+.bus-marker {
+  top: 50%; width: 46px; height: 27px; margin: -23px 0 0 -23px; border-radius: 0;
+  background: none; box-shadow: none; display: block; z-index: 3; filter: drop-shadow(0 3px 3px rgba(15, 23, 42, .35));
+}
+.bus-marker svg { width: 100%; height: 100%; animation: bob .7s ease-in-out infinite; }
+.bus-marker::before {
+  content: ""; position: absolute; right: 100%; top: 7px; width: 26px; height: 14px; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(71, 85, 105, .6)) right 0 / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent, rgba(71, 85, 105, .5)) right 6px / 70% 2px no-repeat,
+    linear-gradient(90deg, transparent, rgba(71, 85, 105, .55)) right 12px / 85% 2px no-repeat;
+  animation: speed .45s linear infinite;
+}
+.ripple { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #22c55e; pointer-events: none; z-index: 2; animation: ripple .9s ease-out forwards; }
+.m-cur.flash b { border-radius: 4px; animation: flashText 1s ease-out; }
+.live-badge.pop { animation: pop .5s ease; }
+.live-dot { animation: pulse 1.4s infinite; }
+
+/* ---------- Sefer kartları ---------- */
+.time-card { transition: transform .15s, box-shadow .15s; }
+.time-card:hover { transform: translateY(-2px); }
+.time-card.upcoming { animation: glowGreen 2.4s ease-in-out infinite; }
+.time-card.active { animation: glowRed 2s ease-in-out infinite; }
+.time-card.time-card.enter { animation: cardIn .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 24ms); }
+.time-card.active .card-bus { animation: bob .7s ease-in-out infinite; }
+.card-track { height: 9px; margin: 14px 10px 18px; background: #475569; }
+.card-track .track-fill { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0 6px, transparent 6px 12px), #ef4444; background-size: 17px 17px; }
+.card-track::after { top: 3.5px; height: 2px; }
+.card-track .bus-marker { width: 34px; height: 20px; margin: -17px 0 0 -17px; }
+.card-track .bus-marker svg { width: 100%; height: 100%; animation: bob .7s ease-in-out infinite; }
+.card-track .bus-marker::before { width: 18px; top: 5px; height: 10px; }
+
+/* ---------- Düğmeler ve seçimler ---------- */
+.btn { transition: transform .12s, background .2s, box-shadow .2s; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(220, 38, 38, .3); }
+.btn-primary:hover .icon { animation: pinBounce .6s ease; }
+select { transition: border-color .15s, box-shadow .15s; }
+.summary { animation: fadeIn .4s ease; }
+
+/* ---------- Duraklar penceresi ---------- */
+.modal.active { animation: fadeIn .2s ease; }
+.modal.active .modal-content { animation: modalIn .38s cubic-bezier(.2, .9, .3, 1.1); }
+.stop-item.current { animation: rowPulse 2s ease-in-out infinite; }
+.stop-item.current .stop-marker::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--brand); animation: ripple 1.4s ease-out infinite; }
+.stop-item.passed::before { background: linear-gradient(#94a3b8, #cbd5e1); }
+.stop-item.stop-item.enter { animation: slideRight .35s ease both; animation-delay: calc(var(--i, 0) * 32ms); }
+
+</style>
+</head>
+<body>
+
+<!-- İkon sprite'ı -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-bus" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4S4 2.5 4 6v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 11H6V6h12v5z"/>
+  </symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+  </symbol>
+</svg>
+
+<main class="app">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon"><img src="data:image/png;base64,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" alt="" width="40" height="40"></span>
+      <span class="brand-text">Otobüs Saatleri</span>
+    </div>
+    <div id="clock" class="clock" aria-live="off">00:00:00</div>
+    <div id="date" class="date">Yükleniyor…</div>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+  </header>
+
+  <section class="panel" aria-label="Hat seçimi">
+    <div class="form-group">
+      <label for="busSelect">Hat</label>
+      <select id="busSelect"></select>
+    </div>
+    <div class="form-group">
+      <label for="directionSelect">Yön</label>
+      <select id="directionSelect"></select>
+    </div>
+    <div class="form-group span-2">
+      <label for="daySelect">Gün tipi</label>
+      <select id="daySelect">
+        <option value="İş Günleri">İş Günleri</option>
+        <option value="Cumartesi">Cumartesi</option>
+        <option value="Pazar">Pazar</option>
+      </select>
+    </div>
+    <button class="btn btn-primary span-2" id="btnStops" type="button">
+      <svg class="icon"><use href="#icon-pin"/></svg> Geçtiği Duraklar
+    </button>
+  </section>
+
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <section class="live" id="liveSection" hidden>
+    <h2 class="section-title"><span class="live-dot"></span> Canlı Seyir</h2>
+    <div id="liveList" class="live-list"></div>
+  </section>
+
+  <section class="schedule">
+    <div class="legend">
+      <span><i class="dot dot-active"></i>Yolda</span>
+      <span><i class="dot dot-upcoming"></i>Sıradaki 3 sefer</span>
+      <span><i class="dot dot-past"></i>Tamamlandı</span>
+    </div>
+    <div class="schedule-grid" id="scheduleGrid"></div>
+    <p class="note">Otobüsün her durağı bir önceki duraktan <b id="noteInterval">1 dk</b> sonra geçtiği varsayılır. Saat yanındaki harfler (O, N, X, K, A) hat işletmesinin sefer notlarıdır.</p>
+    <p class="note" id="updInfo"></p>
+  </section>
+</main>
+
+<!-- Duraklar penceresi -->
+<div class="modal" id="stopsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <div id="modalTitle" class="modal-title">Güzergah Durakları</div>
+        <div id="modalSub" class="modal-sub"></div>
+      </div>
+      <button class="icon-btn" id="modalCloseX" type="button" aria-label="Kapat">&times;</button>
+    </div>
+    <div class="modal-body" id="modalStopsList"></div>
+    <div class="modal-footer">
+      <button class="btn btn-dark" id="modalCloseBtn" type="button">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * Otobüs hat, durak ve sefer verileri.
+ * Sefer saatlerindeki ek kodlar (O, N, X, K, A, (-1)) olduğu gibi korunur.
+ */
+// Hat Verileri (79B, 79C, 79E, 79F, 79G, 79K, 79KM, 79T, 79Y)
+const duraklar_79b = [
+    "1. KAYAŞEHİR - Başakşehir", "2. MERCAN SİTESİ - Başakşehir", "3. ELMAS SİTESİ - Başakşehir", "4. SEDEF SİTESİ - Başakşehir", "5. AKİK SİTESİ - Başakşehir",
+    "6. OLTU SİTESİ - Başakşehir", "7. MERKEZ KAYAŞEHİR - Başakşehir", "8. ZÜMRÜT SİTESİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir",
+    "11. FİRUZE SİTESİ - Başakşehir", "12. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "13. OPAL SİTESİ - Başakşehir", "14. KAYAŞEHİR POLİS MERKEZİ - Başakşehir",
+    "15. 15.BÖLGE - Başakşehir", "16. ULUBATLI HASAN CADDESİ - Başakşehir", "17. CADDE DÜKKANLARI - Başakşehir", "18. BULVAR İSTANBUL - Başakşehir",
+    "19. BAHÇETEPE 1 - Başakşehir", "20. ŞEHİR HASTANESİ-FİZİK TEDAVİ VE REHABİLİTASYON - Başakşehir", "21. ÜST YOL - Başakşehir",
+    "22. ADNAN MENDERES BULVARI - Başakşehir", "23. ONURKENT PARKI - Başakşehir", "24. BAŞAKŞEHİR NENE HATUN İLKOKULU - Başakşehir",
+    "25. FESLEĞEN SİTESİ - Başakşehir", "26. AKİF İNAN ANADOLU İMAM HATİP LİSESİ - Başakşehir", "27. A1 YOLU - Başakşehir", "28. ONURKENT - Başakşehir",
+    "29. A2 CADDESİ - Başakşehir", "30. BAYINDIRLIK SİTESİ - Başakşehir", "31. OYAK SİTESİ - Başakşehir", "32. SAFİR EVLERİ - Başakşehir", "33. SALACAK SİTESİ - Başakşehir",
+    "34. YEŞİLVADİ - Başakşehir", "35. METROKENT - Başakşehir", "36. KAVACIK SİTESİ - Başakşehir", "37. KANLICA SİTESİ - Başakşehir", "38. ENSAR CAMİİ - Başakşehir",
+    "39. MİSSTANBUL EVLERİ - Başakşehir", "40. ÇAMLICA EVLERİ - Başakşehir", "41. 9.CADDE - Başakşehir", "42. İSTİHDAM - Başakşehir", "43. ESKOOP - Başakşehir",
+    "44. BAĞCILAR GÜNGÖREN SANAYİ SİTESİ - Başakşehir", "45. ATATÜRK BULVARI - Başakşehir", "46. DOLAPDERE SANAYİ SİTESİ - Başakşehir",
+    "47. ORGANİZE SANAYİ SİTESİ - Başakşehir", "48. KÜLTÜR ÜNİVERSİTESİ - Bakırköy", "49. KULELİ - Bakırköy", "50. ŞİRİNEVLER - Bakırköy",
+    "51. ÇOCUK SİTESİ - Bakırköy", "52. DR.SADİ KONUK DEVLET HASTANESİ DURAĞI - Bakırköy", "53. İNCİRLİ - Bakırköy", "54. DİKİLİTAŞ - Bakırköy",
+    "55. KLİNİK - Bakırköy", "56. ŞEKEREVLER - Bakırköy", "57. YÜCETARLA - Bakırköy", "58. ZUHURATBABA - Bakırköy", "59. ZİRAAT ODASI - Bakırköy", "60. BAKIRKÖY - Bakırköy"
+];
+
+const duraklar_79c = [
+    "1. KAYAŞEHİR - Başakşehir", "2. MERCAN SİTESİ - Başakşehir", "3. ELMAS SİTESİ - Başakşehir", "4. SEDEF SİTESİ - Başakşehir", "5. AKİK SİTESİ - Başakşehir",
+    "6. OLTU SİTESİ - Başakşehir", "7. MERKEZ KAYAŞEHİR - Başakşehir", "8. ZÜMRÜT SİTESİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir",
+    "11. RUMELİLER SİTESİ - Başakşehir", "12. TEKSTİLKENT EVLERİ - Başakşehir", "13. ÇİMEN SOKAK - Başakşehir", "14. GÖKDEMİR CADDESİ - Başakşehir", "15. KAYABAŞI KİPTAŞ - Başakşehir",
+    "16. ONGÜN SOKAK - Başakşehir", "17. KAYABAŞI MAHALLESİ - Başakşehir", "18. KAYABAŞI CAMİİ - Başakşehir", "19. KAYABAŞI SAĞLIK OCAĞI - Başakşehir", "20. KAYABAŞI İSTİKLAL CADDESİ - Başakşehir",
+    "21. SU DEPOSU - Başakşehir", "22. ŞAMLAR - Başakşehir", "23. 30 AĞUSTOS CADDESİ - Başakşehir", "24. ŞAMLAR MUHTARLIĞI - Başakşehir", "25. 29 MAYIS CADDESİ - Başakşehir",
+    "26. ŞAMLAR DÖRTYOL - Başakşehir", "27. 19 KASIM CADDESİ - Başakşehir", "28. USLU - Başakşehir", "29. YEŞİL ÇAMLIK CAMİİ - Başakşehir", "30. PİKNİK ALANI-2 - Başakşehir",
+    "31. ÇAMLICA MAHALLESİ - Başakşehir", "32. DERE - Başakşehir", "33. PİKNİK ALANI-1 - Başakşehir", "34. ÇAMLITEPE - Başakşehir", "35. KAYABAŞI YOLU - Arnavutköy",
+    "36. FENERTEPE - Başakşehir", "37. FENERTEPE YOLU - Başakşehir", "38. SİNCANLAR - Başakşehir", "39. ARNAVUTKÖY YOLU - Başakşehir", "40. TEPE ÜSTÜ - Sultangazi",
+    "41. HABİPLER - Sultangazi", "42. HABİPLER MAHALLESİ - Sultangazi", "43. İSFALT - Esenler", "44. MESCİD-İ SELAM CAMİİ - Sultangazi", "45. MESCİD-İ SELAM - Sultangazi",
+    "46. MALKOÇOĞLU - Sultangazi", "47. AKŞEMSETTİN CAMİİ - Sultangazi", "48. 141.SOKAK - Sultangazi", "49. 1.CEBECİ CADDESİ - Sultangazi", "50. CEBECİ MUHTARLIĞI - Sultangazi",
+    "51. HUZUR - Sultangazi", "52. CEBECİ MAHALLESİ - Sultangazi", "53. CEBECİ KÖYÜ YOLU - Sultangazi", "54. CEBECİ PERONLAR - Sultangazi"
+];
+
+const duraklar_79e_gidis = [
+    "1. KAYABAŞI KİPTAŞ PERON - Başakşehir", "2. ONGÜN SOKAK - Başakşehir", "3. KAYAŞEHİR - Başakşehir", "4. MERCAN SİTESİ - Başakşehir", "5. ELMAS SİTESİ - Başakşehir",
+    "6. SEDEF SİTESİ - Başakşehir", "7. AKİK SİTESİ - Başakşehir", "8. OLTU SİTESİ - Başakşehir", "9. MERKEZ KAYAŞEHİR - Başakşehir", "10. ZÜMRÜT SİTESİ - Başakşehir",
+    "11. OPAL SİTESİ - Başakşehir", "12. YAKUT SİTESİ - Başakşehir", "13. FİRUZE SİTESİ - Başakşehir", "14. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "15. OPAL SİTESİ - Başakşehir",
+    "16. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "17. 15.BÖLGE - Başakşehir", "18. ULUBATLI HASAN CADDESİ - Başakşehir", "19. CADDE DÜKKANLARI - Başakşehir", "20. BULVAR İSTANBUL - Başakşehir",
+    "21. BAHÇETEPE 1 - Başakşehir", "22. ŞEHİR HASTANESİ-FİZİK TEDAVİ VE REHABİLİTASYON - Başakşehir", "23. ÜST YOL - Başakşehir", "24. ADNAN MENDERES BULVARI - Başakşehir", "25. ONURKENT PARKI - Başakşehir",
+    "26. BAŞAKŞEHİR NENE HATUN İLKOKULU - Başakşehir", "27. FESLEĞEN SİTESİ - Başakşehir", "28. AKİF İNAN ANADOLU İMAM HATİP LİSESİ - Başakşehir", "29. A1 YOLU - Başakşehir", "30. ONURKENT - Başakşehir",
+    "31. BAŞAKŞEHİR MAHALLESİ MUHTARLIĞI - Başakşehir", "32. BAŞAKŞEHİR 1.ETAP CAMİİ - Başakşehir", "33. BAŞAKŞEHİR BULVARI - Başakşehir", "34. CAHİT ZARİFOĞLU İLKOKULU - Başakşehir", "35. DÖRTYOL - Başakşehir",
+    "36. TÜMSAN - Başakşehir", "37. DÖKÜMCÜLER SİTESİ - Başakşehir", "38. 9.CADDE - Başakşehir", "39. İSTİHDAM - Başakşehir", "40. ESKOOP - Başakşehir",
+    "41. BAĞCILAR GÜNGÖREN SANAYİ SİTESİ - Başakşehir", "42. ATATÜRK BULVARI - Başakşehir", "43. DOLAPDERE SANAYİ SİTESİ - Başakşehir", "44. ORGANİZE SANAYİ SİTESİ - Başakşehir", "45. MEDİPOL ÜNİVERSİTESİ HASTANESİ - Bağcılar",
+    "46. FATİH MAHALLESİ YANYOL - Bağcılar", "47. KEMALPAŞA MAHALLESİ - Bağcılar", "48. YÜZYIL KÖPRÜSÜ - Bağcılar", "49. TUNA MAHALLESİ - Esenler", "50. MEHMET AKİF ERSOY CADDESİ - Esenler",
+    "51. BİRLİK MAHALLESİ - Esenler", "52. KAZIM KARABEKİR MAHALLESİ - Esenler", "53. TOPKAPI ALT GEÇİT - Fatih", "54. MİLLET CADDESİ - Zeytinburnu", "55. PAZARTEKKE - Fatih",
+    "56. İSTANBUL TIP FAKÜLTESİ - Fatih", "57. ÇAPA - Fatih", "58. FINDIKZADE - Fatih", "59. HASEKİ - Fatih", "60. YUSUFPAŞA - Fatih",
+    "61. PERTEVNİYAL VALİDE SULTAN - Fatih", "62. İSTANBUL BÜYÜKŞEHİR BELEDİYESİ - Fatih", "63. VEFA - Fatih", "64. UNKAPANI - Fatih", "65. AZAPKAPI-HALİÇ METRO - Beyoğlu",
+    "66. PERŞEMBE PAZARI - Beyoğlu", "67. KARAKÖY - Beyoğlu", "68. EMİNÖNÜ - Fatih", "69. EMİNÖNÜ - Fatih"
+];
+
+const duraklar_79f = [
+    "1. KAYAŞEHİR - Başakşehir", "2. MERCAN SİTESİ - Başakşehir", "3. ELMAS SİTESİ - Başakşehir", "4. SEDEF SİTESİ - Başakşehir", "5. AKİK SİTESİ - Başakşehir",
+    "6. OLTU SİTESİ - Başakşehir", "7. MERKEZ KAYAŞEHİR - Başakşehir", "8. ZÜMRÜT SİTESİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir",
+    "11. FİRUZE SİTESİ - Başakşehir", "12. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "13. OPAL SİTESİ - Başakşehir", "14. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "15. 15.BÖLGE - Başakşehir",
+    "16. KAYAŞEHİR MİLLET BAHÇESİ - Başakşehir", "17. BAŞAKŞEHİR EVLERİ - Başakşehir", "18. EVLİYA ÇELEBİ CADDESİ - Başakşehir", "19. BAŞAKŞEHİR BELEDİYESİ - Başakşehir", "20. CELALETTİN ÖKTEN KIZ ANADOLU İMAM HATİP LİSESİ - Başakşehir",
+    "21. HAYME ANA MESLEKİ VE TEKNİK ANADOLU LİSESİ - Başakşehir", "22. TURGUT ÖZAL İMAM HATİP ORTAOKULU - Başakşehir", "23. 17.BÖLGE - ŞEHİT HAKAN TAŞAN - Başakşehir", "24. 24.BÖLGE - Başakşehir", "25. 14.BÖLGE - Başakşehir",
+    "26. TOKİ OSMANGAZİ İLKOKULU - Başakşehir", "27. 13.BÖLGE - Başakşehir", "28. TOKİ FENERTEPE ORTAOKULU - Başakşehir", "29. 11.BÖLGE - Başakşehir", "30. FENERTEPE YOLU - Başakşehir",
+    "31. SİNCANLAR - Başakşehir", "32. ARNAVUTKÖY YOLU - Başakşehir", "33. TEPE ÜSTÜ - Sultangazi", "34. HABİPLER - Sultangazi", "35. HABİPLER MAHALLESİ - Sultangazi",
+    "36. İSFALT - Esenler", "37. MESCİD-İ SELAM CAMİİ - Sultangazi", "38. MESCİD-İ SELAM - Sultangazi", "39. MALKOÇOĞLU - Sultangazi", "40. ŞEHİT FURKAN DOĞAN İMAM HATİP ORTAOKULU - Esenler",
+    "41. İSTOÇ 41.ADA - Bağcılar", "42. İSTOÇ 8.ADA - Bağcılar", "43. İSTOÇ 23.ADA - Bağcılar", "44. İSTOÇ ÇEVREYOLU - Bağcılar", "45. ORGANİZE SANAYİ SİTESİ 1 - Başakşehir",
+    "46. ORGANİZE SANAYİ SİTESİ - Başakşehir", "47. ALIŞVERİŞ MERKEZİ - Bahçelievler", "48. İHLAS EVLERİ - Bahçelievler", "49. ALTINYILDIZ İLKOKULU - Bahçelievler", "50. 29 EKİM CADDESİ - Bahçelievler",
+    "51. YENİBOSNA KÖYALTI - Bahçelievler", "52. YOLBAKIM 2.BÖLGE - Bahçelievler", "53. ZEYTİN DALI SOKAK - Bahçelievler", "54. TEDAŞ - Bahçelievler", "55. KULELİ - Bahçelievler",
+    "56. YENİBOSNA METRO - Bakırköy", "57. YENİBOSNA METRO - Bakırköy"
+];
+
+const duraklar_79g = [
+    "1. KAYAŞEHİR - Başakşehir", "2. MERCAN SİTESİ - Başakşehir", "3. ELMAS SİTESİ - Başakşehir", "4. SEDEF SİTESİ - Başakşehir", "5. AKİK SİTESİ - Başakşehir",
+    "6. OLTU SİTESİ - Başakşehir", "7. MERKEZ KAYAŞEHİR - Başakşehir", "8. ZÜMRÜT SİTESİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir",
+    "11. RUMELİLER SİTESİ - Başakşehir", "12. TEKSTİLKENT EVLERİ - Başakşehir", "13. ÇİMEN SOKAK - Başakşehir", "14. SON EVLER - Başakşehir", "15. GERGER SOKAK - Başakşehir",
+    "16. KURUTOPRAK - Başakşehir", "17. MAHMUT ŞEVKET ZIRH İLKOKULU - Başakşehir", "18. GÜL SOKAK - Başakşehir", "19. PAZAR YOLU - Başakşehir", "20. GÜVERCİNTEPE - Başakşehir",
+    "21. BAYRAMTEPE - Başakşehir", "22. TEPE ÜSTÜ - Başakşehir", "23. GÖKTEPE - Başakşehir", "24. SU DEPOSU - Başakşehir", "25. OSMANLI CADDESİ - Başakşehir",
+    "26. BAYRAMTEPE YOLU - Başakşehir", "27. ŞEHİT HAKİ ARAS - Başakşehir", "28. ALTINŞEHİR İLKOKULU - Küçükçekmece", "29. KÜÇÜKÇEKMECE GÖLÜ - Küçükçekmece", "30. KURUÇEŞME - Küçükçekmece",
+    "31. ŞEN SOKAK - Küçükçekmece", "32. İSTANBUL CADDESİ - Küçükçekmece", "33. YARIMBURGAZ - Küçükçekmece", "34. YARIMBURGAZ CAMİİ - Küçükçekmece", "35. NÜKLEER ARAŞTIRMA MERKEZİ - Küçükçekmece",
+    "36. KONUT BİRLİK - Küçükçekmece", "37. KONUTBİRLİK EHLİBEYT CAMİİ - Küçükçekmece", "38. YENİDOĞAN - Küçükçekmece", "39. ŞEHİT MÜNÜR ALKAN - Küçükçekmece", "40. MEHMET AKİF ERSOY EĞİTİM VE ARAŞTIRMA HASTANESİ - Küçükçekmece",
+    "41. AVRUPA KONUTLARI 3 - Küçükçekmece", "42. HALKALI POLİS MERKEZİ - Küçükçekmece", "43. HALKALI PARK - Küçükçekmece", "44. MEHMET AKİF ERSOY ÇOK PROGRAMLI ANADOLU LİSESİ - Küçükçekmece", "45. ORKİDE - Küçükçekmece",
+    "46. SİTELER - Küçükçekmece", "47. AŞURA MEYDANI - Küçükçekmece", "48. HALKALI BORSA İSTANBUL ÇOK PROGRAMLI ANADOLU LİSESİ - Küçükçekmece", "49. FATİH CADDESİ - Küçükçekmece", "50. ALIŞVERİŞ MERKEZİ - Bahçelievler",
+    "51. İHLAS EVLERİ - Bahçelievler", "52. ALTINYILDIZ İLKOKULU - Bahçelievler", "53. 29 EKİM CADDESİ - Bahçelievler", "54. YENİBOSNA KÖYALTI - Bahçelievler", "55. YOLBAKIM 2.BÖLGE - Bahçelievler",
+    "56. ZEYTİN DALI SOKAK - Bahçelievler", "57. TEDAŞ - Bahçelievler", "58. KULELİ - Bahçelievler", "59. YENİBOSNA METRO - Bakırköy", "60. ŞİRİNEVLER - Bakırköy",
+    "61. ÇOCUK SİTESİ - Bakırköy", "62. DR.SADİ KONUK DEVLET HASTANESİ DURAĞI - Bakırköy", "63. İNCİRLİ (E-5) - Bakırköy", "64. İNCİRLİ METROBÜS - Bakırköy", "65. İNCİRLİ METROBÜS METRO AKTARMA - Bakırköy",
+    "66. BAKIRKÖY ADLİYESİ - Bakırköy", "67. İBB BAKIRKÖY - Bakırköy", "68. ZEYTİNBURNU - Bakırköy"
+];
+
+const duraklar_79k = [
+    "1. KAYAŞEHİR - Başakşehir", "2. MERCAN SİTESİ - Başakşehir", "3. ELMAS SİTESİ - Başakşehir", "4. SEDEF SİTESİ - Başakşehir", "5. AKİK SİTESİ - Başakşehir",
+    "6. OLTU SİTESİ - Başakşehir", "7. MERKEZ KAYAŞEHİR - Başakşehir", "8. ZÜMRÜT SİTESİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir",
+    "11. FİRUZE SİTESİ - Başakşehir", "12. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "13. OPAL SİTESİ - Başakşehir", "14. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "15. 15.BÖLGE - Başakşehir",
+    "16. ULUBATLI HASAN CADDESİ - Başakşehir", "17. CADDE DÜKKANLARI - Başakşehir", "18. BULVAR İSTANBUL - Başakşehir", "19. BAHÇETEPE 1 - Başakşehir", "20. ŞEHİR HASTANESİ-FİZİK TEDAVİ VE REHABİLİTASYON - Başakşehir",
+    "21. ŞEHİR HASTANESİ-ÇOCUK VE GENEL - Başakşehir", "22. ŞEHİR HASTANESİ-NÖROLOJİ VE ORTOPEDİ - Başakşehir", "23. ŞEHİR HASTANESİ-ONKOLOJİ RUH SAĞLIĞI VE HASTALIKLARI - Başakşehir", "24. ŞEHİR HASTANESİ-KADIN DOĞUM VE KALP DAMAR HASTALIKLARI - Başakşehir", "25. BAHÇETEPE 2 - Başakşehir",
+    "26. NİDAPARK - Başakşehir", "27. MAVERA SİTESİ - Başakşehir", "28. STAD YOLU - Başakşehir", "29. OLİMPİYAT STADI - Başakşehir", "30. TEMA HASTANESİ - Küçükçekmece",
+    "31. KÜÇÜKÇEKMECE TEM YOL - Küçükçekmece", "32. İMSAN SANAYİ SİTESİ - Küçükçekmece", "33. İETT İKİTELLİ GARAJI - Küçükçekmece", "34. ATATÜRK MAHALLESİ - Küçükçekmece", "35. 1.ETAP KONUTLARI - Küçükçekmece",
+    "36. ŞEHİT SERDAR GÖKBAYRAK - Küçükçekmece", "37. ALIŞVERİŞ MERKEZİ - Bahçelievler", "38. İHLAS EVLERİ - Bahçelievler", "39. ALTINYILDIZ İLKOKULU - Bahçelievler", "40. 29 EKİM CADDESİ - Bahçelievler",
+    "41. YENİBOSNA KÖYALTI - Bahçelievler", "42. YOLBAKIM 2.BÖLGE - Bahçelievler", "43. ZEYTİN DALI SOKAK - Bahçelievler", "44. TEDAŞ - Bahçelievler", "45. KULELİ - Bahçelievler",
+    "46. YENİBOSNA METRO - Bakırköy", "47. YENİBOSNA METRO - Bakırköy"
+];
+
+const duraklar_79km = [
+    "1. KAYAŞEHİR - Başakşehir", "2. MERCAN SİTESİ - Başakşehir", "3. ELMAS SİTESİ - Başakşehir", "4. SEDEF SİTESİ - Başakşehir", "5. AKİK SİTESİ - Başakşehir",
+    "6. OLTU SİTESİ - Başakşehir", "7. MERKEZ KAYAŞEHİR - Başakşehir", "8. ZÜMRÜT SİTESİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir",
+    "11. FİRUZE SİTESİ - Başakşehir", "12. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "13. OPAL SİTESİ - Başakşehir", "14. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "15. 15.BÖLGE - Başakşehir",
+    "16. KAYAŞEHİR MİLLET BAHÇESİ - Başakşehir", "17. BAŞAKŞEHİR EVLERİ - Başakşehir", "18. EVLİYA ÇELEBİ CADDESİ - Başakşehir", "19. BAŞAKŞEHİR BELEDİYESİ - Başakşehir", "20. CELALETTİN ÖKTEN KIZ ANADOLU İMAM HATİP LİSESİ - Başakşehir",
+    "21. HAYME ANA MESLEKİ VE TEKNİK ANADOLU LİSESİ - Başakşehir", "22. TURGUT ÖZAL İMAM HATİP ORTAOKULU - Başakşehir", "23. 17.BÖLGE - ŞEHİT HAKAN TAŞAN - Başakşehir", "24. 24.BÖLGE - Başakşehir", "25. 14.BÖLGE - Başakşehir",
+    "26. TOKİ OSMANGAZİ İLKOKULU - Başakşehir", "27. 13.BÖLGE - Başakşehir", "28. TOKİ FENERTEPE ORTAOKULU - Başakşehir", "29. 11.BÖLGE - Başakşehir", "30. FENERTEPE YOLU - Başakşehir",
+    "31. SİNCANLAR - Başakşehir", "32. ARNAVUTKÖY YOLU - Başakşehir", "33. TEPE ÜSTÜ - Sultangazi", "34. HABİPLER - Sultangazi", "35. HABİPLER MAHALLESİ - Sultangazi",
+    "36. İSFALT - Esenler", "37. MESCİD-İ SELAM CAMİİ - Sultangazi", "38. MESCİD-İ SELAM - Sultangazi", "39. MALKOÇOĞLU - Sultangazi", "40. BAŞTABYA - Esenler",
+    "41. CUMHURİYET MAHALLESİ - Esenler", "42. NURTEPE-VİYADÜK - Eyüpsultan", "43. OKMEYDANI - Şişli", "44. DARÜLACEZE - Şişli", "45. ÇAĞLAYAN YOLU - Şişli",
+    "46. MECİDİYEKÖY METROBÜS - Şişli"
+];
+
+const duraklar_79t = [
+    "1. KAYABAŞI KİPTAŞ PERON - Başakşehir", "2. ONGÜN SOKAK - Başakşehir", "3. KAYAŞEHİR - Başakşehir", "4. MERCAN SİTESİ - Başakşehir", "5. ELMAS SİTESİ - Başakşehir",
+    "6. SEDEF SİTESİ - Başakşehir", "7. AKİK SİTESİ - Başakşehir", "8. OLTU SİTESİ - Başakşehir", "9. MERKEZ KAYAŞEHİR - Başakşehir", "10. ZÜMRÜT SİTESİ - Başakşehir",
+    "11. OPAL SİTESİ - Başakşehir", "12. YAKUT SİTESİ - Başakşehir", "13. FİRUZE SİTESİ - Başakşehir", "14. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "15. OPAL SİTESİ - Başakşehir",
+    "16. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "17. 15.BÖLGE - Başakşehir", "18. ULUBATLI HASAN CADDESİ - Başakşehir", "19. CADDE DÜKKANLARI - Başakşehir", "20. BULVAR İSTANBUL - Başakşehir",
+    "21. BAHÇETEPE 1 - Başakşehir", "22. ŞEHİR HASTANESİ-FİZİK TEDAVİ VE REHABİLİTASYON - Başakşehir", "23. ÜST YOL - Başakşehir", "24. ADNAN MENDERES BULVARI - Başakşehir", "25. ONURKENT PARKI - Başakşehir",
+    "26. BAŞAKŞEHİR NENE HATUN İLKOKULU - Başakşehir", "27. FESLEĞEN SİTESİ - Başakşehir", "28. AKİF İNAN ANADOLU İMAM HATİP LİSESİ - Başakşehir", "29. A1 YOLU - Başakşehir", "30. ONURKENT - Başakşehir",
+    "31. A2 CADDESİ - Başakşehir", "32. KANUNİ SULTAN SÜLEYMAN CADDESİ - Başakşehir", "33. BAŞAKŞEHİR POLİS MERKEZİ - Başakşehir", "34. KAVACIK SİTESİ - Başakşehir", "35. KANLICA SİTESİ - Başakşehir",
+    "36. ENSAR CAMİİ - Başakşehir", "37. MİSSTANBUL EVLERİ - Başakşehir", "38. ÇAMLICA EVLERİ - Başakşehir", "39. 9.CADDE - Başakşehir", "40. İSTİHDAM - Başakşehir",
+    "41. ESKOOP - Başakşehir", "42. BAĞCILAR GÜNGÖREN SANAYİ SİTESİ - Başakşehir", "43. ATATÜRK BULVARI - Başakşehir", "44. DOLAPDERE SANAYİ SİTESİ - Başakşehir", "45. ORGANİZE SANAYİ SİTESİ - Başakşehir",
+    "46. ULUBATLI - Fatih", "47. BEZMİALEM VAKIF ÜNİVERSİTESİ - Fatih", "48. İSTANBUL EMNİYET MÜDÜRLÜĞÜ - Fatih", "49. OĞUZHAN - Fatih", "50. İSKENDERPAŞA - Fatih",
+    "51. AKSARAY - Fatih", "52. PERTEVNİYAL VALİDE SULTAN - Fatih", "53. İSTANBUL BÜYÜKŞEHİR BELEDİYESİ - Fatih", "54. VEFA - Fatih", "55. UNKAPANI - Fatih",
+    "56. ŞİŞHANE2 - Beyoğlu", "57. TEPEBAŞI - Beyoğlu", "58. ÖMER HAYYAM - Beyoğlu", "59. TARLABAŞI - Beyoğlu", "60. TAKSİM TÜNEL - Beyoğlu",
+    "61. GÜMÜŞSUYU PERON - Beyoğlu"
+];
+
+const duraklar_79y = [
+    "1. KAYABAŞI KİPTAŞ PERON - Başakşehir", "2. ONGÜN SOKAK - Başakşehir", "3. KAYAŞEHİR - Başakşehir", "4. MERCAN SİTESİ - Başakşehir", "5. ELMAS SİTESİ - Başakşehir",
+    "6. SEDEF SİTESİ - Başakşehir", "7. AKİK SİTESİ - Başakşehir", "8. OLTU SİTESİ - Başakşehir", "9. MERKEZ KAYAŞEHİR - Başakşehir", "10. ZÜMRÜT SİTESİ - Başakşehir",
+    "11. OPAL SİTESİ - Başakşehir", "12. YAKUT SİTESİ - Başakşehir", "13. RUMELİLER SİTESİ - Başakşehir", "14. TEKSTİLKENT EVLERİ - Başakşehir", "15. ÇİMEN SOKAK - Başakşehir",
+    "16. SON EVLER - Başakşehir", "17. GERGER SOKAK - Başakşehir", "18. KURUTOPRAK - Başakşehir", "19. MAHMUT ŞEVKET ZIRH İLKOKULU - Başakşehir", "20. GÜL SOKAK - Başakşehir",
+    "21. PAZAR YOLU - Başakşehir", "22. GÜVERCİNTEPE - Başakşehir", "23. BAYRAMTEPE - Başakşehir", "24. TEPE ÜSTÜ - Başakşehir", "25. GÖKTEPE - Başakşehir",
+    "26. SU DEPOSU - Başakşehir", "27. OSMANLI CADDESİ - Başakşehir", "28. BAYRAMTEPE YOLU - Başakşehir", "29. ŞEHİT HAKİ ARAS - Başakşehir", "30. YARIMBURGAZ YOLU - Küçükçekmece",
+    "31. YARIMBURGAZ MAHALLESİ - Küçükçekmece", "32. FIRIN - Küçükçekmece", "33. CUMHURİYET CADDESİ - Küçükçekmece", "34. YENİYOL - Küçükçekmece", "35. SERALAR - Küçükçekmece",
+    "36. FATİH CADDESİ - Küçükçekmece", "37. NÜKLEER ARAŞTIRMA MERKEZİ - Küçükçekmece", "38. KONUT BİRLİK - Küçükçekmece", "39. KONUTBİRLİK EHLİBEYT CAMİİ - Küçükçekmece", "40. YENİDOĞAN - Küçükçekmece",
+    "41. BEZİRGANBAHÇE İLKOKULU - Küçükçekmece", "42. BEZİRGANBAHÇE - Küçükçekmece", "43. TOKİ KONUTLARI - Küçükçekmece", "44. BEZİRGANBAHÇE TOKİ - Küçükçekmece", "45. GÖL KONUTLARI - Küçükçekmece",
+    "46. HALKALI İSTASYON CADDESİ - Küçükçekmece", "47. HALKALI MARMARAY - Küçükçekmece", "48. GÜMRÜK - Küçükçekmece", "49. MENEKŞE - Küçükçekmece", "50. PAPATYA - Küçükçekmece",
+    "51. KANARYA MEZARLIĞI - Küçükçekmece", "52. HUZUR CADDESİ - Küçükçekmece", "53. PAZARYOLU - Küçükçekmece", "54. KİPTAŞ KONUTLARI - Küçükçekmece", "55. BORU SANAYİ - Küçükçekmece",
+    "56. FEVZİ ÇAKMAK MEYDANI - Küçükçekmece", "57. SEFAKÖY MERKEZ - Küçükçekmece", "58. AREL ÜNİVERSİTESİ - Küçükçekmece", "59. KÜÇÜKÇEKMECE NİKAH SARAYI - Bakırköy", "60. FİDANLIK - Bakırköy",
+    "61. KÜLTÜR ÜNİVERSİTESİ - Bakırköy", "62. KULELİ - Bakırköy", "63. YENİBOSNA METRO - Bakırköy"
+];
+
+const BUS_DATA = {
+    "79B": {
+        "hat_adi": "Kayaşehir - Bakırköy",
+        "yonler": {
+            "Kayaşehir Kalkış": { "duraklar": duraklar_79b, "İş Günleri": ["06:00", "06:30", "07:00", "07:30 O", "08:00", "08:30", "09:00", "09:30", "10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00", "14:30", "14:40", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:15", "22:00"], "Cumartesi": ["06:00", "06:35", "07:10", "07:40", "08:00", "08:30", "09:15", "10:10", "10:30", "11:10", "11:40", "12:10", "13:00", "13:40", "14:30", "15:10", "16:00", "17:00", "17:40", "18:20", "19:00", "19:40", "20:30", "21:20", "22:00"], "Pazar": ["06:00", "07:00", "08:00", "09:00", "10:10", "11:20", "12:20", "13:20", "14:20", "15:30", "16:40", "17:50", "19:00", "20:20", "21:40"] },
+            "Bakırköy Dönüş": { "duraklar": [...duraklar_79b].reverse(), "İş Günleri": ["06:10", "06:30", "06:45", "08:20 N", "08:40", "15:20", "22:50", "23:20"], "Cumartesi": ["13:30", "14:00", "15:00", "16:10", "23:20"], "Pazar": ["13:50", "14:50", "15:50", "23:00"] }
+        }
+    },
+    "79C": {
+        "hat_adi": "Kayaşehir - Cebeci Peronlar",
+        "yonler": {
+            "Kayaşehir Kalkış": { "duraklar": duraklar_79c, "İş Günleri": ["06:00", "07:00", "08:30", "09:40", "11:40", "13:00", "14:40", "15:50", "17:40", "18:50", "21:00"], "Cumartesi": ["06:10", "08:25", "11:00", "13:40", "16:45", "20:00", "22:00"], "Pazar": ["06:10", "08:25", "11:00", "13:40", "16:45", "20:00", "22:00"] },
+            "Cebeci Peronlar Dönüş": { "duraklar": [...duraklar_79c].reverse(), "İş Günleri": ["07:10", "08:20", "10:10", "11:30", "13:10", "14:30", "16:10", "17:20", "19:20", "20:40"], "Cumartesi": ["07:10", "09:40", "12:20", "15:10", "18:20", "21:10"], "Pazar": ["07:10", "09:40", "12:20", "15:10", "18:20", "21:10"] }
+        }
+    },
+    "79E": {
+        "hat_adi": "Kayabaşı Kiptaş Peron - Eminönü",
+        "yonler": {
+            "Kayabaşı Kiptaş Peron Kalkış": { "duraklar": duraklar_79e_gidis, "İş Günleri": ["05:40", "06:00", "06:25", "07:00", "07:20", "07:40", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:20", "14:50", "15:20", "15:40", "16:10", "16:40", "17:10", "17:40", "18:10", "18:40", "19:10", "19:40", "20:00"], "Cumartesi": ["05:45", "06:10", "06:35", "07:05", "07:40", "08:00", "08:30", "09:00", "09:50", "10:15", "10:40", "11:10", "11:30", "12:10", "12:50", "13:20", "13:50", "14:20", "14:50", "16:00", "16:50", "17:40", "18:20", "19:00", "19:40", "20:20", "21:00"], "Pazar": ["05:45", "06:15", "06:50", "07:20", "07:50", "08:30", "09:25", "10:10", "10:50", "11:30", "12:00", "12:55", "13:40", "14:10", "15:00", "15:30", "16:10", "16:55", "17:50", "18:10", "18:50", "19:40", "20:20", "21:20"] },
+            "Eminönü Dönüş": { "duraklar": [...duraklar_79e_gidis].reverse(), "İş Günleri": ["06:20", "06:50", "07:20", "07:40", "08:00", "08:15", "08:30", "08:45", "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "13:50", "14:20", "14:50", "15:20", "15:50", "16:20", "16:45", "17:10", "17:35", "18:00", "18:30", "19:00", "19:30", "20:00", "21:00", "21:40", "22:20", "23:00"], "Cumartesi": ["06:20", "06:40", "07:00", "07:30", "07:45", "08:10", "08:40", "09:00", "09:40", "10:20", "11:10", "11:40", "12:10", "12:40", "13:10", "13:40", "14:10", "15:20", "15:50", "16:20", "16:50", "17:20", "17:50", "18:20", "19:05", "19:50", "20:30", "21:10", "21:50", "22:30", "23:00"], "Pazar": ["06:40", "07:20", "08:00", "08:50", "09:40", "10:20", "11:00", "11:40", "12:20", "13:00", "13:40", "14:10", "15:00", "15:45", "16:05", "16:50", "17:30", "18:10", "18:50", "19:30", "19:50", "20:40", "21:20", "22:00", "23:00"] }
+        }
+    },
+    "79F": {
+        "hat_adi": "Kayaşehir - Yenibosna Metro",
+        "yonler": {
+            "Kayaşehir Kalkış": { "duraklar": duraklar_79f, "İş Günleri": ["05:50 X", "06:50 X", "08:05 X", "09:30 X", "11:00 X", "12:30 X", "14:00 X", "15:35 X", "17:15 X", "19:00 X", "20:30 X", "20:50 X", "21:25 X"], "Cumartesi": ["06:00", "06:25", "07:05", "07:55", "08:25", "09:00", "09:45", "10:45", "11:25", "12:05", "12:40", "13:25", "14:15", "15:00", "15:30", "16:30", "17:20", "18:30", "19:40", "20:25 X"], "Pazar": ["06:50", "07:40", "08:40", "10:00", "11:00", "12:10", "13:20", "14:35", "15:45", "17:05", "18:20", "19:40", "20:50"] },
+            "Yenibosna Metro Dönüş": { "duraklar": [...duraklar_79f].reverse(), "İş Günleri": ["06:20", "06:40", "07:10", "07:55 A", "08:00", "08:55", "09:50", "10:20", "10:55", "11:35", "12:30", "13:10", "13:40", "14:25", "15:20", "16:05", "17:00", "18:00", "19:00", "20:00", "20:30 X", "21:10 K", "21:45 X", "22:20 K"], "Cumartesi": ["07:10", "08:30", "09:20", "10:20", "11:35", "12:45", "14:00", "15:10", "16:25", "17:50", "19:00", "20:20", "21:20", "22:30"], "Pazar": ["08:10 X", "09:30 X", "11:00 X", "12:30 X", "14:00 X", "15:30 X", "17:25 X", "19:00 X", "20:30 K", "21:20 K"] }
+        }
+    },
+    "79G": {
+        "hat_adi": "Kayaşehir - Zeytinburnu",
+        "yonler": {
+            "Kayaşehir Kalkış": { "duraklar": duraklar_79g, "İş Günleri": ["05:50", "06:20", "06:40", "06:50", "07:00", "07:15", "07:30", "08:10", "08:50", "09:20", "09:50", "10:20", "10:45", "11:15", "11:35", "12:00", "12:30", "13:00", "13:30", "14:00", "14:20", "14:40", "15:00", "15:20", "16:10", "17:00", "17:40", "18:20", "18:50", "19:30", "20:20", "21:10"], "Cumartesi": ["06:00", "06:30", "07:00", "07:50", "08:40", "09:20", "10:00", "11:00", "12:05", "13:00", "14:00", "15:50", "16:40", "17:40", "19:40", "21:00"], "Pazar": ["05:50", "07:30", "09:00", "10:50", "12:10", "13:50", "17:00", "19:00", "20:20"] },
+            "Zeytinburnu Dönüş": { "duraklar": [...duraklar_79g].reverse(), "İş Günleri": ["07:15", "07:45", "08:15", "08:40", "09:05", "09:30", "09:55", "10:15", "10:40", "11:10", "11:40", "12:10", "12:30", "12:55", "13:20", "13:40", "14:25", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:10 K", "19:40 K", "20:10 K", "20:40 K", "21:20 K", "22:10 K", "23:00 K"], "Cumartesi": ["07:10", "07:40", "08:30", "09:20", "10:30", "11:10", "11:50", "12:40", "13:55", "14:50", "15:45", "17:40", "18:40", "19:35 K", "21:20", "22:25 K"], "Pazar": ["07:20", "09:10", "10:40", "12:20", "14:00", "15:20", "17:20", "18:40", "20:30", "22:00 K"] }
+        }
+    },
+    "79K": {
+        "hat_adi": "Kayaşehir - Yenibosna Metro",
+        "yonler": {
+            "Kayaşehir Kalkış": { "duraklar": duraklar_79k, "İş Günleri": ["05:45", "06:20", "06:40", "07:10", "07:30", "07:50", "08:10", "08:40", "09:20", "10:00", "10:40", "11:20", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:40", "16:10", "16:40", "17:10", "17:40", "18:15", "19:00", "19:30", "20:00", "20:40", "21:20", "22:00", "22:40", "23:00", "23:30"], "Cumartesi": ["06:00", "06:25", "06:50", "07:25", "08:05", "08:50", "09:25", "10:15", "11:00", "11:45", "12:20", "13:05", "13:50", "14:30", "15:00", "15:45", "16:35", "17:20", "17:55", "18:40", "19:30", "20:10", "20:40", "21:30", "22:10", "22:50"], "Pazar": ["06:50", "07:25", "07:55", "08:50", "09:35", "10:15", "11:00", "11:50", "12:30", "13:15", "14:00", "14:45", "15:30", "16:30", "17:20", "18:15", "19:05", "19:45", "20:40", "21:30", "22:50"] },
+            "Yenibosna Metro Dönüş": { "duraklar": [...duraklar_79k].reverse(), "İş Günleri": ["06:05", "06:40", "07:05", "07:40", "08:10", "08:50", "09:05", "09:20", "09:50", "10:25", "11:00", "11:35", "12:10", "12:45", "13:20", "13:35", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:35", "19:10", "19:45", "20:20", "20:55", "21:30", "22:00", "22:30", "23:40 K", "00:05 K", "00:30 K"], "Cumartesi": ["07:10", "07:40", "08:10", "08:50", "09:35", "10:20", "10:55", "11:45", "12:30", "13:10", "13:40", "14:25", "15:15", "16:00", "16:35", "17:20", "18:00", "18:45", "19:20", "20:10", "20:50", "21:30", "22:00", "22:40 K", "23:20 K", "00:00 K"], "Pazar": ["07:50", "08:25", "09:00", "10:00", "10:40", "11:25", "12:10", "12:55", "13:40", "14:20", "15:10", "16:00", "16:50", "17:40", "18:35", "19:30", "20:10", "20:55", "21:40 K", "22:40 K", "00:00 K"] }
+        }
+    },
+    "79KM": {
+        "hat_adi": "Kayaşehir - Mecidiyeköy Metrobüs",
+        "yonler": {
+            "Kayaşehir Kalkış": { "duraklar": duraklar_79km, "İş Günleri": ["05:20", "05:40", "06:00", "06:20", "06:40", "07:00", "07:15", "07:30", "07:50", "08:10 (-1)", "08:20", "08:40", "09:15", "09:50", "10:15", "10:40", "11:10", "11:30", "12:00", "12:25", "12:50", "13:15", "13:40", "14:00", "14:30", "14:50", "15:10", "15:20", "15:35", "16:10", "16:20", "16:40", "17:05", "17:30", "17:55", "18:20", "18:45", "19:15", "19:45", "20:15", "20:45", "21:20", "22:00"], "Cumartesi": ["05:30", "06:00", "06:25", "06:50", "07:20", "07:50", "08:20", "08:50", "09:20", "10:20", "10:50", "11:20", "12:00", "12:40", "13:15", "13:50", "14:25", "15:00", "15:45", "16:30", "17:15", "18:00", "18:50", "19:40", "20:30", "21:00", "21:30"], "Pazar": ["06:00", "06:35", "07:10", "08:00", "08:35", "09:15", "09:50", "10:30", "11:10", "11:50", "12:30", "13:10", "13:50", "14:30", "15:10", "15:50", "16:30", "17:15", "18:00", "18:45", "19:20", "19:55", "20:30", "21:05", "21:50"] },
+            "Mecidiyeköy Dönüş": { "duraklar": [...duraklar_79km].reverse(), "İş Günleri": ["06:50", "07:15", "07:40", "08:10", "08:30", "08:50", "09:20", "09:45", "10:10", "10:35", "11:00", "11:25", "11:50", "12:15", "12:40", "13:05", "13:30", "13:55", "14:20", "14:45", "15:10", "15:30", "15:45 (-1)", "16:00", "16:25", "16:50", "17:10", "17:30", "17:50", "18:10", "18:30", "19:00", "19:30", "19:55", "20:20", "20:45", "21:10", "21:40", "22:10", "22:30", "23:00", "23:30"], "Cumartesi": ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:35", "12:10", "12:45", "13:20", "14:00", "14:40", "15:20", "16:00", "16:40", "17:25", "18:10", "18:50", "19:30", "20:10", "20:50", "21:30", "22:10", "22:40", "23:10"], "Pazar": ["06:50", "07:30", "08:10", "08:50", "09:30", "10:20", "11:00", "11:40", "12:20", "13:00", "13:40", "14:20", "15:00", "15:40", "16:20", "17:00", "17:40", "18:20", "19:00", "19:40", "20:30", "21:00", "21:40", "22:30", "23:30"] }
+        }
+    },
+    "79T": {
+        "hat_adi": "Kayabaşı Kiptaş Peron - Gümüşsuyu Peron",
+        "yonler": {
+            "Kayabaşı Kiptaş Peron Kalkış": { "duraklar": duraklar_79t, "İş Günleri": ["06:00 X", "07:00 X", "07:50 X", "09:10 X", "09:50 X", "11:00 X", "12:00 X", "12:40", "13:30", "14:40", "16:10", "17:30", "18:30", "19:30"], "Cumartesi": ["06:00 X", "07:50 X", "08:50 X", "10:45 X", "11:40 X", "13:30", "14:40", "16:10", "18:30", "19:30"], "Pazar": ["06:40 X", "08:00 X", "09:45 X", "11:25", "12:40", "13:50", "16:40", "17:50", "18:40", "21:20", "21:00"] },
+            "Gümüşsuyu Dönüş": { "duraklar": [...duraklar_79t].reverse(), "İş Günleri": ["15:05", "17:15", "18:30", "19:50", "21:10", "22:00", "23:00"], "Cumartesi": ["16:00", "18:30", "20:00", "21:00", "22:00", "23:00"], "Pazar": ["13:30", "14:40", "16:00", "17:00", "18:30", "21:00", "22:00", "23:00"] }
+        }
+    },
+    "79Y": {
+        "hat_adi": "Kayabaşı Kiptaş Peron - Yenibosna Metro",
+        "yonler": {
+            "Kayabaşı Kiptaş Peron Kalkış": { "duraklar": duraklar_79y, "İş Günleri": ["05:30", "06:00", "06:30", "07:00", "07:30", "08:20", "09:40", "10:20", "11:00", "12:00", "13:00", "13:45", "14:30", "15:20", "16:10", "17:00", "17:50", "18:40", "19:40", "20:30", "21:20", "22:00"], "Cumartesi": ["05:40", "06:00", "06:30", "07:10", "08:00", "08:55", "09:30", "11:20", "11:50", "12:35", "13:40", "14:35", "15:30", "16:25", "17:20", "18:10", "19:00", "19:50", "20:40"], "Pazar": ["06:05", "07:20", "08:40", "10:10", "11:40", "12:30", "13:20", "14:50", "15:30", "16:30", "18:20", "19:10", "20:00", "21:10", "22:00"] },
+            "Yenibosna Metro Dönüş": { "duraklar": [...duraklar_79y].reverse(), "İş Günleri": ["06:50", "07:20", "08:00", "08:40", "09:30", "10:10", "11:05", "12:15", "12:50", "13:40", "14:40", "15:20", "16:10", "17:10", "18:10", "19:00", "19:50", "20:30", "21:20", "22:00", "22:40", "23:20"], "Cumartesi": ["06:50", "07:20", "08:00", "08:50", "10:20", "11:25", "12:10", "13:00", "13:30", "14:10", "15:20", "16:20", "17:20", "18:20", "19:20", "20:00", "20:50", "21:40", "22:30"], "Pazar": ["07:20", "08:40", "10:10", "11:40", "13:20", "14:00", "14:50", "16:40", "17:20", "18:20", "19:50", "20:40", "21:20", "22:20", "23:20"] }
+        }
+    }
+};
+
+// ---- Eklenen hatlar: 35D, 87, 28 ----
+Object.assign(BUS_DATA, {
+    "35D": {
+        "hat_adi": "Koca Mustafapaşa - Balat Peron",
+        "yonler": {
+            "Koca Mustafapaşa Kalkış": { "duraklar": ["1. KOCA MUSTAFAPAŞA - Fatih", "2. KOCA MUSTAFAPAŞA CADDESİ - Fatih", "3. ESEKAPI - Fatih", "4. KIZILELMA CADDESİ - Fatih", "5. FINDIKZADE - Fatih", "6. ÇAPA - Fatih", "7. İSTANBUL TIP FAKÜLTESİ - Fatih", "8. PAZARTEKKE - Fatih", "9. MİLLET CADDESİ - Fatih", "10. TOPKAPI ALT GEÇİT - Fatih", "11. ULUBATLI - Fatih", "12. EDİRNEKAPI KALEBOYU - Eyüpsultan", "13. EDİRNEKAPI - Fatih", "14. ŞEHİT YUNUS EMRE EZER - Fatih", "15. KARAGÜMRÜK-ŞHT A.ACARKAN - Fatih", "16. ŞEHİT AHMET KARA - Fatih", "17. YAVUZ SELİM - Fatih", "18. NİŞANCA - Fatih", "19. FATİH DARÜŞAFAKA - Fatih", "20. MALTA - Fatih", "21. HALİÇ CADDESİ - Fatih", "22. ALİ NAKİ SOKAK - Fatih", "23. ABDİSUBAŞI MAHALLESİ - Fatih", "24. KÜÇÜK MUSTAFAPAŞA - Fatih", "25. AYAKAPI - Fatih", "26. FENER - Fatih", "27. BALAT - Fatih", "28. BALAT PERON - Fatih"], "İş Günleri": ["06:00", "06:15", "06:25", "06:35", "06:45", "06:55", "07:05", "07:15", "07:25", "07:35", "07:45", "07:55", "08:06", "08:17", "08:28", "08:39", "08:50", "09:04", "09:18", "09:32", "09:46", "10:00", "10:14", "10:28", "10:42", "10:56", "11:10", "11:24", "11:38", "11:52", "12:06", "12:20", "12:34", "12:48", "13:02", "13:16", "13:30", "13:44", "13:58", "14:12", "14:26", "14:40", "14:54", "15:08", "15:23", "15:36", "15:49", "16:02", "16:15", "16:28", "16:41", "16:54", "17:07", "17:20", "17:33", "17:46", "17:59", "18:12", "18:25", "18:38", "18:51", "19:04", "19:17", "19:30", "19:45", "20:00", "20:15", "20:30", "20:45", "21:00", "21:15", "21:30"], "Cumartesi": ["06:00", "06:15", "06:30", "06:45", "06:55", "07:05", "07:15", "07:25", "07:35", "07:45", "07:55", "08:05", "08:15", "08:30", "08:45", "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "10:45", "11:00", "11:15", "11:30", "11:45", "12:00", "12:15", "12:30", "12:45", "13:00", "13:15", "13:30", "13:45", "14:00", "14:15", "14:30", "14:40", "14:50", "15:00", "15:15", "15:30", "15:45", "16:00", "16:15", "16:30", "16:45", "17:00", "17:10", "17:20", "17:30", "17:45", "18:00", "18:15", "18:30", "18:45", "19:00", "19:15", "19:30", "19:40", "19:50", "20:15", "20:40", "21:05", "21:30"], "Pazar": ["06:00", "06:15", "06:30", "06:45", "06:55", "07:05", "07:15", "07:25", "07:35", "07:45", "07:55", "08:05", "08:15", "08:30", "08:45", "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "10:45", "11:00", "11:15", "11:30", "11:45", "12:00", "12:15", "12:30", "12:45", "13:00", "13:15", "13:30", "13:45", "14:00", "14:15", "14:30", "14:40", "14:50", "15:00", "15:15", "15:30", "15:45", "16:00", "16:15", "16:30", "16:45", "17:00", "17:10", "17:20", "17:30", "17:45", "18:00", "18:15", "18:30", "18:45", "19:00", "19:15", "19:30", "19:40", "19:50", "20:15", "20:40", "21:05", "21:30"] },
+            "Balat Peron Kalkış": { "duraklar": ["1. BALAT PERON - Fatih", "2. KÖPRÜBAŞI - Fatih", "3. FENER - Fatih", "4. AYAKAPI - Fatih", "5. KÜÇÜK MUSTAFAPAŞA - Fatih", "6. ABDİSUBAŞI MAHALLESİ - Fatih", "7. ALİ NAKİ SOKAK - Fatih", "8. HALİÇ CADDESİ - Fatih", "9. MALTA - Fatih", "10. FATİH DARÜŞAFAKA - Fatih", "11. NİŞANCA - Fatih", "12. YAVUZ SELİM - Fatih", "13. KARAGÜMRÜK-ŞHT A.ACARKAN - Fatih", "14. ŞEHİT YUNUS EMRE EZER - Fatih", "15. EDİRNEKAPI - Fatih", "16. EDİRNEKAPI TRAMVAY - Eyüpsultan", "17. EDİRNEKAPI KALEBOYU - Eyüpsultan", "18. TOPKAPI ALT GEÇİT - Fatih", "19. MİLLET CADDESİ - Zeytinburnu", "20. PAZARTEKKE - Fatih", "21. İSTANBUL TIP FAKÜLTESİ - Fatih", "22. ÇAPA - Fatih", "23. FINDIKZADE - Fatih", "24. HASEKİ - Fatih", "25. HASEKİ POLİKLİNİK - Fatih", "26. HASEKİ - Fatih", "27. CERRAHPAŞA - Fatih", "28. ESEKAPI - Fatih", "29. ALİ PAŞA CAMİİ - Fatih", "30. ALİ PAŞA CADDESİ - Fatih", "31. KOCA MUSTAFAPAŞA - Fatih"], "İş Günleri": ["06:10", "06:22", "06:34", "06:46", "06:58", "07:10", "07:20", "07:28", "07:36", "07:44", "07:52", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00", "09:14", "09:28", "09:42", "09:56", "10:10", "10:24", "10:38", "10:52", "11:06", "11:20", "11:34", "11:48", "12:02", "12:16", "12:30", "12:44", "12:58", "13:12", "13:26", "13:40", "13:54", "14:08", "14:22", "14:36", "14:50", "15:04", "15:18", "15:32", "15:46", "16:00", "16:13", "16:26", "16:39", "16:52", "17:05", "17:18", "17:31", "17:44", "17:57", "18:10", "18:24", "18:38", "18:52", "19:06", "19:20", "19:34", "19:48", "20:02", "20:16", "20:30", "20:45", "21:00", "21:15", "21:30"], "Cumartesi": ["06:10", "06:22", "06:34", "06:46", "06:58", "07:10", "07:20", "07:30", "07:40", "07:50", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "10:45", "11:00", "11:15", "11:30", "11:45", "12:00", "12:15", "12:30", "12:45", "13:00", "13:15", "13:30", "13:45", "14:00", "14:15", "14:30", "14:45", "15:00", "15:15", "15:30", "15:40", "15:50", "16:00", "16:15", "16:30", "16:45", "17:00", "17:15", "17:30", "17:45", "18:00", "18:10", "18:20", "18:30", "18:50", "19:10", "19:30", "19:50", "20:10", "20:30", "20:50", "21:10", "21:30"], "Pazar": ["06:10", "06:22", "06:34", "06:46", "06:58", "07:10", "07:20", "07:30", "07:40", "07:50", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "10:45", "11:00", "11:15", "11:30", "11:45", "12:00", "12:15", "12:30", "12:45", "13:00", "13:15", "13:30", "13:45", "14:00", "14:15", "14:30", "14:45", "15:00", "15:15", "15:30", "15:40", "15:50", "16:00", "16:15", "16:30", "16:45", "17:00", "17:15", "17:30", "17:45", "18:00", "18:10", "18:20", "18:30", "18:50", "19:10", "19:30", "19:50", "20:10", "20:30", "20:50", "21:10", "21:30"] }
+        }
+    },
+    "87": {
+        "hat_adi": "Topkapı - Edirnekapı - Taksim",
+        "yonler": {
+            "Topkapı Kalkış": { "duraklar": ["1. TOPKAPI - Fatih", "2. ULUBATLI - Fatih", "3. EDİRNEKAPI KALEBOYU - Eyüpsultan", "4. EDİRNEKAPI - Fatih", "5. ŞEHİT YUNUS EMRE EZER - Fatih", "6. KARAGÜMRÜK-ŞHT A.ACARKAN - Fatih", "7. ŞEHİT AHMET KARA - Fatih", "8. YAVUZ SELİM - Fatih", "9. FATİH - Fatih", "10. FATİH İTFAİYE - ŞEHİT TANER ÇEBİ - Fatih", "11. VEFA - Fatih", "12. UNKAPANI - Fatih", "13. ŞİŞHANE2 - Beyoğlu", "14. TEPEBAŞI - Beyoğlu", "15. ÖMER HAYYAM - Beyoğlu", "16. TARLABAŞI - Beyoğlu", "17. TAKSİM TÜNEL - Beyoğlu", "18. ELMADAĞ - Şişli", "19. TRT İSTANBUL RADYOSU - Şişli", "20. HARBİYE ASKERİ MÜZE - Şişli"], "İş Günleri": ["05:45", "06:00", "06:10", "06:20", "06:30", "06:38", "06:46", "06:54", "07:02", "07:11", "07:20", "07:30", "07:35", "07:40", "07:50", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00", "09:08", "09:16", "09:24", "09:32", "09:40", "09:50", "10:00", "10:12", "10:24", "10:36", "10:48", "11:00", "11:10", "11:20", "11:30", "11:40", "11:50", "12:00", "12:12", "12:38", "12:51", "13:04", "13:16", "13:28", "13:40", "13:50", "14:00", "14:10", "14:20", "14:30", "14:40", "15:00", "15:10", "15:20", "15:30", "15:40", "15:50", "16:02", "16:16", "16:28", "16:40", "16:50", "17:00", "17:10", "17:20", "17:30", "17:40", "17:52", "18:05", "18:20", "18:30", "18:40", "18:50", "19:03", "19:16", "19:28", "19:40", "19:52", "20:05", "20:20", "20:35", "20:50", "21:05", "21:20", "21:35", "21:50", "22:05", "22:20", "22:35"], "Cumartesi": ["05:45", "06:00", "06:15", "06:30", "06:38", "06:46", "06:54", "07:02", "07:10", "07:18", "07:26", "07:34", "07:42", "07:50", "07:59", "08:08", "08:17", "08:26", "08:35", "08:44", "08:53", "09:02", "09:11", "09:20", "09:30", "09:40", "09:52", "10:04", "10:16", "10:28", "10:40", "10:52", "11:04", "11:16", "11:28", "11:40", "11:52", "12:04", "12:16", "12:28", "12:40", "12:52", "13:04", "13:16", "13:28", "13:40", "13:52", "14:04", "14:16", "14:28", "14:40", "14:52", "15:02", "15:12", "15:22", "15:32", "15:42", "15:52", "16:04", "16:16", "16:28", "16:40", "16:52", "17:04", "17:16", "17:28", "17:40", "17:52", "18:04", "18:16", "18:28", "18:40", "18:52", "19:04", "19:16", "19:28", "19:40", "19:52", "20:05", "20:20", "20:35", "20:50", "21:05", "21:20", "21:35", "21:50", "22:05", "22:20", "22:35"], "Pazar": ["06:00", "06:15", "06:30", "06:45", "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "08:45", "09:00", "09:12", "09:24", "09:36", "09:48", "10:00", "10:12", "10:24", "10:36", "10:48", "11:00", "11:10", "11:20", "11:30", "11:40", "11:50", "12:00", "12:10", "12:20", "12:30", "12:40", "12:50", "13:00", "13:10", "13:20", "13:30", "13:40", "13:50", "14:00", "14:10", "14:20", "14:30", "14:40", "14:52", "15:04", "15:16", "15:28", "15:40", "15:52", "16:04", "16:16", "16:28", "16:40", "16:52", "17:04", "17:16", "17:28", "17:40", "17:52", "18:04", "18:16", "18:30", "18:45", "19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30", "20:45", "21:00", "21:15", "21:30", "21:45", "22:00", "22:20", "22:40"] },
+            "Harbiye Askeri Müze Kalkış": { "duraklar": ["1. HARBİYE ASKERİ MÜZE - Şişli", "2. TRT İSTANBUL RADYOSU - Şişli", "3. ELMADAĞ - Şişli", "4. TAKSİM TÜNEL - Beyoğlu", "5. TARLABAŞI - Beyoğlu", "6. ÖMER HAYYAM - Beyoğlu", "7. TEPEBAŞI - Beyoğlu", "8. ŞİŞHANE 1 - Beyoğlu", "9. ŞİŞHANE 3 - Beyoğlu", "10. UNKAPANI - Fatih", "11. VEFA - Fatih", "12. FATİH İTFAİYE - ŞEHİT TANER ÇEBİ - Fatih", "13. FATİH - Fatih", "14. YAVUZ SELİM - Fatih", "15. KARAGÜMRÜK-ŞHT A.ACARKAN - Fatih", "16. ŞEHİT YUNUS EMRE EZER - Fatih", "17. EDİRNEKAPI - Fatih", "18. EDİRNEKAPI TRAMVAY - Eyüpsultan", "19. EDİRNEKAPI KALEBOYU - Eyüpsultan", "20. TOPKAPI ALT GEÇİT - Fatih", "21. MİLLET CADDESİ - Fatih", "22. TOPKAPI - Fatih"], "İş Günleri": ["20:40", "20:55", "21:10", "21:30", "21:50", "22:10", "22:25", "22:40", "22:55", "23:10", "23:25"], "Cumartesi": ["20:40", "20:55", "21:10", "21:25", "21:40", "21:55", "22:10", "22:25", "22:40", "22:55", "23:10", "23:25"], "Pazar": ["18:45", "19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30", "20:45", "21:00", "21:15", "21:30", "21:45", "22:00", "22:15", "22:30", "22:45", "23:05", "23:25"] }
+        }
+    },
+    "28": {
+        "hat_adi": "Topkapı - Edirnekapı - Beşiktaş",
+        "yonler": {
+            "Topkapı Kalkış": { "duraklar": ["1. TOPKAPI - Fatih", "2. ULUBATLI - Fatih", "3. EDİRNEKAPI KALEBOYU - Eyüpsultan", "4. EDİRNEKAPI - Fatih", "5. ŞEHİT YUNUS EMRE EZER - Fatih", "6. KARAGÜMRÜK-ŞHT A.ACARKAN - Fatih", "7. ŞEHİT AHMET KARA - Fatih", "8. YAVUZ SELİM - Fatih", "9. FATİH - Fatih", "10. FATİH İTFAİYE - ŞEHİT TANER ÇEBİ - Fatih", "11. VEFA - Fatih", "12. UNKAPANI - Fatih", "13. EMİNÖNÜ KANTARCILAR - Fatih", "14. KARAKÖY - Beyoğlu", "15. TOPHANE - Beyoğlu", "16. SALIPAZARI - Beyoğlu", "17. FINDIKLI - Beyoğlu", "18. KABATAŞ - Beyoğlu", "19. MİMAR SİNAN ÜNİVERSİTESİ - Beşiktaş", "20. DENİZ MÜZESİ - Beşiktaş", "21. BEŞİKTAŞ ÇARŞI - Beşiktaş"], "İş Günleri": ["05:50", "06:10", "06:30", "06:45", "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "08:55", "09:20", "09:45", "10:15", "10:45", "11:15", "11:45", "12:15", "12:45", "13:15", "13:45", "14:15", "14:45", "15:15", "15:45", "16:15", "16:45", "17:15", "17:45", "18:15", "18:45", "19:15", "19:45", "20:15", "20:40", "21:10", "21:40", "22:10"], "Cumartesi": ["05:50", "06:10", "06:30", "06:45", "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "08:55", "09:20", "09:45", "10:15", "10:45", "11:15", "11:45", "12:15", "12:45", "13:15", "13:45", "14:15", "14:45", "15:15", "15:45", "16:15", "16:45", "17:15", "17:45", "18:15", "18:45", "19:15", "19:45", "20:15", "20:40", "21:10", "21:40", "22:10"], "Pazar": ["06:00", "06:20", "06:40", "07:00", "07:20", "07:40", "08:00", "08:20", "08:40", "09:00", "09:20", "09:40", "10:00", "10:20", "10:45", "11:15", "11:45", "12:15", "12:45", "13:15", "13:45", "14:15", "14:45", "15:15", "15:45", "16:15", "16:45", "17:15", "17:45", "18:15", "18:45", "19:15", "19:45", "20:15", "20:40", "21:10", "21:40", "22:10"] },
+            "Beşiktaş Çarşı Kalkış": { "duraklar": ["1. BEŞİKTAŞ ÇARŞI - Beşiktaş", "2. AKARETLER - Beşiktaş", "3. MİMAR SİNAN ÜNİVERSİTESİ - Beşiktaş", "4. KABATAŞ - Beyoğlu", "5. FINDIKLI - Beyoğlu", "6. SALIPAZARI - Beyoğlu", "7. TOPHANE - Beyoğlu", "8. KEMERALTI - Beyoğlu", "9. KARAKÖY - Beyoğlu", "10. EMİNÖNÜ - Fatih", "11. HALİÇ METRO - Fatih", "12. UNKAPANI - Fatih", "13. VEFA - Fatih", "14. FATİH İTFAİYE - ŞEHİT TANER ÇEBİ - Fatih", "15. FATİH - Fatih", "16. YAVUZ SELİM - Fatih", "17. KARAGÜMRÜK-ŞHT A.ACARKAN - Fatih", "18. ŞEHİT YUNUS EMRE EZER - Fatih", "19. EDİRNEKAPI - Fatih", "20. EDİRNEKAPI TRAMVAY - Eyüpsultan", "21. EDİRNEKAPI KALEBOYU - Eyüpsultan", "22. TOPKAPI ALT GEÇİT - Fatih", "23. MİLLET CADDESİ - Fatih", "24. TOPKAPI - Fatih"], "İş Günleri": ["20:35", "21:05", "21:35", "22:05", "22:35", "23:05"], "Cumartesi": ["20:35", "21:05", "21:35", "22:05", "22:35", "23:05"], "Pazar": ["21:35", "22:05", "22:35", "23:05"] }
+        }
+    },
+});
+
+// ---- Eklenen hat: MK11 ----
+Object.assign(BUS_DATA, {
+    "MK11": {
+        "hat_adi": "Olimpiyatköy Metro - Kayaşehir",
+        "durak_aralik_sn": 82,
+        "yonler": {
+            "Olimpiyatköy Metro Kalkış": { "duraklar": ["1. OLİMPİYATKÖY METRO - Başakşehir", "2. STAD YOLU - Başakşehir", "3. NİDAPARK - Başakşehir", "4. BULVAR İSTANBUL - Başakşehir", "5. CADDE DÜKKANLARI - Başakşehir", "6. ULUBATLI HASAN CADDESİ - Başakşehir", "7. 15.BÖLGE - Başakşehir", "8. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "9. OPAL SİTESİ - Başakşehir", "10. YAKUT SİTESİ - Başakşehir", "11. FİRUZE SİTESİ - Başakşehir", "12. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "13. OPAL SİTESİ - Başakşehir", "14. ZÜMRÜT SİTESİ - Başakşehir", "15. MERKEZ KAYAŞEHİR - Başakşehir", "16. OLTU SİTESİ - Başakşehir", "17. AKİK SİTESİ - Başakşehir", "18. SEDEF SİTESİ - Başakşehir", "19. ELMAS SİTESİ - Başakşehir", "20. MERCAN SİTESİ - Başakşehir", "21. KAYAŞEHİR - Başakşehir", "22. ONGÜN SOKAK - Başakşehir", "23. KAYABAŞI KİPTAŞ - Başakşehir", "24. GÖKDEMİR CADDESİ - Başakşehir", "25. ÇİMEN SOKAK - Başakşehir", "26. TEKSTİLKENT EVLERİ - Başakşehir"], "İş Günleri": ["06:00", "06:40", "06:55", "07:10", "07:25", "07:40", "08:20", "08:35", "08:50", "09:05", "09:20", "09:50", "10:15", "10:50", "11:30", "11:55", "12:30", "13:10", "13:35", "14:10", "14:50", "15:50", "16:30", "17:00", "17:30", "17:50", "18:00", "18:10", "18:40", "19:10", "19:30", "19:40", "19:50", "20:20", "20:50", "21:10", "22:10", "22:30", "23:30", "00:00"], "Cumartesi": ["06:00", "06:20", "06:40", "07:00", "07:20", "07:40", "08:00", "08:20", "08:40", "09:00", "09:20", "10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00", "15:20", "16:00", "16:20", "16:40", "17:00", "17:20", "17:40", "18:00", "18:20", "18:40", "19:00", "19:20", "19:40", "20:00", "20:40", "21:20", "22:40", "00:00"], "Pazar": ["06:00", "06:40", "07:20", "08:00", "08:40", "09:20", "10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00", "14:40", "15:20", "16:00", "16:40", "17:20", "18:00", "18:40", "19:20", "20:00", "20:40", "21:20", "22:30", "23:30", "00:30"] },
+            "Tekstilkent Evleri Kalkış": { "duraklar": ["1. TEKSTİLKENT EVLERİ - Başakşehir", "2. ÇİMEN SOKAK - Başakşehir", "3. GÖKDEMİR CADDESİ - Başakşehir", "4. KAYABAŞI KİPTAŞ - Başakşehir", "5. ONGÜN SOKAK - Başakşehir", "6. KAYAŞEHİR - Başakşehir", "7. MERCAN SİTESİ - Başakşehir", "8. ELMAS SİTESİ - Başakşehir", "9. SEDEF SİTESİ - Başakşehir", "10. AKİK SİTESİ - Başakşehir", "11. OLTU SİTESİ - Başakşehir", "12. MERKEZ KAYAŞEHİR - Başakşehir", "13. ZÜMRÜT SİTESİ - Başakşehir", "14. OPAL SİTESİ - Başakşehir", "15. YAKUT SİTESİ - Başakşehir", "16. FİRUZE SİTESİ - Başakşehir", "17. KAYAŞEHİR SAĞLIK OCAĞI - Başakşehir", "18. OPAL SİTESİ - Başakşehir", "19. KAYAŞEHİR POLİS MERKEZİ - Başakşehir", "20. 15.BÖLGE - Başakşehir", "21. ULUBATLI HASAN CADDESİ - Başakşehir", "22. CADDE DÜKKANLARI - Başakşehir", "23. İSHAKPAŞA SOKAK - Başakşehir", "24. ŞEHİT ÖMER HALİSDEMİR CAMİİ - Başakşehir", "25. NİDAPARK - Başakşehir", "26. MAVERA SİTESİ - Başakşehir", "27. OLİMPİYATKÖY METRO - Başakşehir"], "İş Günleri": ["06:00", "06:15", "06:30", "06:45", "07:00", "07:30", "07:45", "08:00", "08:15", "08:30", "09:00", "09:20", "09:40", "10:00", "10:20", "10:40", "11:05", "11:40", "12:20", "12:45", "13:20", "14:00", "15:00", "15:40", "16:40", "17:00", "17:20", "17:50", "18:20", "18:40", "18:50", "19:00", "19:30", "20:00", "20:20", "20:30", "21:30", "21:50", "22:40", "23:00", "00:00"], "Cumartesi": ["06:00", "06:20", "06:40", "07:00", "07:20", "07:40", "08:00", "08:20", "08:40", "09:00", "09:20", "09:40", "10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00", "14:40", "16:00", "16:40", "17:00", "17:20", "17:40", "18:00", "18:20", "18:40", "19:00", "19:20", "19:40", "20:00", "20:20", "20:40", "21:00", "22:00", "23:20"], "Pazar": ["06:00", "06:40", "07:20", "08:00", "08:40", "09:20", "10:00", "10:40", "11:20", "12:00", "12:40", "13:20", "14:00", "14:40", "16:00", "16:40", "17:20", "18:00", "18:40", "19:20", "20:00", "20:40", "21:20", "22:00", "23:00", "00:00"] }
+        }
+    }
+});
+
+</script>
+<script>
+/**
+ * Otomatik saat güncelleme (kurallar bu blokta gömülüdür).
+ *
+ * KURALLAR
+ *  1. Yeni hat, yön ya da durak EKLENMEZ. Yalnızca dosyada zaten var olan hat / yön / gün tiplerinin
+ *     sefer saatleri değiştirilir.
+ *  2. Gelen liste "makul" değilse (sefer sayısı çok değişmişse ya da eskisiyle neredeyse hiç örtüşmüyorsa,
+ *     örn. yönler karışmışsa) o liste reddedilir; eski saatler kalır.
+ *  3. Eski saatlerdeki sefer notları (O, N, X, K, A, (-1)) aynı saatte korunur.
+ *  4. Son başarılı güncelleme telefonda/tarayıcıda saklanır; internet yokken de o kullanılır.
+ *  5. İnternet yoksa ya da servis hata verirse hiçbir şey bozulmaz, dosyadaki/kayıtlı saatler gösterilir.
+ *
+ * KAYNAK
+ *  1) Sunucu dosyası: sayfa https://asikurt23.github.io/otobus/ adresinden açıldığında kökteki saatler.json
+ *     İETT'den çekip yazar; tarayıcı kısıtı/CORS sorunu olmaz). jsonUrl doluysa onun adresi kullanılır.
+ *  2) Yedek: JSON yoksa İETT servisine doğrudan istek (yalnızca Android köprüsü olan uygulamada çalışır).
+ *  JSON biçimi:
+ *    { "versiyon": "2026-12-18", "hatlar": { "79B": { "Kayaşehir Kalkış": { "İş Günleri": ["06:00", "06:30 O"] } } } }
+ */
+const GUNCELLEME = {
+  jsonUrl: 'https://asikurt23.github.io/saatler.json',
+  iettUrl: 'https://api.ibb.gov.tr/iett/UlasimAnaVeri/PlanlananSeferSaati.asmx',
+  soapNs: 'http://tempuri.org/',
+  aralikSaat: 12,          // başarılı/başarısız her denemeden sonra en az kaç saat beklenir
+  minOran: 0.6,            // yeni liste, eskisinin en az %60'ı kadar sefer içermeli
+  maxOran: 1.6,            // ...ve en fazla %160'ı kadar
+  minOrtusme: 0.3,         // eski saatlerin en az %30'u yeni listede de bulunmalı
+  zamanAsimiMs: 15000
+};
+const GUNCELLEME_ANAHTAR = 'otobus-guncelleme-v1';
+const GUN_TIPLERI = ['İş Günleri', 'Cumartesi', 'Pazar'];
+const GUN_KODU = { I: 'İş Günleri', C: 'Cumartesi', P: 'Pazar' };   // İETT SGUNTIPI
+const SAAT_DESENI = /^\d{1,2}:\d{2}(\s+\S.*)?$/;
+
+const g2 = (n) => String(n).padStart(2, '0');
+const saatDk = (s) => { const m = String(s).match(/(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : NaN; };
+const saatAnahtar = (s) => { const m = String(s).match(/(\d{1,2}):(\d{2})/); return m ? g2(+m[1]) + ':' + m[2] : ''; };
+const htmlKacis = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Gece yarısından sonraki seferler (00:05) 04:00'a kadar günün sonuna sayılır. */
+function saatSirala(liste) {
+  const f = (s) => { const v = saatDk(s); return v < 240 ? v + 1440 : v; };
+  return liste.slice().sort((a, b) => f(a) - f(b));
+}
+
+/** Kural 1 + 2: yalnızca var olan hat/yön/gün; bozuk liste reddedilir. */
+function guncellemeyiUygula(paket) {
+  let degisen = 0;
+  if (!paket || typeof paket.hatlar !== 'object' || !paket.hatlar) return 0;
+  Object.keys(paket.hatlar).forEach((kod) => {
+    const hat = BUS_DATA[kod];
+    if (!hat) return;
+    const yonler = paket.hatlar[kod] || {};
+    Object.keys(yonler).forEach((yon) => {
+      const hedef = hat.yonler[yon];
+      if (!hedef) return;
+      GUN_TIPLERI.forEach((gun) => {
+        const liste = yonler[yon] && yonler[yon][gun];
+        const gecerli = Array.isArray(liste) && liste.length > 0 &&
+          liste.every((s) => typeof s === 'string' && SAAT_DESENI.test(s.trim()));
+        if (!gecerli) return;
+        const yeni = liste.map((s) => s.trim());
+        if (JSON.stringify(hedef[gun]) !== JSON.stringify(yeni)) { hedef[gun] = yeni; degisen++; }
+      });
+    });
+  });
+  return degisen;
+}
+
+/** Kural 2: yeni liste eskisine göre makul mü? */
+function listeMakul(eski, yeni) {
+  if (!Array.isArray(eski) || !eski.length || !yeni.length) return false;
+  const oran = yeni.length / eski.length;
+  if (oran < GUNCELLEME.minOran || oran > GUNCELLEME.maxOran) return false;
+  const eskiSet = new Set(eski.map(saatAnahtar));
+  const ortak = yeni.filter((s) => eskiSet.has(saatAnahtar(s))).length;
+  return ortak / eski.length >= GUNCELLEME.minOrtusme;
+}
+
+/** İETT kayıtlarını (SYON: G/D, SGUNTIPI: I/C/P, DT: saat) hattın mevcut yön adlarına eşler. */
+function iettAdaylari(hat, kayitlar) {
+  const yonAdlari = Object.keys(BUS_DATA[hat].yonler);          // 1. yön = Gidiş (G), 2. yön = Dönüş (D)
+  const kume = {};
+  kayitlar.forEach((k) => {
+    const yon = yonAdlari[String(k.SYON || '').trim().toUpperCase().charAt(0) === 'D' ? 1 : 0];
+    const gun = GUN_KODU[String(k.SGUNTIPI || '').trim().toUpperCase().charAt(0)];
+    const saat = saatAnahtar(k.DT);
+    if (!yon || !gun || !saat) return;
+    kume[yon] = kume[yon] || {};
+    kume[yon][gun] = kume[yon][gun] || new Set();
+    kume[yon][gun].add(saat);
+  });
+  // Kural 2 + 3: makullük denetimi, eski notları koru, sırala
+  const cikti = {};
+  Object.keys(kume).forEach((yon) => {
+    GUN_TIPLERI.forEach((gun) => {
+      if (!kume[yon][gun]) return;
+      const eski = BUS_DATA[hat].yonler[yon][gun];
+      const yeni = saatSirala(Array.from(kume[yon][gun]));
+      if (!listeMakul(eski, yeni)) return;
+      const notlu = new Map();
+      eski.forEach((s) => notlu.set(saatAnahtar(s), s.trim()));
+      cikti[yon] = cikti[yon] || {};
+      cikti[yon][gun] = yeni.map((s) => notlu.get(s) || s);
+    });
+  });
+  return cikti;
+}
+
+/* ---------- Ağ katmanı ---------- */
+// Android uygulamasında istekler yerel köprüden (CORS yok), tarayıcıda fetch ile yapılır.
+const netBekleyen = {};
+let netSayac = 0;
+window.__netDone = (id, ok, metin) => {
+  const b = netBekleyen[id];
+  if (!b) return;
+  delete netBekleyen[id];
+  ok ? b.res(metin) : b.rej(new Error(metin));
+};
+function androidPost(url, tip, aksiyon, govde) {
+  return new Promise((res, rej) => {
+    const id = ++netSayac;
+    netBekleyen[id] = { res, rej };
+    setTimeout(() => { if (netBekleyen[id]) { delete netBekleyen[id]; rej(new Error('zaman aşımı')); } }, GUNCELLEME.zamanAsimiMs + 5000);
+    window.AndroidNet.post(id, url, tip, aksiyon, govde);
+  });
+}
+async function fetchMetin(url, secenek) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), GUNCELLEME.zamanAsimiMs);
+  try {
+    const r = await fetch(url, Object.assign({ cache: 'no-store', signal: ctl.signal }, secenek));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.text();
+  } finally { clearTimeout(t); }
+}
+async function iettSorgula(hatKodu) {
+  const ns = GUNCELLEME.soapNs;
+  const govde = '<?xml version="1.0" encoding="utf-8"?>' +
+    '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body>' +
+    `<GetPlanlananSeferSaati_json xmlns="${ns}"><HatKodu>${htmlKacis(hatKodu)}</HatKodu></GetPlanlananSeferSaati_json>` +
+    '</soap:Body></soap:Envelope>';
+  const tip = 'text/xml; charset=utf-8';
+  const aksiyon = ns + 'GetPlanlananSeferSaati_json';
+  const metin = window.AndroidNet
+    ? await androidPost(GUNCELLEME.iettUrl, tip, aksiyon, govde)
+    : await fetchMetin(GUNCELLEME.iettUrl, { method: 'POST', headers: { 'Content-Type': tip, 'SOAPAction': aksiyon }, body: govde });
+  const doc = new DOMParser().parseFromString(metin, 'text/xml');
+  const dugum = doc.getElementsByTagName('GetPlanlananSeferSaati_jsonResult')[0];
+  if (!dugum) throw new Error('beklenmeyen yanıt biçimi');
+  const kayitlar = JSON.parse(dugum.textContent || '[]');
+  if (!Array.isArray(kayitlar)) throw new Error('beklenmeyen veri');
+  return kayitlar;
+}
+
+/* ---------- Kayıt ---------- */
+function kayitliGuncelleme() {
+  try { return JSON.parse(localStorage.getItem(GUNCELLEME_ANAHTAR)) || null; } catch (_) { return null; }
+}
+function kaydet(k) { try { localStorage.setItem(GUNCELLEME_ANAHTAR, JSON.stringify(k)); } catch (_) {} }
+
+function birlestir(hedef, kaynak) {
+  Object.keys(kaynak || {}).forEach((hat) => {
+    hedef[hat] = hedef[hat] || {};
+    Object.keys(kaynak[hat]).forEach((yon) => {
+      hedef[hat][yon] = Object.assign(hedef[hat][yon] || {}, kaynak[hat][yon]);
+    });
+  });
+  return hedef;
+}
+
+function guncellemeBilgisiYaz(k, mesaj) {
+  const el = document.getElementById('updInfo');
+  if (!el) return;
+  const satir = [];
+  if (mesaj) satir.push(htmlKacis(mesaj));
+  else if (k && k.kontrol) {
+    const d = new Date(k.kontrol);
+    satir.push(`Son güncelleme: <b>${g2(d.getDate())}.${g2(d.getMonth() + 1)}.${d.getFullYear()} ${g2(d.getHours())}:${g2(d.getMinutes())}</b>` +
+      (k.ozet ? ' · ' + htmlKacis(k.ozet) : ''));
+  } else satir.push('Henüz internetten güncelleme alınmadı; dosyadaki saatler gösteriliyor.');
+  if (!mesaj && k && k.hata) satir.push('Son deneme alınamadı: ' + htmlKacis(k.hata));
+  el.innerHTML = satir.join('<br>') + ' <a href="#" id="updNow">Şimdi kontrol et</a>';
+}
+
+// Kural 4: açılışta kayıtlı son güncellemeyi hemen uygula (internet gerekmez)
+(function () {
+  const k = kayitliGuncelleme();
+  if (k && k.veri) guncellemeyiUygula(k.veri);
+})();
+
+/* ---------- Ana akış ---------- */
+let guncellemeCalisiyor = false;
+async function guncellemeKontrol(zorla) {
+  const onceki = kayitliGuncelleme() || {};
+  guncellemeBilgisiYaz(onceki);
+  if (guncellemeCalisiyor || navigator.onLine === false) return;
+  if (!zorla && onceki.deneme && Date.now() - onceki.deneme < GUNCELLEME.aralikSaat * 3600000) return;
+
+  guncellemeCalisiyor = true;
+  guncellemeBilgisiYaz(onceki, 'Saatler internetten kontrol ediliyor…');
+  const yeni = Object.assign({}, onceki, { deneme: Date.now() });
+  try {
+    let paket, ozet, jsonHata = null;
+    const jsonYolu = GUNCELLEME.jsonUrl ||
+      ((typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) ? 'saatler.json' : '');
+    if (jsonYolu) {
+      try {
+        const sep = jsonYolu.indexOf('?') >= 0 ? '&' : '?';
+        const veri = JSON.parse(await fetchMetin(jsonYolu + sep + '_=' + Date.now()));
+        if (!veri || !veri.hatlar || !Object.keys(veri.hatlar).length) throw new Error('dosya henüz boş');
+        paket = { hatlar: veri.hatlar };
+        yeni.versiyon = veri.versiyon || '';
+        ozet = 'kaynak: sunucu dosyası' + (veri.versiyon ? ' (' + veri.versiyon + ')' : '');
+      } catch (e) {
+        jsonHata = e;
+        if (GUNCELLEME.jsonUrl) throw e;           // açıkça verilmiş adres çalışmıyorsa yedeğe düşme
+      }
+    }
+    if (!paket) {
+      try {
+        paket = { hatlar: {} };
+        let yanit = 0, ilkHata = null;
+        const kodlar = Object.keys(BUS_DATA);
+        for (const kod of kodlar) {
+          try {
+            const aday = iettAdaylari(kod, await iettSorgula(kod));
+            yanit++;
+            if (Object.keys(aday).length) paket.hatlar[kod] = aday;
+          } catch (e) { ilkHata = ilkHata || e; }
+        }
+        if (!yanit) throw ilkHata || new Error('yanıt alınamadı');
+        ozet = `${yanit}/${kodlar.length} hat yanıt verdi`;
+        yeni.versiyon = new Date().toISOString().slice(0, 10);
+      } catch (e) {
+        throw new Error((jsonHata ? 'saatler.json: ' + jsonHata.message + ' · ' : '') + 'İETT: ' + (e.message || e));
+      }
+    }
+    const degisen = guncellemeyiUygula(paket);
+    yeni.veri = { hatlar: birlestir(JSON.parse(JSON.stringify((onceki.veri && onceki.veri.hatlar) || {})), paket.hatlar) };
+    yeni.kontrol = Date.now();
+    yeni.ozet = (ozet ? ozet + ' · ' : '') + `${degisen} saat listesi güncellendi`;
+    delete yeni.hata;
+    kaydet(yeni);
+    guncellemeBilgisiYaz(yeni);
+    if (degisen && window.__otobusReload) window.__otobusReload();
+  } catch (e) {
+    yeni.hata = (e && e.message) ? e.message : String(e);   // Kural 5: eski saatler korunur
+    kaydet(yeni);
+    guncellemeBilgisiYaz(yeni);
+  } finally {
+    guncellemeCalisiyor = false;
+  }
+}
+document.addEventListener('DOMContentLoaded', () => guncellemeKontrol(false));
+window.addEventListener('online', () => guncellemeKontrol(false));
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'updNow') { e.preventDefault(); guncellemeKontrol(true); }
+});
+</script>
+<script>
+/**
+ * Otobüs Saatleri Takip Sistemi — uygulama mantığı.
+ * Veri: js/data.js (BUS_DATA)
+ *
+ * Seyir modeli: Otobüs kalkış durağından sefer saatinde çıkar ve her durağı
+ * bir önceki duraktan durak aralığı (varsayılan 60 sn; hat verisinde durak_aralik_sn ile değişir) sonra geçer.
+ *
+ * Test için adres satırına ?t=17:25:30 eklenerek saat simüle edilebilir.
+ */
+(() => {
+  'use strict';
+
+  const DEFAULT_STOP_INTERVAL_SEC = 60;
+  const DAY_MS = 86400;
+  const STORAGE_KEY = 'otobus-secim-v1';
+  const DAY_NAMES = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    clock: $('clock'),
+    date: $('date'),
+    bus: $('busSelect'),
+    direction: $('directionSelect'),
+    day: $('daySelect'),
+    summary: $('summary'),
+    noteInterval: $('noteInterval'),
+    liveSection: $('liveSection'),
+    liveList: $('liveList'),
+    grid: $('scheduleGrid'),
+    modal: $('stopsModal'),
+    modalTitle: $('modalTitle'),
+    modalSub: $('modalSub'),
+    modalList: $('modalStopsList'),
+  };
+
+  /* ---------- Zaman yardımcıları ---------- */
+
+  const simulated = (() => {
+    const m = new URLSearchParams(location.search).get('t');
+    const p = m && m.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (!p) return null;
+    const sec = (+p[1]) * 3600 + (+p[2]) * 60 + (+(p[3] || 0));
+    return { offset: sec * 1000 - (Date.now() - new Date().setHours(0, 0, 0, 0)) };
+  })();
+
+  function getNow() {
+    return simulated ? new Date(Date.now() + simulated.offset) : new Date();
+  }
+
+  const secondsOfDay = (d) => d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+  const pad = (n) => String(n).padStart(2, '0');
+  const stopIntervalSec = () => BUS_DATA[state.bus].durak_aralik_sn || DEFAULT_STOP_INTERVAL_SEC;
+  const fmtInterval = (s) => (s % 60 ? `${Math.floor(s / 60) ? Math.floor(s / 60) + ' dk ' : ''}${s % 60} sn` : `${s / 60} dk`);
+  const fmtMinutes = (min) => `${pad(Math.floor(min / 60) % 24)}:${pad(min % 60)}`;
+
+  /* ---------- Veri yardımcıları ---------- */
+
+  const stopCache = new Map();
+  const tripCache = new Map();
+
+  /** "12. OPAL SİTESİ - Başakşehir" -> { name, district } (numara kaldırılır, sıra uygulamada üretilir) */
+  function parseStop(raw) {
+    const clean = raw.replace(/^\d+\.\s*/, '');
+    const i = clean.lastIndexOf(' - ');
+    return i > 0
+      ? { name: clean.slice(0, i), district: clean.slice(i + 3) }
+      : { name: clean, district: '' };
+  }
+
+  function getStops(bus, direction) {
+    const key = `${bus}|${direction}`;
+    if (!stopCache.has(key)) {
+      stopCache.set(key, BUS_DATA[bus].yonler[direction].duraklar.map(parseStop));
+    }
+    return stopCache.get(key);
+  }
+
+  /**
+   * Sefer listesini ayrıştırır. Gece yarısından sonraki seferler (00:05 gibi)
+   * önceki seferlerden küçük göründüğü için 24 saat eklenir; sıralama bozuk
+   * küçük sapmalar (21:20, 21:00) gece yarısı sayılmaz.
+   */
+  function getTrips(bus, direction, day) {
+    const key = `${bus}|${direction}|${day}`;
+    if (tripCache.has(key)) return tripCache.get(key);
+
+    let prev = -1;
+    let offset = 0;
+    const trips = (BUS_DATA[bus].yonler[direction][day] || []).map((raw) => {
+      const m = raw.match(/(\d{1,2}):(\d{2})/);
+      const base = (+m[1]) * 60 + (+m[2]);
+      if (prev - (base + offset) > 360) offset += 1440;
+      const start = base + offset;
+      prev = start;
+      return {
+        raw,
+        label: `${pad(+m[1])}:${m[2]}`,
+        note: raw.replace(m[0], '').trim(),
+        start, // dakika (gece yarısından sonrası 1440+)
+      };
+    });
+    tripCache.set(key, trips);
+    return trips;
+  }
+
+  /** Seferin kalkışından bu yana geçen saniye (negatif: henüz kalkmadı). */
+  function elapsedSec(trip, nowSec, durationSec) {
+    const s = trip.start * 60;
+    let now = nowSec;
+    if (nowSec < 4 * 3600) {
+      const late = nowSec + DAY_MS;
+      if (s >= DAY_MS || (late - s >= 0 && late - s < durationSec)) now = late;
+    }
+    return now - s;
+  }
+
+  function statusOf(elapsed, durationSec) {
+    if (elapsed < 0) return 'wait';
+    if (elapsed < durationSec) return 'active';
+    return 'past';
+  }
+
+  /* ---------- Durum ---------- */
+
+  const state = { bus: null, direction: null, day: null };
+  let gridSignature = '';
+  let liveKey = '';
+  let liveRefs = [];
+  let cardRefs = [];
+
+  function loadSaved() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ bus: state.bus, direction: state.direction }));
+    } catch (_) { /* depolama kapalı olabilir */ }
+  }
+
+  /* ---------- Başlatma ---------- */
+
+  function buildScene() {
+    const el = document.getElementById('scene');
+    if (!el) return;
+    el.innerHTML = '<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>' +
+      `<div class="road"></div>${busSide('scene-bus')}`;
+  }
+
+  function init() {
+    buildScene();
+    const saved = loadSaved();
+
+    Object.keys(BUS_DATA).sort((a, b) => a.localeCompare(b, 'tr', { numeric: true })).forEach((code) => {
+      els.bus.add(new Option(`${code} - ${BUS_DATA[code].hat_adi}`, code));
+    });
+    if (saved.bus && BUS_DATA[saved.bus]) els.bus.value = saved.bus;
+
+    const dow = getNow().getDay();
+    els.day.value = dow === 0 ? 'Pazar' : dow === 6 ? 'Cumartesi' : 'İş Günleri';
+
+    fillDirections(saved.direction);
+    syncState();
+
+    els.bus.addEventListener('change', () => { fillDirections(); syncState(); save(); refresh(true); });
+    els.direction.addEventListener('change', () => { syncState(); save(); refresh(true); });
+    els.day.addEventListener('change', () => { syncState(); refresh(true); });
+
+    $('btnStops').addEventListener('click', openModal);
+    $('modalCloseBtn').addEventListener('click', closeModal);
+    $('modalCloseX').addEventListener('click', closeModal);
+    els.modal.addEventListener('click', (e) => { if (e.target === els.modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    refresh(true);
+    setInterval(() => refresh(false), 1000);
+  }
+
+  function fillDirections(preferred) {
+    els.direction.innerHTML = '';
+    Object.keys(BUS_DATA[els.bus.value].yonler).forEach((dir) => els.direction.add(new Option(dir, dir)));
+    if (preferred && BUS_DATA[els.bus.value].yonler[preferred]) els.direction.value = preferred;
+  }
+
+  function syncState() {
+    state.bus = els.bus.value;
+    state.direction = els.direction.value;
+    state.day = els.day.value;
+  }
+
+  /* ---------- Ana yenileme döngüsü ---------- */
+
+  function refresh(force) {
+    const now = getNow();
+    renderClock(now);
+    els.noteInterval.textContent = fmtInterval(stopIntervalSec());
+
+    const stops = getStops(state.bus, state.direction);
+    const trips = getTrips(state.bus, state.direction, state.day);
+    const durationSec = stops.length * stopIntervalSec();
+    const nowSec = secondsOfDay(now);
+
+    const infos = trips.map((trip) => {
+      const elapsed = elapsedSec(trip, nowSec, durationSec);
+      return { trip, elapsed, status: statusOf(elapsed, durationSec) };
+    });
+
+    // Sıradaki 3 sefer: henüz kalkmamış ilk 3 sefer
+    let upcomingCount = 0;
+    infos.forEach((info) => {
+      info.upcoming = info.status === 'wait' && upcomingCount < 3 && ++upcomingCount > 0;
+    });
+
+    const signature = [state.bus, state.direction, state.day,
+      infos.map((i) => (i.status === 'active' ? 'a' : i.upcoming ? 'u' : i.status === 'past' ? 'p' : 'w')).join('')].join('|');
+
+    if (force || signature !== gridSignature) {
+      gridSignature = signature;
+      renderGrid(infos, stops, force);
+    }
+
+    renderLive(infos, stops, durationSec);
+    renderSummary(infos, nowSec);
+    if (els.modal.classList.contains('active')) renderModal(infos, stops, false);
+  }
+
+  function renderClock(now) {
+    els.clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    els.date.textContent =
+      `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} - ${DAY_NAMES[(now.getDay() + 6) % 7]}`;
+  }
+
+  /* ---------- Özet çubuğu ---------- */
+
+  function renderSummary(infos, nowSec) {
+    const total = infos.length;
+    const next = infos.find((i) => i.status === 'wait');
+    const active = infos.filter((i) => i.status === 'active').length;
+    let nextText = 'Bugün için başka sefer yok';
+    if (next) {
+      const secs = next.trip.start * 60 - (nowSec < 4 * 3600 && next.trip.start >= 1440 ? nowSec + DAY_MS : nowSec);
+      const mins = Math.max(0, Math.ceil(secs / 60));
+      const eta = mins >= 60 ? `${Math.floor(mins / 60)} sa ${mins % 60} dk` : `${mins} dk`;
+      nextText = `Sıradaki sefer: <b>${next.trip.label}</b> · ${eta} sonra`;
+    }
+    els.summary.innerHTML =
+      `<span>${nextText}</span><span>Toplam <b>${total}</b> sefer · Yolda <b>${active}</b></span>`;
+  }
+
+  /* ---------- Sefer tablosu ---------- */
+
+  /** Yandan görünümlü otobüs (tekerlekler CSS ile döner). */
+  const wheelSvg = (cx) => `<g transform="translate(${cx} 20.5)"><circle r="4.6" fill="#0f172a"/><g class="wheel"><circle r="2.2" fill="#94a3b8"/><path d="M-2.2 0H2.2M0-2.2V2.2" stroke="#0f172a" stroke-width=".8"/></g></g>`;
+  const busSide = (cls = '') =>
+    `<svg class="bus-side ${cls}" viewBox="0 0 44 26" aria-hidden="true">` +
+    '<rect x="1" y="2" width="42" height="18" rx="5" fill="#dc2626"/>' +
+    '<rect x="13" y=".6" width="11" height="2.6" rx="1.2" fill="#991b1b"/>' +
+    '<rect x="1" y="14" width="42" height="2.2" fill="#fff" opacity=".35"/>' +
+    [5, 13, 21, 29].map((x) => `<rect x="${x}" y="5" width="6" height="7" rx="1.5" fill="#e0f2fe"/>`).join('') +
+    '<path d="M37 5h3.2A1.8 1.8 0 0 1 42 6.8V13H37z" fill="#bae6fd"/>' +
+    '<circle cx="42" cy="17" r="1.4" fill="#fde68a"/>' +
+    wheelSvg(11) + wheelSvg(33) + '</svg>';
+
+  const busIcon = (cls) => `<svg class="${cls}"><use href="#icon-bus"/></svg>`;
+
+  function renderGrid(infos, stops, animate) {
+    els.grid.innerHTML = '';
+    cardRefs = [];
+
+    if (!infos.length) {
+      els.grid.innerHTML = '<div class="empty">Bu gün tipi için sefer bulunmuyor.</div>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    infos.forEach((info, n) => {
+      const card = document.createElement('div');
+      card.className = 'time-card';
+      if (animate && n < 40) {
+        card.classList.add('enter');
+        card.style.setProperty('--i', n);
+        card.addEventListener('animationend', () => card.classList.remove('enter'), { once: true });
+      }
+      const note = info.trip.note ? `<span class="card-note">${escapeHtml(info.trip.note)}</span>` : '';
+
+      if (info.status === 'active') {
+        card.classList.add('active');
+        card.innerHTML =
+          `<div class="card-row">${busIcon('card-bus')}<span class="card-time">${info.trip.label}</span>${note}</div>` +
+          `<div class="card-track"><div class="track-fill"></div><div class="bus-marker">${busSide()}</div></div>` +
+          '<div class="card-stop"></div>';
+        cardRefs.push({
+          info,
+          fill: card.querySelector('.track-fill'),
+          marker: card.querySelector('.bus-marker'),
+          stop: card.querySelector('.card-stop'),
+        });
+      } else {
+        if (info.upcoming) card.classList.add('upcoming');
+        else if (info.status === 'past') card.classList.add('past');
+        card.innerHTML = `<div class="card-row">${busIcon('card-bus')}<span class="card-time">${info.trip.label}</span>${note}</div>`;
+      }
+      frag.appendChild(card);
+    });
+    els.grid.appendChild(frag);
+
+    const firstFocus = els.grid.querySelector('.active') || els.grid.querySelector('.upcoming');
+    if (firstFocus) {
+      const top = firstFocus.offsetTop - els.grid.offsetTop - 4;
+      els.grid.scrollTop = Math.max(0, top);
+    }
+  }
+
+  /* ---------- Canlı seyir ---------- */
+
+  function progressOf(elapsed, durationSec, stopCount) {
+    const clamped = Math.min(Math.max(elapsed, 0), durationSec);
+    // Kalkış durağı %0, son durak %100 olacak şekilde konumlandır
+    const iv = stopIntervalSec();
+    const lastStopSec = (stopCount - 1) * iv;
+    const pct = lastStopSec > 0 ? Math.min(clamped / lastStopSec, 1) * 100 : 100;
+    const idx = Math.min(Math.floor(clamped / iv), stopCount - 1);
+    const toNext = iv - (Math.floor(clamped) % iv);
+    return { pct, idx, toNext };
+  }
+
+  function stopLine(stops, idx, toNext) {
+    const cur = stops[idx];
+    const next = stops[idx + 1];
+    return {
+      current: `${idx + 1}. ${cur.name}`,
+      next: next ? `Sonraki: ${idx + 2}. ${next.name} · ${toNext} sn` : 'Son durak',
+    };
+  }
+
+  /** Otobüs yeni bir durağa ulaşınca dalga, vurgu ve rozet animasyonu. */
+  function announceStop(ref, pct) {
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = `${pct}%`;
+    ref.track.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 1000);
+    [[ref.cur, 'flash'], [ref.badge, 'pop']].forEach(([el, cls]) => {
+      el.classList.remove(cls);
+      void el.offsetWidth;            // animasyonu yeniden başlat
+      el.classList.add(cls);
+    });
+  }
+
+  function renderLive(infos, stops, durationSec) {
+    const active = infos.filter((i) => i.status === 'active');
+    els.liveSection.hidden = active.length === 0;
+
+    const key = state.bus + state.direction + active.map((i) => i.trip.label).join(',');
+    if (key !== liveKey) {
+      liveKey = key;
+      els.liveList.innerHTML = '';
+      liveRefs = active.map((info) => {
+        const item = document.createElement('div');
+        item.className = 'live-item';
+        item.innerHTML =
+          `<div class="live-head"><span class="live-time">${info.trip.label} seferi</span><span class="live-badge"></span></div>` +
+          `<div class="track"><span class="track-end start"></span><span class="track-end end"></span>` +
+          `<div class="track-fill"></div><div class="bus-marker">${busSide()}</div></div>` +
+          '<div class="live-meta"><span class="m-cur"></span><span class="m-next"></span></div>';
+        els.liveList.appendChild(item);
+        return {
+          label: info.trip.label,
+          lastIdx: -1,
+          track: item.querySelector('.track'),
+          badge: item.querySelector('.live-badge'),
+          fill: item.querySelector('.track-fill'),
+          marker: item.querySelector('.bus-marker'),
+          cur: item.querySelector('.m-cur'),
+          next: item.querySelector('.m-next'),
+        };
+      });
+    }
+
+    active.forEach((info, i) => {
+      const ref = liveRefs[i];
+      if (!ref) return;
+      const p = progressOf(info.elapsed, durationSec, stops.length);
+      const line = stopLine(stops, p.idx, p.toNext);
+      ref.fill.style.width = `${p.pct}%`;
+      ref.marker.style.left = `${p.pct}%`;
+      ref.badge.textContent = `${p.idx + 1} / ${stops.length}. durak`;
+      ref.cur.innerHTML = `Şu an: <b>${escapeHtml(line.current)}</b>`;
+      ref.next.textContent = line.next;
+      if (p.idx !== ref.lastIdx) {
+        if (ref.lastIdx !== -1) announceStop(ref, p.pct);   // durak geçişi efekti
+        ref.lastIdx = p.idx;
+      }
+    });
+
+    // Tablodaki aktif kartların minik otobüsleri
+    cardRefs.forEach((ref) => {
+      const info = infos.find((x) => x.trip.label === ref.info.trip.label && x.trip.start === ref.info.trip.start);
+      if (!info || info.status !== 'active') return;
+      const p = progressOf(info.elapsed, durationSec, stops.length);
+      ref.fill.style.width = `${p.pct}%`;
+      ref.marker.style.left = `${p.pct}%`;
+      ref.stop.textContent = `${p.idx + 1}. ${stops[p.idx].name}`;
+    });
+  }
+
+  /* ---------- Durak penceresi ---------- */
+
+  function openModal() {
+    els.modal.classList.add('active');
+    const now = getNow();
+    const stops = getStops(state.bus, state.direction);
+    const trips = getTrips(state.bus, state.direction, state.day);
+    const durationSec = stops.length * stopIntervalSec();
+    const nowSec = secondsOfDay(now);
+    const infos = trips.map((trip) => {
+      const elapsed = elapsedSec(trip, nowSec, durationSec);
+      return { trip, elapsed, status: statusOf(elapsed, durationSec) };
+    });
+    renderModal(infos, stops, true);
+  }
+
+  function closeModal() {
+    els.modal.classList.remove('active');
+  }
+
+  let modalTripKey = '';
+
+  function renderModal(infos, stops, force) {
+    // Referans sefer: yoldaki ilk sefer, yoksa sıradaki, yoksa günün ilk seferi
+    const ref = infos.find((i) => i.status === 'active') || infos.find((i) => i.status === 'wait') || infos[0];
+    const currentIdx = ref && ref.status === 'active'
+      ? Math.min(Math.floor(ref.elapsed / stopIntervalSec()), stops.length - 1)
+      : -1;
+
+    const key = `${state.bus}|${state.direction}|${ref ? ref.trip.label : '-'}|${currentIdx}`;
+    if (!force && key === modalTripKey) return;
+    modalTripKey = key;
+
+    els.modalTitle.textContent = `${state.bus} - ${state.direction} Güzergahı`;
+    if (ref) {
+      const stateText = ref.status === 'active' ? 'yolda' : ref.status === 'wait' ? 'sıradaki sefer' : 'günün ilk seferi';
+      els.modalSub.textContent = `${ref.trip.label} seferi (${stateText}) · her durak ${fmtInterval(stopIntervalSec())} arayla · ${stops.length} durak`;
+    } else {
+      els.modalSub.textContent = `${stops.length} durak`;
+    }
+
+    els.modalList.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    stops.forEach((stop, i) => {
+      const row = document.createElement('div');
+      row.className = 'stop-item';
+      if (force) {
+        row.classList.add('enter');
+        row.style.setProperty('--i', Math.min(i, 14));
+        row.addEventListener('animationend', () => row.classList.remove('enter'), { once: true });
+      }
+      if (currentIdx >= 0) {
+        if (i < currentIdx) row.classList.add('passed');
+        if (i === currentIdx) row.classList.add('current');
+      }
+      const eta = ref ? fmtMinutes(Math.floor((ref.trip.start * 60 + i * stopIntervalSec()) / 60)) : '';
+      row.innerHTML =
+        `<span class="stop-marker">${busIcon('')}</span>` +
+        `<span class="stop-name">${i + 1}. ${escapeHtml(stop.name)}<small>${escapeHtml(stop.district)}</small></span>` +
+        `<span class="stop-eta">${eta}</span>`;
+      frag.appendChild(row);
+    });
+    els.modalList.appendChild(frag);
+
+    const cur = els.modalList.querySelector('.current');
+    if (cur) els.modalList.scrollTop = cur.offsetTop - els.modalList.clientHeight / 2 + cur.clientHeight / 2;
+    else if (force) els.modalList.scrollTop = 0;
+  }
+
+  /* ---------- Yardımcı ---------- */
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  window.__otobusReload = () => { tripCache.clear(); gridSignature = ''; liveKey = ''; if (state.bus) refresh(true); };
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>
