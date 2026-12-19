@@ -87,6 +87,17 @@ ul.tips{padding-left:20px;line-height:1.8;color:#d0d3d6}
 .release-note{padding:14px 16px;border:1px solid #2b3a46;border-radius:10px;background:#141d26;color:#b5c1ca;font-size:12px;line-height:1.7}
 .release-note b{color:#dce7ee}
 .release-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.home-webos{margin:8px 0 26px;padding:18px;border:1px solid #26333e;border-radius:14px;background:linear-gradient(145deg,rgba(17,42,70,.72),rgba(10,18,29,.92))}
+.home-webos-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.home-webos-head h2{margin:0}
+.home-webos-head p{margin:4px 0 0;color:var(--mut)}
+.home-app-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.home-app-card{display:flex;align-items:flex-start;gap:11px;min-height:112px}
+.home-app-card img{width:58px;height:58px;flex:none;border:1px solid #2b4654;border-radius:12px;object-fit:cover;background:#0a111a}
+.home-app-card div{min-width:0}
+.home-app-card b{margin:0 0 3px}
+.home-app-card small{line-height:1.45}
+.home-app-card .tag{display:inline-block;margin-top:8px}
 @media(max-width:520px){.release-banner{padding:17px}.release-banner h2{font-size:18px}.release-file{align-items:flex-start;flex-direction:column}}
 @media(max-width:860px){
 aside{position:fixed;left:0;top:0;bottom:0;margin-left:0!important}
@@ -692,6 +703,17 @@ const ENG={Google:'https://www.google.com/search?q='};
 P.ana=()=>{
 page(`<section class="hero"><div class="logo">${LOGO}</div><h1 class="big">aSiKuRT</h1><p class="sub">Araçlar, kaynaklar ve hızlı erişim — hepsi tek sayfada.</p>
 <form id="sf" class="search" action="https://www.google.com/search" method="get" target="_self" autocomplete="off"><input id="q" name="q" placeholder="Google'da ara..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Google'da ara"><button type="submit" class="btn">ARA</button></form></section>
+<section class="home-webos" aria-labelledby="home-webos-title">
+<div class="home-webos-head"><div><h2 id="home-webos-title">LG webOS Uygulamaları</h2><p>aSiKuRT tarafından hazırlanan TV uygulamalarını inceleyin ve indirin.</p></div><a class="btn ghost sm" href="/webos/">Tümünü görüntüle</a></div>
+<div class="grid home-app-grid">
+<a class="card home-app-card" href="/webos/namaz-vakitleri-ipk/"><img src="/downloads/webos/com.asikurt.webos.namaz.png" width="58" height="58" alt=""><div><b>Namaz Vakitleri</b><small>Günlük vakitler, geri sayım ve Hicrî tarih</small><span class="tag">1.2.1</span></div></a>
+<a class="card home-app-card" href="/webos/hava-durumu-ipk/"><img src="/downloads/webos/com.asikurt.webos.hava.png" width="58" height="58" alt=""><div><b>Hava Durumu</b><small>Anlık hava, saatlik ve 5 günlük tahmin</small><span class="tag">1.1.0</span></div></a>
+<a class="card home-app-card" href="/webos/haber-merkezi-ipk/"><img src="/downloads/webos/com.asikurt.habermerkezi.png" width="58" height="58" alt=""><div><b>Haber Merkezi</b><small>Türkçe haber akışı ve TV odaklı görüntüleme</small><span class="tag">1.4.0</span></div></a>
+<a class="card home-app-card" href="/webos/"><img src="/downloads/webos/com.asikurt.fasthiz.png" width="58" height="58" alt=""><div><b>FastHız</b><small>İndirme, yükleme ve gecikme ölçümü</small><span class="tag">1.5.2</span></div></a>
+<a class="card home-app-card" href="/webos/"><img src="/downloads/webos/me.mariotaku.gallery3d.png" width="58" height="58" alt=""><div><b>Galeri</b><small>Fotoğraf ve video medya galerisi</small><span class="tag">1.0.5</span></div></a>
+<a class="card home-app-card" href="/webos/"><img src="/downloads/webos/com.asikurt.retroclock.png" width="58" height="58" alt=""><div><b>Takvim</b><small>Retro saat, takvim ve özel günler</small><span class="tag">1.1.4</span></div></a>
+</div>
+</section>
 <section id="home-favorites"></section>
 <section class="home-widgets cols" aria-label="Google trend aramaları ve en çok okunan haberler">
 <article class="card widget-card" aria-labelledby="trends-title">

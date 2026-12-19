@@ -59,6 +59,9 @@
     textarea{min-height:140px;resize:vertical}
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .status{min-height:24px;color:var(--accent);font-size:.9rem}
+    .comments{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+    .comments h2{margin:0 0 14px}
+    .comments .utterances{max-width:100%}
     footer{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
     @media(max-width:820px){.hero,.install-grid{grid-template-columns:1fr}.hero{padding:38px 0 46px}.grid,.steps{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}footer{flex-direction:column}.hero-media{max-width:620px}}
     @media(max-width:520px){.shell{width:min(100% - 24px,1120px)}.hero{gap:24px}.actions .button{width:100%}table{display:block;overflow-x:auto}th,td{min-width:150px}.nav{min-height:58px}}
@@ -190,6 +193,19 @@
           <button class="button" type="submit">GitHub Issue Oluştur</button>
           <div class="status" id="form-status" role="status" aria-live="polite"></div>
         </form>
+      </section>
+
+      <section class="comments" aria-labelledby="comments-title">
+        <h2 id="comments-title">Kullanıcı yorumları</h2>
+        <p>Deneyiminizi, kurulum sonucunu veya önerilerinizi paylaşın. Yorum yapmak için GitHub hesabı gerekir.</p>
+        <script src="https://utteranc.es/client.js"
+          repo="ASIKURT23/asikurt23.github.io"
+          issue-term="pathname"
+          label="webos-comment"
+          theme="github-dark"
+          crossorigin="anonymous"
+          async>
+        </script>
       </section>
     </main>
 

@@ -55,6 +55,9 @@
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid var(--accent);border-radius:8px;background:#0d9488;color:#fff;font-weight:650;text-decoration:none}
     .btn.secondary{border-color:#475569;background:#1e293b}
     .notice{margin-top:20px;padding:13px 15px;border-left:3px solid var(--accent);border-radius:5px;background:#0e1b2b;color:var(--muted);font-size:.92rem}
+    .comments{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+    .comments h2{margin-top:0}
+    .comments .utterances{max-width:100%}
     footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:#94a3b8;font-size:.9rem}
     @media(max-width:520px){body{padding:12px}.box{margin:12px auto}.head img{width:66px;height:66px}}
   </style>
@@ -103,6 +106,19 @@
         <a class="btn secondary" href="https://webostv.developer.lge.com/">LG webOS geliştirici belgeleri</a>
       </div>
       <p class="notice">Vakitler Diyanet İşleri Başkanlığı verilerinden alınır; erişim olmadığında Diyanet hesaplama yöntemini kullanan yedek kaynak devreye girer. Kurulum ve uyumluluk TV modeline ve webOS sürümüne göre değişebilir. Bu uygulama webOSbrew Homebrew Channel kataloğunda listelenmiş değildir.</p>
+    </section>
+
+    <section class="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Kullanıcı yorumları</h2>
+      <p>Deneyiminizi, kurulum sonucunu veya önerilerinizi paylaşın. Yorum yapmak için GitHub hesabı gerekir.</p>
+      <script src="https://utteranc.es/client.js"
+        repo="ASIKURT23/asikurt23.github.io"
+        issue-term="pathname"
+        label="webos-comment"
+        theme="github-dark"
+        crossorigin="anonymous"
+        async>
+      </script>
     </section>
 
     <footer>
