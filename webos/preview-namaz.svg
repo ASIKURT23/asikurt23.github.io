@@ -16,14 +16,14 @@
   <circle cx="760" cy="110" r="46" fill="#99f6e4"/>
   <circle cx="780" cy="92" r="43" fill="#0b1320"/>
   <rect x="54" y="46" width="852" height="448" rx="24" fill="url(#panel)" stroke="#31516a" stroke-width="2"/>
-  <text x="92" y="105" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">aSiKuRT · LG webOS · 1.1.0</text>
+  <text x="92" y="105" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">aSiKuRT · LG webOS · 1.2.1</text>
   <text x="92" y="177" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="48" font-weight="750">Namaz Vakitleri</text>
   <text x="94" y="215" fill="#b7c5d4" font-family="system-ui, sans-serif" font-size="22">Günlük vakit takibi ve sıradaki vakte geri sayım</text>
   <rect x="92" y="254" width="776" height="136" rx="18" fill="#0b1320" stroke="#29415e"/>
   <text x="124" y="296" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="2">SIRADAKİ VAKİT</text>
   <text x="124" y="353" fill="#5eead4" font-family="system-ui, sans-serif" font-size="29" font-weight="700">com.asikurt.webos.namaz</text>
   <rect x="92" y="419" width="226" height="38" rx="19" fill="#0f766e"/>
-  <text x="205" y="444" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">IPK · SÜRÜM 1.1.0</text>
+  <text x="205" y="444" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">IPK · SÜRÜM 1.2.1</text>
   <rect x="660" y="419" width="208" height="38" rx="19" fill="#1e293b" stroke="#475569"/>
   <text x="764" y="444" text-anchor="middle" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="15" font-weight="700">TANITIM GÖRSELİ</text>
   <text x="92" y="477" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Bu görsel gerçek uygulama ekran görüntüsü değildir.</text>

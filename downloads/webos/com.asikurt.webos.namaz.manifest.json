@@ -1,14 +1,14 @@
 {
   "id": "com.asikurt.webos.namaz",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "type": "web",
   "title": "Namaz Vakitleri",
   "vendor": "aSiKuRT",
-  "appDescription": "Günlük namaz vakitleri ve sıradaki vakte geri sayım.",
+  "appDescription": "Diyanet verileriyle namaz vakitleri, Hicrî tarih ve sıradaki vakte geri sayım.",
   "iconUri": "https://asikurt23.github.io/downloads/webos/com.asikurt.webos.namaz.png",
   "rootRequired": false,
-  "ipkUrl": "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-namaz-v1.1.0/com.asikurt.webos.namaz_1.1.0_all.ipk",
+  "ipkUrl": "https://github.com/ASIKURT23/asikurt23.github.io/releases/download/webos-namaz-v1.2.1/com.asikurt.webos.namaz_1.2.1_all.ipk",
   "ipkHash": {
-    "sha256": "e8763a043bb379cac08790dcab71f05806a6156211284e3d76eec64877fdf3d1"
+    "sha256": "e6bb5e07e38f2d982d0c23d1a9c1bc188d0198c65f64856452c74d8109d8d996"
   }
 }
