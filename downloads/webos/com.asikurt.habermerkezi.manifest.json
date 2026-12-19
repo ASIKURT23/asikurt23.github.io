@@ -1,0 +1,14 @@
+{
+  "id": "com.asikurt.habermerkezi",
+  "version": "1.4.0",
+  "type": "web",
+  "title": "Haber Merkezi",
+  "vendor": "aSiKuRT",
+  "appDescription": "Güncel haber akışı ve TV odaklı görüntüleme.",
+  "iconUri": "https://asikurt23.github.io/downloads/webos/com.asikurt.habermerkezi.png",
+  "rootRequired": false,
+  "ipkUrl": "https://asikurt23.github.io/downloads/webos/Haber_Merkezi_1_4_0_all.ipk",
+  "ipkHash": {
+    "sha256": "eb424a863ab973154000a6d80fbb53f14b79553fe6a3099d9554c64070ac7009"
+  }
+}
