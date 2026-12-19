@@ -1,0 +1,14 @@
+{
+  "id": "me.mariotaku.gallery3d",
+  "version": "1.0.5",
+  "type": "native",
+  "title": "Galeri",
+  "vendor": "aSiKuRT",
+  "appDescription": "webOS TV için fotoğraf ve video galerisi.",
+  "iconUri": "https://asikurt23.github.io/downloads/webos/me.mariotaku.gallery3d.png",
+  "rootRequired": false,
+  "ipkUrl": "https://asikurt23.github.io/downloads/webos/Galeri_1_0_5_arm.ipk",
+  "ipkHash": {
+    "sha256": "9d6d9767c51c29b79ca9509a3ea5fe161c43f5a7cb9503c103d2b3017d621d8c"
+  }
+}
